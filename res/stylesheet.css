@@ -1,0 +1,33 @@
+#classicmode {
+	-fx-background-image: url("Images/Breakout2600.png");
+    -fx-background-size: stretch;
+    -fx-text-fill: white;
+}
+
+#classicmode:hover {
+}
+
+#exit {
+	
+}
+
+#exit:hover {
+	-fx-border-width: 5;
+	-fx-border-color: blue; 
+}
+
+#advancedmode {
+}
+
+#advancedmode:hover {
+	-fx-border-width: 5;
+	-fx-border-color: blue; 
+}
+
+#levels {
+}
+
+#levels:hover {
+	-fx-border-width: 5;
+	-fx-border-color: blue;
+}
