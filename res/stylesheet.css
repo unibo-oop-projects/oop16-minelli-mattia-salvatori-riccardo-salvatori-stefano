@@ -1,33 +1,39 @@
-#classicmode {
+.button{
+	-fx-background-color: 
+        linear-gradient(#DDDDDD 0%, #969696 50%, #808080 51%, #646464 100%);
+        /*linear-gradient(#777777 0%, #606060 50%, #505250 51%, #2a2b2a 100%);*/
+	-fx-border-width: 2;
+	-fx-border-color: linear-gradient(to left, red, blue);/*linear-gradient(#686868 0%, #232723 25%, #373837 75%, #757575 100%);*/
+	-fx-text-fill: linear-gradient(to left, #3333FF, #333399);
+
+}
+
+.button:hover {
+	-fx-text-fill: linear-gradient(to left, red, blue);
+	-fx-border-width: 2;
+    -fx-effect: dropshadow( gaussian  , white , 50 , 0.1 , 0 , 0 );
+}
+
+.button:pressed {
+	-fx-text-fill: linear-gradient(to left, red, blue);
+	-fx-border-width: 2;
+    -fx-effect: innershadow( gaussian  , black , 15 , 0.1 , 0 , 0 );
+}
+
+#logo{
+	-fx-fill: white;
+    -fx-stroke: white;
+    -fx-stroke-width: 2;
+}
+
+
+#classicimage {
 	-fx-background-image: url("Images/Breakout2600.png");
     -fx-background-size: stretch;
-    -fx-text-fill: white;
+    /*-fx-text-fill: white;*/
 }
 
-#classicmode:hover {
-}
 
-#exit {
+#levelsimage {
 	
-}
-
-#exit:hover {
-	-fx-border-width: 5;
-	-fx-border-color: blue; 
-}
-
-#advancedmode {
-}
-
-#advancedmode:hover {
-	-fx-border-width: 5;
-	-fx-border-color: blue; 
-}
-
-#levels {
-}
-
-#levels:hover {
-	-fx-border-width: 5;
-	-fx-border-color: blue;
 }
