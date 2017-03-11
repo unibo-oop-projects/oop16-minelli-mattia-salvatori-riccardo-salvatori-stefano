@@ -9,5 +9,7 @@ public interface Model {
     int getLife();
     
     GameStatus getGameStatus();
+    
+    void updateAll();
 
 }
