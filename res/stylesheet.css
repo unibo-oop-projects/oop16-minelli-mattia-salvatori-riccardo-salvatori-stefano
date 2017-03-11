@@ -1,9 +1,7 @@
 .button{
-	-fx-background-color: 
-        linear-gradient(#DDDDDD 0%, #969696 50%, #808080 51%, #646464 100%);
-        /*linear-gradient(#777777 0%, #606060 50%, #505250 51%, #2a2b2a 100%);*/
+	-fx-background-color: linear-gradient(#DDDDDD 0%, #969696 50%, #808080 51%, #646464 100%);
 	-fx-border-width: 2;
-	-fx-border-color: linear-gradient(to left, red, blue);/*linear-gradient(#686868 0%, #232723 25%, #373837 75%, #757575 100%);*/
+	-fx-border-color: linear-gradient(to left, red, blue);
 	-fx-text-fill: linear-gradient(to left, #3333FF, #333399);
 
 }
@@ -30,7 +28,6 @@
 #classicimage {
 	-fx-background-image: url("Images/Breakout2600.png");
     -fx-background-size: stretch;
-    /*-fx-text-fill: white;*/
 }
 
 

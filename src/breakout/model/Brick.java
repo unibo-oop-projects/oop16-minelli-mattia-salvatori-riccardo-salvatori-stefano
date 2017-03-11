@@ -6,6 +6,6 @@ public interface Brick extends GameObject {
     
     void setType(final BrickType type);
     
-    int getLife();
+    int getRemainingLife();
     
 }

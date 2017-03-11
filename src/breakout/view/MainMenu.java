@@ -1,19 +1,13 @@
 package breakout.view;
 
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.image.Image;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
-import javafx.scene.shape.StrokeType;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
@@ -63,6 +57,9 @@ public class MainMenu extends Scene {
         this.exit.setId("menubutton");
         this.exit.setFont(BUTTON_FONT);
         this.exit.setAlignment(Pos.CENTER_LEFT);
+        this.exit.setOnMousePressed(e -> {
+            Platform.exit();
+        });
         
         final VBox vbox = new VBox(classic, advanced, levels, exit);
         vbox.setAlignment(Pos.CENTER);
