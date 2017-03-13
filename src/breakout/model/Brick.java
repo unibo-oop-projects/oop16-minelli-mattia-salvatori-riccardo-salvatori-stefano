@@ -6,7 +6,7 @@ public interface Brick extends GameObject {
     
     int getBrickValue();
     
-    void decLife();
+    void hit();
     
     boolean isDead();
     

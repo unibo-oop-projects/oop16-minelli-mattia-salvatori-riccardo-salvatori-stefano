@@ -20,7 +20,7 @@
 
 #logo{
 	-fx-fill: white;
-    -fx-stroke: white;
+    -fx-stroke: black;
     -fx-stroke-width: 2;
 }
 

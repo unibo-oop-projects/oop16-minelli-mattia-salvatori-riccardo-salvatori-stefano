@@ -10,6 +10,6 @@ public interface Model {
     
     GameStatus getGameStatus();
     
-    void updateAll();
+    void updateAll(final double time);
 
 }

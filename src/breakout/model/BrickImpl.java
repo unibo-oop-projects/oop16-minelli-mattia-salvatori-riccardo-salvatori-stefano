@@ -3,7 +3,7 @@ package breakout.model;
 import javafx.geometry.Point2D;
 import javafx.geometry.Rectangle2D;
 
-public class BrickImpl extends Sprite implements Brick {
+public abstract class BrickImpl extends Sprite implements Brick {
 
     private int life;
     private BrickType brickType;
@@ -19,9 +19,11 @@ public class BrickImpl extends Sprite implements Brick {
     }
 
     @Override
-    public void decLife() {
-        this.life--;
+    public void hit() {
+        this.decLife();
      }
+    
+    public abstract void decLife();
     
     @Override
     public boolean isDead() {

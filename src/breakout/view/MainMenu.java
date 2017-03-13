@@ -21,7 +21,7 @@ public class MainMenu extends Scene {
     private static final double BUTTON_HEIGHT = 200;
     private static final double BUTTON_WIDTH = 600;
     private static final Font BUTTON_FONT = Font.loadFont("file:res/Fonts/PixelFont.ttf", 25);
-    private static final Font LOGO_FONT = Font.loadFont("file:res/Fonts/PixelFont.ttf", 75);
+    private static final Font LOGO_FONT = Font.loadFont("file:res/Fonts/PixelFont.ttf", 80);
     
     private final BorderPane panel = new BorderPane();
     private final Text breakout = new Text("\nBREAKOUT");

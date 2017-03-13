@@ -47,9 +47,17 @@ public abstract class Sprite implements GameObject {
     }
 
     @Override
-    public void update(double time) {
+    public void update(final double time) {
+        this.updatePosition(time);
+        this.updateBounds(time);
+    }
+    
+    private void updatePosition(final double time){
         this.setPosition(new Point2D(getPosition().getX() + getVelocity().getX() * time,
                 getPosition().getY() + getVelocity().getY() * time));
+    }
+    
+    private void updateBounds(final double time){
         this.setBounds(new Rectangle2D(getPosition().getX(), getPosition().getY(), getBounds().getWidth(),
                 getBounds().getHeight()));
     }
