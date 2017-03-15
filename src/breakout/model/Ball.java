@@ -6,7 +6,7 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class Ball extends Sprite {
     
-    private double radius = this.getBounds().getWidth();
+    private double radius = this.getBounds().getWidth()/2;
 
     public Ball(final Point2D position, final Point2D velocity, final Rectangle2D bounds) {
         super(position, velocity, bounds);
@@ -19,6 +19,10 @@ public class Ball extends Sprite {
         if (this.getPosition().getY() - this.radius <= 0) {
             setVelocity(new Point2D(getVelocity().getX(), -getVelocity().getY()));
         }
+    }
+    
+    public double getRadius(){
+        return this.radius;
     }
     @Override
     public void render(GraphicsContext gc) {
