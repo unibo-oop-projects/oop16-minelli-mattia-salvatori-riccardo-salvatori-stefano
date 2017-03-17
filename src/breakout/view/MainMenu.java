@@ -5,11 +5,14 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 
 
 /**
@@ -23,54 +26,75 @@ public class MainMenu extends Scene {
     private static final Font BUTTON_FONT = Font.loadFont("file:res/Fonts/PixelFont.ttf", 25);
     private static final Font LOGO_FONT = Font.loadFont("file:res/Fonts/PixelFont.ttf", 80);
     
+    private final Stage mainStage;
     private final BorderPane panel = new BorderPane();
     private final Text breakout = new Text("\nBREAKOUT");
     private final Button classic = new Button("Classic Mode");
     private final Button advanced = new Button("Advanced Mode");
     private final Button levels = new Button("Levels");
+    private final Button score = new Button("Scores");
     private final Button exit = new Button("Exit");
+    private final VBox vbox = new VBox(classic, advanced, levels, score, exit);
     
 
-    public MainMenu() {
+    public MainMenu(final Stage mainStage) {
         super(new StackPane());
-        this.panel.setId("classicimage");
+        
+        this.mainStage = mainStage;
+        
+        this.panel.setId("menu_image");
         
         this.breakout.setFont(LOGO_FONT);
         this.breakout.setId("logo");
         
         this.classic.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-        this.classic.setId("menubutton");
+        this.classic.setId("menu_button");
         this.classic.setFont(BUTTON_FONT);
         this.classic.setAlignment(Pos.CENTER_LEFT);
         
         this.advanced.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-        this.advanced.setId("menubutton");
+        this.advanced.setId("menu_button");
         this.advanced.setFont(BUTTON_FONT);
         this.advanced.setAlignment(Pos.CENTER_LEFT);
+        this.advanced.setOnMousePressed(e -> {          
+            this.mainStage.setScene(new AdvancedGameScreen(this.mainStage));
+            this.setStage();
+        });
         
         this.levels.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-        this.levels.setId("menubutton");
+        this.levels.setId("menu_button");
         this.levels.setFont(BUTTON_FONT);
         this.levels.setAlignment(Pos.CENTER_LEFT);
         
+        this.score.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
+        this.score.setId("menu_button");
+        this.score.setFont(BUTTON_FONT);
+        this.score.setAlignment(Pos.CENTER_LEFT);
+        
         this.exit.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-        this.exit.setId("menubutton");
+        this.exit.setId("menu_button");
         this.exit.setFont(BUTTON_FONT);
         this.exit.setAlignment(Pos.CENTER_LEFT);
         this.exit.setOnMousePressed(e -> {
             Platform.exit();
         });
-        
-        final VBox vbox = new VBox(classic, advanced, levels, exit);
-        vbox.setAlignment(Pos.CENTER);
-        vbox.setSpacing(10);
-        vbox.setPadding(new Insets(100));
-        
+
+        this.vbox.setAlignment(Pos.CENTER);
+        this.vbox.setSpacing(10);
+        this.vbox.setPadding(new Insets(40));
+
         this.panel.setTop(breakout);
         this.panel.setCenter(vbox);
         this.setRoot(panel);
         BorderPane.setAlignment(this.breakout, Pos.TOP_CENTER);
-        this.getStylesheets().add("stylesheet.css");
+        this.getStylesheets().add("stylesheet.css");   
     }
-
+    
+    private void setStage(){
+        this.mainStage.setTitle("BreakOut");
+        this.mainStage.setFullScreen(true);
+        this.mainStage.setResizable(false);
+        this.mainStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
+        this.mainStage.getIcons().add(new Image("Images/Icon.jpg"));
+    }
 }

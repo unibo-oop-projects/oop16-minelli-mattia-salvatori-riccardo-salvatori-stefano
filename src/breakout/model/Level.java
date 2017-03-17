@@ -14,11 +14,11 @@ public interface Level {
     
     List<Brick> getBricks();
    
-    void addBrick(Brick b);
+    void addBrick(final Brick b);
     
-    void removeBrick(Brick b);
+    void removeBrick(final Brick b);
     
-    void setBackground(Image img);
+    void setBackground(final Image img);
     
     Image getBackground(); 
 

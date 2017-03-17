@@ -12,23 +12,21 @@ import javafx.stage.Stage;
 
 public class MainWindow extends Application{
     
-    //private static final double WIDTH = 800;
-    //private static final double HEIGHT = 800;
-    private final Stage mainWindow = new Stage();
+    private final Stage mainStage = new Stage();
 
     public MainWindow() {
-        // TODO Auto-generated constructor stub
     }
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
-        this.mainWindow.setTitle("BreakOut");
-        this.mainWindow.setScene(new MainMenu());
-        this.mainWindow.setFullScreen(true);
-        this.mainWindow.setResizable(false);
-        this.mainWindow.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
-        this.mainWindow.getIcons().add(new Image("Images/Icon.jpg"));
-        this.mainWindow.show();
+        this.mainStage.setTitle("BreakOut");
+        this.mainStage.setFullScreen(true);
+        this.mainStage.setResizable(false);
+        this.mainStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
+        this.mainStage.getIcons().add(new Image("Images/Icon.jpg"));
+        this.mainStage.setScene(new MainMenu(this.mainStage));
+        this.mainStage.show();
     }
+    
 
 }
