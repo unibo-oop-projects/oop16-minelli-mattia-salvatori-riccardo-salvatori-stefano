@@ -4,14 +4,13 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.image.Image;
-import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 public class AdvancedGameScreen extends Scene {
@@ -73,12 +72,8 @@ public class AdvancedGameScreen extends Scene {
     }
 
     private void setStage() {
-        mainStage.setFullScreen(true);
-        mainStage.setResizable(false);
-        mainStage.setTitle("BreakOut");
-        mainStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
-        mainStage.getIcons().add(new Image("Images/Icon.jpg"));
-
+        this.mainStage.setWidth(Screen.getPrimary().getBounds().getWidth());
+        this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight()+20);
     }
 
 }

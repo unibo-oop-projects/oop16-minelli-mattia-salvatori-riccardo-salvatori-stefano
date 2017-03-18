@@ -5,13 +5,12 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.image.Image;
-import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 
@@ -90,11 +89,15 @@ public class MainMenu extends Scene {
         this.getStylesheets().add("stylesheet.css");   
     }
     
+    /**
+     * Sets the stage to the desired values 
+     */ 
     private void setStage(){
-        this.mainStage.setTitle("BreakOut");
-        this.mainStage.setFullScreen(true);
-        this.mainStage.setResizable(false);
-        this.mainStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
-        this.mainStage.getIcons().add(new Image("Images/Icon.jpg"));
+        this.mainStage.setWidth(Screen.getPrimary().getBounds().getWidth());
+        this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight()+20);
     }
+
+    
+
 }
+
