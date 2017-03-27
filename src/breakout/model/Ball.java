@@ -26,7 +26,7 @@ public class Ball extends Sprite {
     }
     @Override
     public void render(GraphicsContext gc) {
-        // TODO Auto-generated method stub
+        gc.fillOval(getPosition().getX(), getPosition().getY(),this.radius, this.radius);
 
     }
     

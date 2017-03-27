@@ -20,7 +20,7 @@ public interface GameObject {
     void setPosition(final Point2D position);
 
     /**
-     * Getter for the poistion
+     * Getter for the position
      * 
      * @return Point2D
      */

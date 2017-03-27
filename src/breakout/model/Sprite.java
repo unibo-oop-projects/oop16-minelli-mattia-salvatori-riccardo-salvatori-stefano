@@ -46,7 +46,6 @@ public abstract class Sprite implements GameObject {
         return this.bounds;
     }
 
-    @Override
     public void update(final double time) {
         this.updatePosition(time);
         this.updateBounds(time);
@@ -66,10 +65,8 @@ public abstract class Sprite implements GameObject {
         return this.getBounds().intersects(object.getBounds());
     }
 
-    @Override
     public void render(GraphicsContext gc) {
-        // TODO Auto-generated method stub
-
+        
     }
 
 }

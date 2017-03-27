@@ -1,14 +1,18 @@
 package breakout.model;
 
 import java.util.ArrayList;
+
 import java.util.List;
+
+import javax.management.timer.Timer;
 
 import javafx.geometry.Point2D;
 import javafx.geometry.Rectangle2D;
-
 public class ClassicMode implements Model {
 
     private final static int CLASSIC_PLAYER_LIFE = 3;
+    private final static int FIRST_STEP = 16;
+    
     
     private final Point2D startingPos;
     private int score = 0;
@@ -17,12 +21,15 @@ public class ClassicMode implements Model {
     private Bar bar;
     private List<Brick> brickList;
     private GameStatus gameStatus = GameStatus.Running;
+    private Timer timer = new Timer();
+    private int step = FIRST_STEP;
 
     public ClassicMode(final Level lvl , final Point2D ballPos , final Point2D barPos) {
         this.startingPos = ballPos;
-        this.ball = new Ball(ballPos, new Point2D(0, 10), new Rectangle2D(0, 0, 0, 0));
-        this.bar = new Bar(barPos, new Point2D(0, 0), new Rectangle2D(0, 0, 0, 0));
+        this.ball = new Ball(ballPos, new Point2D(0, 10), new Rectangle2D(ballPos.getX(), ballPos.getY(), 10, 10));
+        this.bar = new Bar(barPos, new Point2D(0, 0), new Rectangle2D(barPos.getX(),barPos.getY() , 100, 200));
         this.brickList = new ArrayList<>(lvl.getBricks());
+        this.timer.start();
     }
 
     @Override
@@ -73,6 +80,8 @@ public class ClassicMode implements Model {
 
     }
 
+   
+    
     private boolean gameOver() {
         return this.playerLife <= 0;
     }

@@ -6,11 +6,11 @@ package breakout.model;
  */
 public enum GameStatus {
     /**
-     * Player win if maximum enemy spanws is reached and there are no more living enemy.
+     * Player win if all bricks are destroyed
      */
         Won,
         /**
-     * Player loose if his life reach 0 or below.
+     * Player loose all his lives
      */
         Over,
         /**

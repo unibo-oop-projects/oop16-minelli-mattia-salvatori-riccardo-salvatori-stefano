@@ -26,14 +26,17 @@ public class Bar extends Sprite {
                 getBounds().getHeight()));
     }
     
-    public void incSpeed(final int increment){
-        this.speed += increment;
+    public void incSpeed(final double d){
+        this.speed += d;
+    }
+    
+    public double getSpeed(){
+        return this.speed;
     }
 
     @Override
     public void render(GraphicsContext gc) {
-        // TODO Auto-generated method stub
-
+        gc.fillRect(getPosition().getX(),getPosition().getY(),getBounds().getHeight(), getBounds().getHeight());
     }
 
 }
