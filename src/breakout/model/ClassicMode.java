@@ -28,7 +28,9 @@ public class ClassicMode implements Model {
         this.startingPos = ballPos;
         this.ball = new Ball(ballPos, new Point2D(0, 10), new Rectangle2D(ballPos.getX(), ballPos.getY(), 10, 10));
         this.bar = new Bar(barPos, new Point2D(0, 0), new Rectangle2D(barPos.getX(),barPos.getY() , 100, 200));
-        this.brickList = new ArrayList<>(lvl.getBricks());
+        if(lvl!=null){
+            this.brickList = new ArrayList<>(lvl.getBricks());
+        }
         this.timer.start();
     }
 
@@ -88,6 +90,11 @@ public class ClassicMode implements Model {
 
     private boolean checkFall() {
         return (this.ball.getPosition().getY() - this.ball.getRadius() <= 0);
+    }
+
+    @Override
+    public Bar getBar() {
+        return this.bar;
     }
 
 }
