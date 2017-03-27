@@ -15,7 +15,6 @@ import javafx.stage.Stage;
 
 
 /**
- * 
  * The Main Menù of the game.
  */
 public class MainMenu extends Scene {
@@ -50,6 +49,10 @@ public class MainMenu extends Scene {
         this.classic.setId("menu_button");
         this.classic.setFont(BUTTON_FONT);
         this.classic.setAlignment(Pos.CENTER_LEFT);
+        this.classic.setOnMousePressed(e -> {
+            this.mainStage.setScene(new ClassicGameScreen(this.mainStage));
+            this.setStage();
+        });
         
         this.advanced.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         this.advanced.setId("menu_button");
@@ -94,7 +97,8 @@ public class MainMenu extends Scene {
      */ 
     private void setStage(){
         this.mainStage.setWidth(Screen.getPrimary().getBounds().getWidth());
-        this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight()+20);
+        this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight());
+        this.mainStage.setMaximized(true);
     }
 
     

@@ -63,6 +63,16 @@
     -fx-stroke-width: 1;
 }
 
+/*Classic GameScreen */
+
+#classic_screen{
+	-fx-background-color: black;
+}
+
+#classic_text{
+	-fx-fill: grey;
+}
+
 
 
 

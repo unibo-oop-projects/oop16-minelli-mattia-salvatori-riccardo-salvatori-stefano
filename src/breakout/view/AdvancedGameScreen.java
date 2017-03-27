@@ -13,10 +13,14 @@ import javafx.scene.text.TextAlignment;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
+/**
+ * The main Scene for the advance mode game
+ */
+
 public class AdvancedGameScreen extends Scene {
     
-    private static final Font TEXT_FONT = Font.font("Verdana", 65);
-    private static final Font BUTTON_FONT = Font.font("Verdana", 15);
+    private static final Font TEXT_FONT = Font.font("Tele-Marines", 55);
+    private static final Font BUTTON_FONT = Font.font("Tele-Marines", 10);
     private static final double BUTTON_HEIGHT = 70;
     private static final double BUTTON_WIDTH = 70;
     
@@ -54,7 +58,7 @@ public class AdvancedGameScreen extends Scene {
         this.exit.setFont(BUTTON_FONT);
         this.exit.setAlignment(Pos.CENTER);
         this.exit.setId("advanced_button");
-        this.exit.setOnMousePressed(e -> {
+        this.exit.setOnMousePressed(event -> {
             this.mainStage.setScene(new MainMenu(this.mainStage));
             this.setStage();
         });
@@ -73,7 +77,8 @@ public class AdvancedGameScreen extends Scene {
 
     private void setStage() {
         this.mainStage.setWidth(Screen.getPrimary().getBounds().getWidth());
-        this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight()+20);
+        this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight());
+        this.mainStage.setMaximized(true);
     }
 
 }

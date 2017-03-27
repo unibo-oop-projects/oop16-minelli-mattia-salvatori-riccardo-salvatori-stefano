@@ -2,7 +2,6 @@ package breakout.view;
 
 import javafx.application.Application;
 import javafx.scene.image.Image;
-import javafx.scene.input.KeyCombination;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -26,8 +25,9 @@ public class MainWindow extends Application{
         this.mainStage.setAlwaysOnTop(true);
         this.mainStage.setTitle("BreakOut");
         this.mainStage.getIcons().add(new Image("Images/Icon.jpg"));
+        this.mainStage.setMaximized(true);
         this.mainStage.setWidth(Screen.getPrimary().getBounds().getWidth());
-        this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight()+20);
+        this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight());
         this.mainStage.setScene(new MainMenu(this.mainStage));
         this.mainStage.show();
     }
