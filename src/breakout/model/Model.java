@@ -1,5 +1,7 @@
 package breakout.model;
 
+import java.util.List;
+
 import breakout.model.GameStatus;
 
 public interface Model {
@@ -9,6 +11,10 @@ public interface Model {
     int getLife();
     
     Bar getBar();
+    
+    Ball getBall();
+    
+    List<Brick> getBricks();
     
     GameStatus getGameStatus();
     

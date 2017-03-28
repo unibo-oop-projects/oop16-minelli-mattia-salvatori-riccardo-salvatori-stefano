@@ -10,14 +10,14 @@ public abstract class Sprite implements GameObject {
     private Point2D velocity;
     private Rectangle2D bounds;
 
-    public Sprite(Point2D position, Point2D velocity, Rectangle2D bounds) {
+    public Sprite(final Point2D position, final Point2D velocity, final Rectangle2D bounds) {
         this.position = position;
         this.velocity = velocity;
         this.bounds = bounds;
     }
 
     @Override
-    public void setPosition(Point2D position) {
+    public void setPosition(final Point2D position) {
         this.position = position;
 
     }
@@ -28,7 +28,7 @@ public abstract class Sprite implements GameObject {
     }
 
     @Override
-    public void setVelocity(Point2D velocity) {
+    public void setVelocity(final Point2D velocity) {
         this.velocity = velocity;
 
     }
@@ -38,7 +38,7 @@ public abstract class Sprite implements GameObject {
         return this.velocity;
     }
 
-    public void setBounds(Rectangle2D bounds) {
+    public void setBounds(final Rectangle2D bounds) {
         this.bounds = bounds;
     }
 
@@ -65,8 +65,6 @@ public abstract class Sprite implements GameObject {
         return this.getBounds().intersects(object.getBounds());
     }
 
-    public void render(GraphicsContext gc) {
-        
-    }
-
+    public abstract void render(GraphicsContext gc);
+    
 }

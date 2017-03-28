@@ -7,13 +7,13 @@ import javafx.scene.paint.Color;
 
 public class Bar extends Sprite {
     
-    private double speed = 10;
+    private double speed = 500;
 
     public Bar(final Point2D position, final Point2D velocity, final Rectangle2D bounds) {
         super(position, velocity, bounds);
     }
 
-    public void moveLeft(final double time) {
+   /*public void moveLeft(final double time) {
         setPosition(new Point2D(this.getPosition().getX() - this.speed * time, getPosition().getY()));
         this.setBounds(new Rectangle2D(getPosition().getX(), getPosition().getY(), getBounds().getWidth(),
                 getBounds().getHeight()));
@@ -23,7 +23,7 @@ public class Bar extends Sprite {
         setPosition(new Point2D(this.getPosition().getX() + this.speed * time, getPosition().getY()));
         this.setBounds(new Rectangle2D(getPosition().getX(), getPosition().getY(), getBounds().getWidth(),
                 getBounds().getHeight()));
-    }
+    }*/
     
     public void incSpeed(final double d){
         this.speed += d;
@@ -35,8 +35,8 @@ public class Bar extends Sprite {
 
     @Override
     public void render(final GraphicsContext gc) {
-        gc.setFill(Color.WHITE);
-        gc.fillRect(getPosition().getX(),getPosition().getY(),getBounds().getHeight(), getBounds().getHeight());
+        gc.setFill(Color.rgb(234, 78, 89));
+        gc.fillRect(getPosition().getX(),getPosition().getY(),getBounds().getWidth(), getBounds().getHeight());
     }
 
 }
