@@ -16,30 +16,26 @@ public abstract class Sprite implements GameObject {
         this.bounds = bounds;
     }
 
-    @Override
-    public void setPosition(final Point2D position) {
-        this.position = position;
+    public void setPosition(final double x, final double y) {
+        this.position = new Point2D(x, y);
 
     }
 
-    @Override
     public Point2D getPosition() {
         return this.position;
     }
 
-    @Override
-    public void setVelocity(final Point2D velocity) {
-        this.velocity = velocity;
+    public void setVelocity(final double x, final double y) {
+        this.velocity = new Point2D(x, y);
 
     }
 
-    @Override
     public Point2D getVelocity() {
         return this.velocity;
     }
 
-    public void setBounds(final Rectangle2D bounds) {
-        this.bounds = bounds;
+    public void setBounds(final double width, final double height) {
+        this.bounds = new Rectangle2D(this.position.getX(), this.position.getY(), width, height);
     }
 
     public Rectangle2D getBounds() {
@@ -50,15 +46,14 @@ public abstract class Sprite implements GameObject {
         this.updatePosition(time);
         this.updateBounds(time);
     }
-    
-    private void updatePosition(final double time){
-        this.setPosition(new Point2D(getPosition().getX() + getVelocity().getX() * time,
-                getPosition().getY() + getVelocity().getY() * time));
+
+    private void updatePosition(final double time) {
+        this.setPosition(getPosition().getX() + getVelocity().getX() * time,
+                getPosition().getY() + getVelocity().getY() * time);
     }
-    
-    private void updateBounds(final double time){
-        this.setBounds(new Rectangle2D(getPosition().getX(), getPosition().getY(), getBounds().getWidth(),
-                getBounds().getHeight()));
+
+    private void updateBounds(final double time) {
+        this.setBounds(getBounds().getWidth(), getBounds().getHeight());
     }
 
     public boolean intersects(final GameObject object) {
@@ -66,5 +61,5 @@ public abstract class Sprite implements GameObject {
     }
 
     public abstract void render(GraphicsContext gc);
-    
+
 }

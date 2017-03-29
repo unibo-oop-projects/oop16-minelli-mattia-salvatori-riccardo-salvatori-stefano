@@ -17,7 +17,7 @@ public interface GameObject {
      * @param position
      */
 
-    void setPosition(final Point2D position);
+    void setPosition(final double x , final double y);
 
     /**
      * Getter for the position
@@ -31,7 +31,7 @@ public interface GameObject {
      * 
      * @param velocity
      */
-    void setVelocity(final Point2D velocity);
+    void setVelocity(final double x , final double y);
 
     /**
      * Getter for the velocity
@@ -50,7 +50,7 @@ public interface GameObject {
      * 
      * @param bounds
      */
-    void setBounds(final Rectangle2D bounds);
+    void setBounds(final double width , final double height);
 
     /**
      * Update the object

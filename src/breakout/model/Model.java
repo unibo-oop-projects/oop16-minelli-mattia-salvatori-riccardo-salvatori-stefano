@@ -19,5 +19,7 @@ public interface Model {
     GameStatus getGameStatus();
     
     void updateAll(final double time);
+    
+    void checkCollisions();
 
 }

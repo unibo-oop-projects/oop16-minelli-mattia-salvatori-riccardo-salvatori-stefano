@@ -9,22 +9,20 @@ public class Bar extends Sprite {
     
     private double speed = 500;
 
-    public Bar(final Point2D position, final Point2D velocity, final Rectangle2D bounds) {
-        super(position, velocity, bounds);
+    public Bar(final double posX, final double posY, final double velX, final double velY, final double width,
+            final double height) {
+        super(new Point2D(posX, posY), new Point2D(velX, velY),
+                new Rectangle2D(posX, posY, width, height));
     }
 
-   /*public void moveLeft(final double time) {
-        setPosition(new Point2D(this.getPosition().getX() - this.speed * time, getPosition().getY()));
-        this.setBounds(new Rectangle2D(getPosition().getX(), getPosition().getY(), getBounds().getWidth(),
-                getBounds().getHeight()));
+   public void moveLeft() {
+       this.setVelocity(-this.speed, 0);
     }
 
-    public void moveRight(final double time) {
-        setPosition(new Point2D(this.getPosition().getX() + this.speed * time, getPosition().getY()));
-        this.setBounds(new Rectangle2D(getPosition().getX(), getPosition().getY(), getBounds().getWidth(),
-                getBounds().getHeight()));
-    }*/
-    
+    public void moveRight() {
+        this.setVelocity(this.speed, 0);
+    }
+
     public void incSpeed(final double d){
         this.speed += d;
     }
