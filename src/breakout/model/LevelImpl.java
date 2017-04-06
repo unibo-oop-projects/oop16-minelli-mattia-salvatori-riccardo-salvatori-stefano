@@ -1,21 +1,24 @@
 package breakout.model;
 
+import javafx.geometry.Rectangle2D;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 
 public class LevelImpl implements Level {
     
-    private final List<Brick> bricks;
-    private final List<Wall> walls;
+    private List<Brick> bricks = new ArrayList<>(Collections.emptyList());
+    private List<Wall> walls = new ArrayList<>(Collections.emptyList());
+    private int ballSpeed = 500;
+    private int barSpeed = 700;
+    private Rectangle2D worldBoundaries;
     private Image background;
     
-    public LevelImpl(){       
-        this.bricks = new ArrayList<>(Collections.emptyList());
-        this.walls = new ArrayList<>(Collections.emptyList());
-        
+    public LevelImpl(final Rectangle2D worldBoundaries){  
+        this.worldBoundaries = worldBoundaries;
     }
     
     public void addBrick(final Brick brick){
@@ -47,10 +50,27 @@ public class LevelImpl implements Level {
     public void removeWall(final Wall wall) {    
         this.walls.remove(wall);
     }
-        
 
     public List<Wall> getWalls() {
         return this.walls;
+    }
+    
+    public int getBallSpeed() {
+        return this.ballSpeed;
+    }
+
+    public int getBarSpeed() {
+        return this.barSpeed;
+    }
+
+    @Override
+    public Point2D getBallStartingPosition() {
+        return new Point2D(this.worldBoundaries.getWidth()/2, this.worldBoundaries.getHeight()/2);
+    }
+
+    @Override
+    public Point2D getBarStartingPosition() {
+        return new Point2D(this.worldBoundaries.getWidth()/2 - 50, this.worldBoundaries.getHeight()-200);
     }
 
 }

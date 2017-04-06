@@ -1,66 +1,72 @@
 package breakout.model;
 
+import java.util.Optional;
+
+import breakout.view.ClassicColors;
+import javafx.geometry.BoundingBox;
 import javafx.geometry.Point2D;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
 
 public class Ball extends Sprite {
 
-    public Ball(final double posX, final double posY, final double velX, final double velY, final double width,
+    private BounceHandler bouncer = new BounceHandler(this);
+    private Optional<GameObject> lastCollidedWith = Optional.empty();
+
+    /**
+     * A user friendly constructor to create a {@link Sprite} for a Ball.
+     *
+     * @param x the x coordinate of the upperleft corner of it's rectangular bounds
+     * @param y the y coordinate of the upperleft corner of it's rectangular bounds
+     * @param speed the magnitude of the velocity vector
+     * @param angle the vector angle relatively to the x-axis
+     * @param width the width of the rectangular box that contains the ball
+     * @param height the height of the rectangular box that contains the ball
+     */
+    public Ball(final double x, final double y, final int speed, final double angle, final double width,
             final double height) {
-        super(new Point2D(posX, posY), new Point2D(velX, velY), new Rectangle2D(posX, posY, width, height));
+        super(new Point2D(x, y),
+                new Vector2D(speed, angle),
+                new BoundingBox(x, y, width, height));
+
     }
 
+    /**
+     * The function to be called when the ball hits any object
+     * 
+     * @param the object on which the ball has to bounce
+     */
     public void bounce(final GameObject o) {
-        final Point2D upLeft = this.getPosition();
-        final Point2D bottomLeft = new Point2D(upLeft.getX(), upLeft.getY() + this.getBounds().getHeight());
-        final Point2D upRight = new Point2D(upLeft.getX() + this.getBounds().getWidth(), upLeft.getY());
-        final Point2D bottomRight = new Point2D(upLeft.getX() + this.getBounds().getWidth(),
-                upLeft.getY() + this.getBounds().getHeight());
-        if (o instanceof Bar) {
-            double dist = this.getPosition().getX() - o.getPosition().getX();
-            if (dist < o.getBounds().getWidth() / 2) {
-                this.setVelocity(-(getVelocity().getX()), -getVelocity().getY());
-            } else {
-                this.setVelocity(getVelocity().getX(), -getVelocity().getY());
-            }
-        } else if (o instanceof Wall) {
-            if (o.getBounds().contains(upRight) && o.getBounds().contains(upLeft)
-                    || (o.getBounds().contains(bottomLeft) && o.getBounds().contains(bottomRight))) {
-                this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());
-            } else if ((o.getBounds().contains(upLeft) && o.getBounds().contains(bottomLeft))
-                    || (o.getBounds().contains(upRight) && o.getBounds().contains(bottomRight))) {
-                this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());
-            }
-
-        } else if (o instanceof Brick) {
-            if (o.getBounds().contains(upRight) || o.getBounds().contains(upLeft)
-                    || (o.getBounds().contains(bottomLeft) || o.getBounds().contains(bottomRight))) {
-                this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());
-            } else if ((o.getBounds().contains(upLeft) || o.getBounds().contains(bottomLeft))
-                    || (o.getBounds().contains(upRight) || o.getBounds().contains(bottomRight))) {
-                this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());
-            }
+        if (!this.lastCollidedWith.equals(Optional.of(o)) || !this.lastCollidedWith.isPresent()) {
+            this.bouncer.computeBounce(o);
+            this.lastCollidedWith = Optional.of(o);
         }
-
     }
 
-    public double getAngle() {
-        return Math.atan(getVelocity().getX() / getVelocity().getY());
+
+    /**
+     * Changes the direction of the vertical component int the velocity vector
+     */
+    public void invertVelocityY() {
+        this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());
     }
 
-    public double getSpeed() {
-        double velX = getVelocity().getX();
-        double velY = getVelocity().getY();
-        double a = this.getAngle();
-        return Math.sqrt(Math.pow((velX) * (Math.sin(a)), 2) + Math.pow((velY) * (Math.cos(a)), 2));
+    /**
+     * Changes the direction of the horizontal component in the velocity vector
+     */
+    public void invertVelocityX() {
+        this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());
     }
 
     @Override
     public void render(final GraphicsContext gc) {
-        gc.setFill(Color.rgb(234, 78, 89));
+        gc.setFill(ClassicColors.CLASSIC_RED.get());
         gc.fillRect(getPosition().getX(), getPosition().getY(), getBounds().getWidth(), getBounds().getHeight());
+    }
+
+    public String toString() {
+        String s = "Pos:" + this.getPosition() + "\nVel:" + this.getVelocity() + "\nAngle:" + this.getVelocity().getAngle()
+                + "\nSpeed:" + this.getVelocity().getMagnitude();
+        return s;
     }
 
 }

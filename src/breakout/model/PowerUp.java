@@ -18,6 +18,8 @@ public enum PowerUp {
 
     LifePlusOne,
 
-    RandomBounce,
+    RandomBounce;
+
+    
 
 }

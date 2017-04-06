@@ -8,13 +8,13 @@ public enum GameStatus {
     /**
      * Player win if all bricks are destroyed
      */
-        Won,
-        /**
-     * Player loose all his lives
+    Won,
+    /**
+     * The game is over when the player loose all his lives
      */
-        Over,
-        /**
-         * The game is running.
-         */
-        Running;
+    Over,
+    /**
+     * The game is running.
+     */
+    Running;
 }

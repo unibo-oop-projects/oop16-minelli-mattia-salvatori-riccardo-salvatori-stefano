@@ -1,47 +1,58 @@
 package breakout.model;
 
+import javafx.geometry.BoundingBox;
 import javafx.geometry.Point2D;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public abstract class BrickImpl extends Sprite implements Brick {
 
-    private int life;
+    private int remainingLife;
     private BrickType brickType;
-    private final Color color;
-
-    public BrickImpl(BrickType brickType ,Point2D position, Point2D velocity, Rectangle2D bounds, final Color color) {
-        super(position, velocity, bounds);
+    private Color color;
+    
+    public BrickImpl(BrickType brickType, Point2D position, double brickWidth, double brickHeight, final Color color) {
+        super(position, Vector2D.ZERO, new BoundingBox(position.getX(), position.getY(), brickWidth, brickHeight));
         this.brickType = brickType;
-        this.life = this.brickType.getLife();
+        this.remainingLife = this.brickType.getLife();
         this.color = color;
     }
 
     public int getRemainingLife() {
-        return this.life;
+        return this.remainingLife;
     }
 
-    @Override
+
     public void hit() {
-        this.life = this.life - this.decLife();
+        this.remainingLife = this.remainingLife - this.decLife();
      }
     
     public abstract int decLife();
     
-    @Override
+
     public boolean isDead() {
-        return this.life == 0;
+        return this.remainingLife == 0;
     }
 
-    @Override
+
     public int getBrickValue() {
         return this.brickType.getValue();
     }
-    @Override
+    
+    public BrickType getBrickType(){
+        return this.brickType;
+    }
+    
+    public Color getBrickColor(){
+        return this.color;
+    }
+    
+
     public void render(final GraphicsContext gc) {
         gc.setFill(this.color);
         gc.fillRect(getPosition().getX(),getPosition().getY(),getBounds().getWidth(), getBounds().getHeight());
+        /*gc.setFill(Color.BLACK);
+        gc.strokeRect(getPosition().getX(),getPosition().getY(),getBounds().getWidth(), getBounds().getHeight());*/
     }
 
 }
