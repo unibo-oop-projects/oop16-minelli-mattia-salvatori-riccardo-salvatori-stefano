@@ -1,12 +1,11 @@
-package breakout.model;
+package breakout.model.phisycs;
 
-import javafx.geometry.BoundingBox;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 
 /**
- * The main interface that defines default methods for all the
- * objects in the game.
+ * The main interface that defines default methods for all the objects in the
+ * game.
  */
 
 public interface GameObject {
@@ -14,11 +13,13 @@ public interface GameObject {
     /**
      * Set the position of the object
      * 
-     * @param x the x coordinate
-     * @param y the y coordinate
+     * @param x
+     *            the x coordinate
+     * @param y
+     *            the y coordinate
      */
 
-    void setPosition(final double x , final double y);
+    void setPosition(final double x, final double y);
 
     /**
      * Getter for the position
@@ -30,10 +31,12 @@ public interface GameObject {
     /**
      * Set the velocity of the object
      * 
-     * @param x the x component of the vector
-     * @param y the y component of the vector
+     * @param x
+     *            the x component of the vector
+     * @param y
+     *            the y component of the vector
      */
-    void setVelocity(final double x , final double y);
+    void setVelocity(final double x, final double y);
 
     /**
      * Getter for the velocity
@@ -43,7 +46,7 @@ public interface GameObject {
     Vector2D getVelocity();
 
     /**
-     * Getter for the bounding box 
+     * Getter for the bounding box
      * 
      * @return BoundingBox
      */
@@ -54,12 +57,13 @@ public interface GameObject {
      * 
      * @param bounds
      */
-    void setBounds(final double width , final double height);
+    void setBounds(final double width, final double height);
 
     /**
      * Update the object as a function of time
      * 
-     * @param time time elapsed from a previous update
+     * @param time
+     *            time elapsed from a previous update
      */
     void update(final double time);
 
@@ -67,8 +71,7 @@ public interface GameObject {
      * Check if two object collide with eachother
      * 
      * @param object
-     * @return true if the two objects collide
-     *         false otherwise
+     * @return true if the two objects collide false otherwise
      */
     boolean collidedWith(final GameObject object);
 

@@ -1,5 +1,6 @@
 package breakout.model;
 
+import breakout.model.phisycs.GameObject;
 import javafx.scene.paint.Color;
 
 /**
@@ -10,25 +11,21 @@ import javafx.scene.paint.Color;
 public interface Brick extends GameObject {
     
     /**
-     * 
      * @return the brick's life minus the number of hits taken
      */
     int getRemainingLife();
     
     /**
-     * 
      * @return the point given by the destruction of the brick
      */
     int getBrickValue();
     
     /**
-     * 
      * @return a brick type specified in the enum {@link BrickType}
      */
     BrickType getBrickType();
     
     /**
-     * 
      * @return the specific color of that brick
      */
     Color getBrickColor();
@@ -39,7 +36,6 @@ public interface Brick extends GameObject {
     void hit();
     
     /**
-     * 
      * @return whether the brick is destroyed or not
      */
     boolean isDead();

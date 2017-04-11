@@ -1,6 +1,7 @@
 package breakout.model;
 
-import javafx.geometry.BoundingBox;
+import breakout.model.phisycs.BoundingBox;
+import breakout.model.phisycs.Vector2D;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -31,7 +32,7 @@ public abstract class BrickImpl extends Sprite implements Brick {
     
 
     public boolean isDead() {
-        return this.remainingLife == 0;
+        return this.remainingLife <= 0;
     }
 
 
@@ -47,12 +48,9 @@ public abstract class BrickImpl extends Sprite implements Brick {
         return this.color;
     }
     
-
-    public void render(final GraphicsContext gc) {
+    public void defaultRender(final GraphicsContext gc){
         gc.setFill(this.color);
-        gc.fillRect(getPosition().getX(),getPosition().getY(),getBounds().getWidth(), getBounds().getHeight());
-        /*gc.setFill(Color.BLACK);
-        gc.strokeRect(getPosition().getX(),getPosition().getY(),getBounds().getWidth(), getBounds().getHeight());*/
+        gc.fillRect(this.getPosition().getX(), this.getPosition().getY(), this.getBounds().getWidth(), this.getBounds().getHeight());
     }
 
 }

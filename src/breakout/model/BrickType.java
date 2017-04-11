@@ -7,7 +7,7 @@ package breakout.model;
  */
 public enum BrickType {
     
-    Simple( 1 , 5),
+    Simple(1 , 5),
     
     Hard(3 , 10);
     

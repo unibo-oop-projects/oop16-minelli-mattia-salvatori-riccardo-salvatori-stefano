@@ -67,7 +67,7 @@ public interface Model {
     void updateAll(final double time);
     
     /**
-     * A function that handle the interactions between the objects
+     * A function that check the collisions between the objects duriing the game
      * 
      */
     void checkCollisions();

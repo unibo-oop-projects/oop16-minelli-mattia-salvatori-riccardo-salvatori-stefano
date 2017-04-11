@@ -12,8 +12,8 @@ public class LevelImpl implements Level {
     
     private List<Brick> bricks = new ArrayList<>(Collections.emptyList());
     private List<Wall> walls = new ArrayList<>(Collections.emptyList());
-    private int ballSpeed = 500;
-    private int barSpeed = 700;
+    private int ballSpeed = 800;
+    private int barSpeed = 900;
     private Rectangle2D worldBoundaries;
     private Image background;
     
@@ -26,12 +26,12 @@ public class LevelImpl implements Level {
     }
     
     public void removeBrick(final Brick b) {    
-        this.bricks.remove(b);
-        
+        this.bricks.remove(b);      
     }
 
     public List<Brick> getBricks() {
-        return Collections.unmodifiableList(this.bricks);
+        final List<Brick> bricksCopy = new ArrayList<>(this.bricks);
+        return bricksCopy;
     }
      
     
