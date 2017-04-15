@@ -16,5 +16,10 @@ public enum GameStatus {
     /**
      * The game is running.
      */
-    Running;
+    Running,
+    
+    /**
+     * 
+     */
+    Stopped;
 }

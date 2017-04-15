@@ -11,6 +11,13 @@ import breakout.model.GameStatus;
 public interface Model {
     
     /**
+     * Getter for the current Level in game
+     * 
+     * @return the current level
+     */
+    Level getCurrentLevel();
+    
+    /**
      * Getter for the Score
      * 
      * @return the player score
@@ -29,7 +36,7 @@ public interface Model {
      * 
      * @return the bar controlled by the player
      */
-    Bar getBar();
+    Paddle getPaddle();
     
     /**
      * Getter for the Balls
@@ -67,7 +74,7 @@ public interface Model {
     void updateAll(final double time);
     
     /**
-     * A function that check the collisions between the objects duriing the game
+     * A function that check the collisions between the objects during the game
      * 
      */
     void checkCollisions();

@@ -1,7 +1,6 @@
-package breakout.model;
+    package breakout.model;
 
-import breakout.model.phisycs.GameObject;
-import javafx.scene.paint.Color;
+import breakout.model.physics.GameObject;
 
 /**
  * An Interface that describes a Brick and it's behavior
@@ -24,11 +23,6 @@ public interface Brick extends GameObject {
      * @return a brick type specified in the enum {@link BrickType}
      */
     BrickType getBrickType();
-    
-    /**
-     * @return the specific color of that brick
-     */
-    Color getBrickColor();
     
     /**
      * A function that must be called when the ball collide with a brick

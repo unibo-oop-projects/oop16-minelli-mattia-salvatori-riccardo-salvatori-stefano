@@ -2,48 +2,21 @@ package breakout.model;
 
 import java.util.Optional;
 
-import breakout.model.phisycs.BounceHandler;
-import breakout.model.phisycs.BoundingBox;
-import breakout.model.phisycs.GameObject;
-import breakout.model.phisycs.Vector2D;
-import breakout.view.Colors;
+import breakout.model.physics.BounceHandler;
+import breakout.model.physics.BoundingBox;
+import breakout.model.physics.GameObject;
+import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
-import javafx.scene.canvas.GraphicsContext;
 
-public class Ball extends Sprite {
+public class Ball extends GameObjectImpl {
 
     private Optional<GameObject> lastCollidedWith = Optional.empty();
-    private BounceHandler<Ball> bouncer = collided -> {
-        if (collided instanceof Bar) {
-            final double left = collided.getPosition().getX() + collided.getBounds().getWidth() / 4;
-            final double mid = collided.getPosition().getX() + 2 * collided.getBounds().getWidth() / 4;
-            final double right = collided.getPosition().getX() + 3 * collided.getBounds().getWidth() / 4;
-
-            if (this.getPosition().getX() < left) {
-                this.getVelocity().setAngle(-40);
-                this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());
-            } else if (this.getPosition().getX() < mid) {
-                this.getVelocity().setAngle(75);
-                this.setVelocity(-this.getVelocity().getX(), -this.getVelocity().getY());
-            } else if (this.getPosition().getX() < right) {
-                this.getVelocity().setAngle(-75);
-            } else {
-                this.getVelocity().setAngle(40);
-                this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());
-            }
-
-        } else {
-            if (Math.abs(this.getBounds().overlapX(collided)) < Math.abs(this.getBounds().overlapY(collided))) {
-                this.invertVelocityX();
-            } else {
-                this.invertVelocityY();
-            }
-        }
-    };
+    private BounceHandler<Ball> bouncer = BallBouncer.STANDARD_BOUNCE;
+        
 
 
     /**
-     * A user friendly constructor to create a {@link Sprite} for a Ball.
+     * A user friendly constructor to create a {@link GameObjectImpl} for a Ball.
      *
      * @param x the x coordinate of the upperleft corner of it's rectangular bounds
      * @param y the y coordinate of the upperleft corner of it's rectangular bounds
@@ -54,9 +27,7 @@ public class Ball extends Sprite {
      */
     public Ball(final double x, final double y, final int speed, final double angle, final double width,
             final double height) {
-        super(new Point2D(x, y),
-                new Vector2D(speed, angle),
-                new BoundingBox(x, y, width, height));
+        super(new Point2D(x, y), Vector2D.valueOfPolar(speed, angle), new BoundingBox(x, y, width, height));
 
     }
 
@@ -67,32 +38,19 @@ public class Ball extends Sprite {
      */
     public void bounce(final GameObject collided) {
         if (!this.lastCollidedWith.equals(Optional.of(collided)) || !this.lastCollidedWith.isPresent()) {
-
-            this.bouncer.computeBounce(collided);
+            this.bouncer.computeBounce(this, collided);
             this.lastCollidedWith = Optional.of(collided);
         }
     }
-
-
-  
-
-    @Override
-    /*public void render(final GraphicsContext gc) {
-        gc.setFill(ClassicColors.CLASSIC_RED.get());
-        gc.fillRect(getPosition().getX(), getPosition().getY(), getBounds().getWidth(), getBounds().getHeight());
-    }*/
-
-    public String toString() {
-        String s = "Pos:" + this.getPosition() + "\nVel:" + this.getVelocity() + "\nAngle:" + this.getVelocity().getAngle()
-                + "\nSpeed:" + this.getVelocity().getMagnitude();
-        return s;
+    
+    public boolean isOnFire(){
+      return this.bouncer.equals(BallBouncer.FIRE_BOUNCE);
+    }
+    
+    public void setBounce(final BallBouncer b){
+        this.bouncer = b;
     }
 
-    @Override
-    protected void defaultRender(GraphicsContext gc) {
-        gc.setFill(Colors.CLASSIC_RED.get());
-        gc.fillRect(getPosition().getX(), getPosition().getY(), getBounds().getWidth(), getBounds().getHeight());
-        
-    }
+
 
 }

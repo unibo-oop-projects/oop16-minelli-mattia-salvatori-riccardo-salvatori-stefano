@@ -1,25 +1,20 @@
 package breakout.model;
 
-import java.util.Optional;
-
-import breakout.model.phisycs.BoundingBox;
-import breakout.model.phisycs.GameObject;
-import breakout.model.phisycs.Vector2D;
+import breakout.model.physics.BoundingBox;
+import breakout.model.physics.GameObject;
+import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 
 /**
- * An abstract class that defines a particular game object with position and
- * velocity in the 2D game space.
+ * An abstract class that defines a particular game object with position,
+ * velocity and bounds in a 2D game space.
  * 
  */
-public abstract class Sprite implements GameObject {
+public abstract class GameObjectImpl implements GameObject {
 
     private Point2D position;
     private Vector2D velocity;
     private BoundingBox bounds;
-    private Optional<Image> image = Optional.empty();
 
     /**
      * Constructor for an object living in the 2D space The coordinates are
@@ -33,19 +28,12 @@ public abstract class Sprite implements GameObject {
      *            a rectangular bounds that describes the area occupied by the
      *            object
      */
-    public Sprite(final Point2D position, final Vector2D velocity, final BoundingBox bounds) {
+    public GameObjectImpl(final Point2D position, final Vector2D velocity, final BoundingBox bounds) {
         this.position = position;
         this.velocity = velocity;
         this.bounds = bounds;
     }
 
-    public void setImage(final Image image) {
-        this.image = Optional.of(image);
-    }
-
-    public Image getImage() {
-        return this.image.orElse(null);
-    }
 
     public void setPosition(final double x, final double y) {
         this.position = new Point2D(x, y);
@@ -57,7 +45,7 @@ public abstract class Sprite implements GameObject {
     }
 
     public void setVelocity(final double x, final double y) {
-        this.velocity.setVector(x, y);
+        this.velocity = Vector2D.valueOfCartesian(x, y);
     }
 
     public Vector2D getVelocity() {
@@ -77,8 +65,16 @@ public abstract class Sprite implements GameObject {
      * @param inc
      *            the increment
      */
-    public void incSpeed(final int inc) {
-        this.getVelocity().setVector(this.getVelocity().getX() + inc, this.getVelocity().getY() + inc);
+    public void incSpeed(final double inc) {
+        this.getVelocity().setMagnitude(this.getSpeed() + inc);
+    }
+    
+    /**
+     * Set the magnitude of the velocity vector
+     * @param s the new speed
+     */
+    public void setSpeed(final double s){
+        this.getVelocity().setMagnitude(s);
     }
 
     /**
@@ -95,23 +91,32 @@ public abstract class Sprite implements GameObject {
         this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());
     }
 
-    /**
-     * {@inheritDoc} according to the current position
-     */
     public void setBounds(final double width, final double height) {
-        this.bounds = new BoundingBox(this.position.getX(), this.position.getY(), width, height);
+        if (width < 0 || height < 0) {
+            throw new IllegalArgumentException();
+        } else {
+            this.bounds = new BoundingBox(this.position.getX(), this.position.getY(), width, height);
+        }
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public BoundingBox getBounds() {
         return this.bounds;
     }
-
+    
     /**
-     * {@inheritDoc}
+     * @return the width of the bounding box of this object
      */
+    public double getWidth(){
+        return this.getBounds().getWidth();
+    }
+    
+    /**
+     * @return the height of the bounding box of this object
+     */
+    public double getHeight(){
+        return this.getBounds().getHeight();
+    }
+
     public void update(final double time) {
         this.updatePosition(time);
         this.setBounds(getBounds().getWidth(), getBounds().getHeight());
@@ -128,27 +133,14 @@ public abstract class Sprite implements GameObject {
                 this.getPosition().getY() + this.getVelocity().getY() * time);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean collidedWith(final GameObject object) {
         return this.getBounds().intersects(object.getBounds());
     }
 
-    public void render(final GraphicsContext gc) {
-        if (this.image.isPresent()) {
-            gc.drawImage(this.image.get(), this.getPosition().getX(), this.getPosition().getY(),
-                    this.getBounds().getWidth(), this.getBounds().getHeight());
-        } else {
-            this.defaultRender(gc);
-        }
-    }
-
-    protected abstract void defaultRender(final GraphicsContext gc);
-
     public String toString() {
-        String s = " Position = " + this.position + "\n\t  Velocity = " + this.velocity;
-        return s;
+        return this.getClass().getName().substring(15).toUpperCase() + "\nPos:" + "(" + this.getPosition().getX() + ","
+                + this.getPosition().getY() + ")" + "\nVel:" + this.getVelocity() + "\n";
+
     }
 
 }

@@ -1,22 +1,18 @@
 package breakout.model;
 
-import breakout.model.phisycs.BoundingBox;
-import breakout.model.phisycs.Vector2D;
+import breakout.model.physics.BoundingBox;
+import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
 
-public abstract class BrickImpl extends Sprite implements Brick {
+public class BrickImpl extends GameObjectImpl implements Brick {
 
     private int remainingLife;
     private BrickType brickType;
-    private Color color;
     
-    public BrickImpl(BrickType brickType, Point2D position, double brickWidth, double brickHeight, final Color color) {
+    public BrickImpl(BrickType brickType, Point2D position, double brickWidth, double brickHeight) {
         super(position, Vector2D.ZERO, new BoundingBox(position.getX(), position.getY(), brickWidth, brickHeight));
         this.brickType = brickType;
         this.remainingLife = this.brickType.getLife();
-        this.color = color;
     }
 
     public int getRemainingLife() {
@@ -25,10 +21,8 @@ public abstract class BrickImpl extends Sprite implements Brick {
 
 
     public void hit() {
-        this.remainingLife = this.remainingLife - this.decLife();
+        this.remainingLife = this.remainingLife - this.brickType.decLife();
      }
-    
-    public abstract int decLife();
     
 
     public boolean isDead() {
@@ -43,14 +37,4 @@ public abstract class BrickImpl extends Sprite implements Brick {
     public BrickType getBrickType(){
         return this.brickType;
     }
-    
-    public Color getBrickColor(){
-        return this.color;
-    }
-    
-    public void defaultRender(final GraphicsContext gc){
-        gc.setFill(this.color);
-        gc.fillRect(this.getPosition().getX(), this.getPosition().getY(), this.getBounds().getWidth(), this.getBounds().getHeight());
-    }
-
 }

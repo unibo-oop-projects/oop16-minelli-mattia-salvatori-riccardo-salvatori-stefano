@@ -2,27 +2,21 @@ package breakout.model;
 
 import java.util.List;
 
-import breakout.model.phisycs.BoundingBox;
-import breakout.model.phisycs.Vector2D;
-import breakout.view.Colors;
+import breakout.model.physics.BoundingBox;
+import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
-import javafx.scene.canvas.GraphicsContext;
 
 /**
  * A simple class to define the paddle used by the player.
  *
  */
-public class Bar extends Sprite {
+public class Paddle extends GameObjectImpl {
     
-
-
-
-
     private int movementSpeed;
     private Point2D lastCheckedPos;
 
     /**
-     * Constructor that create a {@link Sprite} for the Bar. The angle is
+     * Constructor that create a {@link GameObjectImpl} for the Paddle. The angle of the velocity vector is
      * automatically set to 0 so that the paddle is always perpendicular to the
      * x-axis
      * 
@@ -39,8 +33,8 @@ public class Bar extends Sprite {
      * @param height
      *            the height of the reactangular bounding box
      */
-    public Bar(final double posX, final double posY, final int speed, final double width, final double height) {
-        super(new Point2D(posX, posY), new Vector2D(speed, 0), new BoundingBox(posX, posY, width, height));
+    public Paddle(final double posX, final double posY, final int speed, final double width, final double height) {
+        super(new Point2D(posX, posY), Vector2D.ZERO, new BoundingBox(posX, posY, width, height));
         this.movementSpeed = speed;
     }
 
@@ -67,7 +61,7 @@ public class Bar extends Sprite {
      */
     public void update(final double time, final List<Wall> wallList) {
         super.update(time);
-        for (Wall w : wallList) {
+        for (final Wall w : wallList) {
             if (this.collidedWith(w)) {
                 this.setPosition(lastCheckedPos.getX(), lastCheckedPos.getY());
             }
@@ -76,10 +70,5 @@ public class Bar extends Sprite {
         this.setVelocity(Point2D.ZERO.getX(), Point2D.ZERO.getY());
     }
 
-    @Override
-    protected void defaultRender(GraphicsContext gc) {
-        gc.setFill(Colors.CLASSIC_RED.get());
-        gc.fillRect(getPosition().getX(), getPosition().getY(), getBounds().getWidth(), getBounds().getHeight()); 
-    }
 
 }

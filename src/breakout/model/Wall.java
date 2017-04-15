@@ -1,20 +1,25 @@
 package breakout.model;
 
-import breakout.model.phisycs.BoundingBox;
-import breakout.model.phisycs.Vector2D;
-import breakout.view.Colors;
+import breakout.model.physics.BoundingBox;
+import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
-import javafx.scene.canvas.GraphicsContext;
 
 /**
  * A class that describes an uncrossable and undestroyable object with no speed.
  *
  */
-public class Wall extends Sprite {
+public class Wall extends GameObjectImpl {
+    
+    @SuppressWarnings("unused")
+    private enum Position {
+        SIDE_WALL,
+
+        UPPER_WALL;
+    }
     
 
     /**
-     * Constructor to create a {@link Sprite} for a Wall.
+     * Constructor to create a {@link GameObjectImpl} for a Wall.
      * The velocity of this object is always set to 0.
      * 
      * @param x the x coordinate of the upperleft corner of it's rectangular bounds
@@ -25,18 +30,29 @@ public class Wall extends Sprite {
     public Wall(final double x, final double y, final double width, final double height) {
         super(new Point2D(x, y), Vector2D.ZERO, new BoundingBox(x, y, width, height));
     }
-    
+
+
     @Override
-    public void render(GraphicsContext gc) {
-        gc.setFill(Colors.CLASSIC_GREY.get());
-        gc.fillRect(this.getPosition().getX(), this.getPosition().getY(), this.getBounds().getWidth(),
-                this.getBounds().getHeight());
+    public void setVelocity(double x, double y) {
     }
 
     @Override
-    protected void defaultRender(final GraphicsContext gc) {
-        
+    public void incSpeed(double inc) {
     }
+
+
+    @Override
+    public void setSpeed(double s) {
+    }
+
+    @Override
+    public void invertVelocityY() {
+    }
+
+    @Override
+    public void invertVelocityX() {
+    }
+
     
 
 }

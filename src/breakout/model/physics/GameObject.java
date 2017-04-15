@@ -1,7 +1,6 @@
-package breakout.model.phisycs;
+package breakout.model.physics;
 
 import javafx.geometry.Point2D;
-import javafx.scene.canvas.GraphicsContext;
 
 /**
  * The main interface that defines default methods for all the objects in the
@@ -57,7 +56,7 @@ public interface GameObject {
      * 
      * @param bounds
      */
-    void setBounds(final double width, final double height);
+    void setBounds(final double width, final double height) throws IllegalArgumentException;
 
     /**
      * Update the object as a function of time
@@ -71,14 +70,10 @@ public interface GameObject {
      * Check if two object collide with eachother
      * 
      * @param object
-     * @return true if the two objects collide false otherwise
+     * @return true if the two objects collide.<br/>
+     *         false otherwise
      */
     boolean collidedWith(final GameObject object);
 
-    /**
-     * 
-     * @param gc
-     */
-    void render(final GraphicsContext gc);
 
 }
