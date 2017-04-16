@@ -13,17 +13,16 @@ import javafx.scene.text.Text;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
-
 /**
  * The Main Menù of the game.
  */
 public class MainMenu extends Scene {
-    
+
     private static final double BUTTON_HEIGHT = 200;
     private static final double BUTTON_WIDTH = 600;
     private static final Font BUTTON_FONT = Font.loadFont("file:res/Fonts/PixelFont.ttf", 25);
     private static final Font LOGO_FONT = Font.loadFont("file:res/Fonts/PixelFont.ttf", 80);
-    
+
     private final Stage mainStage;
     private final BorderPane panel = new BorderPane();
     private final Text breakout = new Text("\nBREAKOUT");
@@ -33,46 +32,53 @@ public class MainMenu extends Scene {
     private final Button score = new Button("Scores");
     private final Button exit = new Button("Exit");
     private final VBox vbox = new VBox(classic, advanced, levels, score, exit);
-    
 
     public MainMenu(final Stage mainStage) {
-        super(new StackPane());
-        
+        super(new StackPane(), mainStage.getWidth(), mainStage.getHeight());
+
         this.mainStage = mainStage;
-        
+
         this.panel.setId("menu_image");
-        
+
         this.breakout.setFont(LOGO_FONT);
         this.breakout.setId("logo");
-        
+
         this.classic.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         this.classic.setId("menu_button");
         this.classic.setFont(BUTTON_FONT);
         this.classic.setAlignment(Pos.CENTER_LEFT);
         this.classic.setOnMousePressed(e -> {
-            this.mainStage.setScene(new ClassicGameScreen(this.mainStage));
+            this.mainStage.setScene(new ClassicGameScene(this.mainStage));
             this.setStage();
         });
-        
+        this.classic.setOnMouseEntered(e -> {
+            this.panel.setId("menu_image");
+        });
         this.advanced.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         this.advanced.setId("menu_button");
         this.advanced.setFont(BUTTON_FONT);
         this.advanced.setAlignment(Pos.CENTER_LEFT);
-        this.advanced.setOnMousePressed(e -> {          
-            this.mainStage.setScene(new AdvancedGameScreen(this.mainStage));
+        this.advanced.setOnMousePressed(e -> {
+            this.mainStage.setScene(new AdvancedGameScene(this.mainStage));
             this.setStage();
         });
-        
+        this.advanced.setOnMouseEntered(e -> {
+            this.panel.setId("menu_image_advanced");
+        });
+
         this.levels.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         this.levels.setId("menu_button");
         this.levels.setFont(BUTTON_FONT);
         this.levels.setAlignment(Pos.CENTER_LEFT);
-        
+        this.levels.setOnMouseEntered(e -> {
+            this.panel.setId("menu_image_level");
+        });
+
         this.score.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         this.score.setId("menu_button");
         this.score.setFont(BUTTON_FONT);
         this.score.setAlignment(Pos.CENTER_LEFT);
-        
+
         this.exit.setPrefSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         this.exit.setId("menu_button");
         this.exit.setFont(BUTTON_FONT);
@@ -89,19 +95,17 @@ public class MainMenu extends Scene {
         this.panel.setCenter(vbox);
         this.setRoot(panel);
         BorderPane.setAlignment(this.breakout, Pos.TOP_CENTER);
-        this.getStylesheets().add("stylesheet.css");   
+        this.getStylesheets().add("stylesheet.css");
     }
-    
+
     /**
-     * Sets the stage to the desired values 
-     */ 
-    private void setStage(){
+     * Sets the stage to the desired values
+     */
+    private void setStage() {
         this.mainStage.setWidth(Screen.getPrimary().getBounds().getWidth());
         this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight());
         this.mainStage.setMaximized(true);
     }
-
-    
 
 }
 
