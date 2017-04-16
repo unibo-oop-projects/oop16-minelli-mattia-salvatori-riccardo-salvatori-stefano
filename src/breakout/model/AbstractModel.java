@@ -1,5 +1,6 @@
 package breakout.model;
 
+import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -16,8 +17,10 @@ import breakout.model.physics.GameObject;
 public abstract class AbstractModel implements Model {
 
    
+    private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+    private static final double SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
     private final static double BALL_STARTING_ANGLE = 90;
-    private final static int PLAYER_LIFE = 16;
+    private final static int PLAYER_LIFE = 4;
 
     private final int ballRadius;
     private final int paddleWidth;
@@ -85,6 +88,7 @@ public abstract class AbstractModel implements Model {
                                                     // levels
                                                     // you play always the last
                                                     // one
+                    
                 }
             }
         }
@@ -92,7 +96,7 @@ public abstract class AbstractModel implements Model {
     
     /**
      * Update the objects in the given list.<br/>
-     * It also Remove from that list the objects that has to be removed
+     * It also removes from that list the objects that has to be removed after the update
      * according to the method {@link #checkFall()}.
      * 
      * @param list

@@ -13,22 +13,38 @@ import javafx.geometry.Point2D;
  *
  */
 public class PowerUpGenerator {
-    
+
     private List<PowerUpType> types;
     private int probability;
-    
-    public PowerUpGenerator(final int probability){
-            this.types = new ArrayList<>(Arrays.asList(PowerUpType.LongBar , PowerUpType.SpeedDown));
-            this.probability = probability;
-            System.out.println(types);
-    }
-    
-    
-    
+
     /**
-     * Randomly generates a power up in the given position 
-     * @param brick The destoyed brick 
-     * @return A spefic power up 
+     * Constructor for a power up generator
+     * 
+     * @param probability
+     *            the probability(0-100) to generate a power up 
+     */
+    public PowerUpGenerator(final int probability) throws IllegalArgumentException  {
+        if(probability<0 || probability>100){
+            throw new IllegalArgumentException();
+        }
+        this.types = new ArrayList<>(Arrays.asList(
+                PowerUpType.SpeedUP,
+                PowerUpType.SpeedDown,
+                PowerUpType.FireBall,
+                PowerUpType.LifePlusOne,
+                PowerUpType.LongBar,
+                PowerUpType.ShortBar,
+                PowerUpType.ThreeBall));
+        this.probability = probability;
+        System.out.println(types);
+    }
+
+    /**
+     * Randomly generates a power up in the given position from all the possible power up
+     * 
+     * @param pos
+     *            The position where the power up must spawn
+     * @return A spefic power up
      */
     public Optional<PowerUp> generateFrom(final Point2D pos){
         Random r = new Random();

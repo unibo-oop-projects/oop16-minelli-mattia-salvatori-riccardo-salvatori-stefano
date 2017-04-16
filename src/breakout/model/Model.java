@@ -67,7 +67,7 @@ public interface Model {
     GameStatus getGameStatus();
     
     /**
-     * The main function that update objects in the game and the game itself
+     * The main function that update evry objects in the game and the game itself
      * 
      * @param the elapsed time from a previous update
      */

@@ -25,12 +25,14 @@ public interface Brick extends GameObject {
     BrickType getBrickType();
     
     /**
-     * A function that must be called when the ball collide with a brick
+     * A method that must be called when the ball collide with a brick
      */
     void hit();
     
     /**
-     * @return whether the brick is destroyed or not
+     * A method that tells you if the brick is destroyed or not
+     * @return true if the brick is destoryed.<br/>
+     *         false otherwise
      */
     boolean isDead();
     

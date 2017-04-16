@@ -53,8 +53,8 @@ public class Paddle extends GameObjectImpl {
     }
 
     /**
-     * Update the bar object.
-     * If the bar collides with a wall , the paddle is replaced in the last known position with no collisions with that wall.
+     * Update the paddle.
+     * If the paddle collides with a wall , the paddle is replaced in the last known position with no collisions with that wall.
      * Then the velocity is setted to zero.
      * @param time the elapsed time
      * @param wallList the list of walls 

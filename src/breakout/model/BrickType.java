@@ -8,19 +8,24 @@ package breakout.model;
 
 public enum BrickType {
 
-    ONE_CLASSIC(1, Bricks.SIMPLE), 
-    THREE_CLASSIC(3, Bricks.SIMPLE), 
-    FIVE_CLASSIC(5, Bricks.SIMPLE), 
-    SEVEN_CLASSIC(7,Bricks.SIMPLE);
+    /**
+     * Bricks types for a classic model
+     */
+    ONE_CLASSIC(1, BrickStructure.SIMPLE), 
+    THREE_CLASSIC(3, BrickStructure.SIMPLE), 
+    FIVE_CLASSIC(5, BrickStructure.SIMPLE), 
+    SEVEN_CLASSIC(7,BrickStructure.SIMPLE);
+    
+    //TODO brick type for advanced model
     
     
     
     
     
     private int value;
-    private Bricks type;
+    private BrickStructure type;
 
-    private BrickType(final int value, final Bricks type) {
+    private BrickType(final int value, final BrickStructure type) {
         this.value = value;
         this.type = type;
     }
@@ -47,9 +52,9 @@ public enum BrickType {
     }
     
     /**
-     * @return 
+     * @return the brick structur that "implement" this brick
      */
-    public Bricks getType() {
+    public BrickStructure getType() {
         return this.type;
     }
     
@@ -57,26 +62,35 @@ public enum BrickType {
         return this.name();
     }
 
-    public enum Bricks {
+    private enum BrickStructure {
 
+        /**
+         * A brick that is destroyed with one hit
+         */
         SIMPLE(1, 1),
 
+        /**
+         * A brick that is destroyed with 3 hit
+         */
         HARD(3, 1),
 
-        UNDESTROYABLE(1, 0); //this type is undestroyable by a normal ball hit
+        /**
+         * This type is undestroyable by a normal ball hit
+         */
+        UNDESTROYABLE(1, 0); 
 
         private int life;
         private int decLife;
 
         /**
-         * Instanciate a brick type
+         * Instanciate a brick structure
          * 
          * @param life
          *            the number of hits needed to destroy this type of brick
          * @param decLife
          *            how much life this type of brick loses when hit
          */
-        Bricks(final int life, final int decLife) {
+        BrickStructure(final int life, final int decLife) {
             this.life = life;
             this.decLife = decLife;
         }

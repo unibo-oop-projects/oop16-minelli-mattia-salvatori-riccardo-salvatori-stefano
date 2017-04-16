@@ -84,7 +84,6 @@ public class LevelImpl implements Level {
 
     @Override
     public int getPowerUpSpawnProbability() {
-        // TODO Auto-generated method stub
         return this.prob;
     }
 

@@ -10,6 +10,7 @@ import javafx.geometry.Point2D;
  */
 public class Wall extends GameObjectImpl {
     
+    //TODO define wall types
     @SuppressWarnings("unused")
     private enum Position {
         SIDE_WALL,

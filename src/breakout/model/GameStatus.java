@@ -6,7 +6,7 @@ package breakout.model;
  */
 public enum GameStatus {
     /**
-     * Player win if all bricks are destroyed
+     * Player win if he complets all levels
      */
     Won,
     /**
@@ -19,7 +19,7 @@ public enum GameStatus {
     Running,
     
     /**
-     * 
+     * The game is stopped
      */
     Stopped;
 }

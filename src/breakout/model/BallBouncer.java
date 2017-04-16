@@ -28,7 +28,6 @@ public enum BallBouncer implements BounceHandler<Ball> {
             } else {
                 who.getVelocity().setAngle(40);
                 who.invertVelocityY();
-                //who.invertVelocityX();
             }
 
         } else {
@@ -47,8 +46,9 @@ public enum BallBouncer implements BounceHandler<Ball> {
             final double right = which.getPosition().getX() + 3 * which.getBounds().getWidth() / 4;
 
             if (who.getPosition().getX() < left) {
-                who.getVelocity().setAngle(-40);
+                who.getVelocity().setAngle(40);
                 who.invertVelocityY();
+                who.invertVelocityX();
             } else if (who.getPosition().getX() < mid) {
                 who.getVelocity().setAngle(75);
                 who.invertVelocityX();
@@ -57,8 +57,9 @@ public enum BallBouncer implements BounceHandler<Ball> {
                 who.getVelocity().setAngle(-75);
             } else {
                 who.getVelocity().setAngle(40);
-                who.invertVelocityX();
+                who.invertVelocityY();
             }
+
 
         } else if (which instanceof Wall) {
             if (Math.abs(who.getBounds().overlapX(which)) < Math.abs(who.getBounds().overlapY(which))) {
@@ -69,8 +70,9 @@ public enum BallBouncer implements BounceHandler<Ball> {
         }
 
     }),
-    
-    RANDOM_BOUNCE((who,which)->{});
+
+    RANDOM_BOUNCE((who, which) -> {
+    });
 
     private BounceHandler<Ball> b;
 
