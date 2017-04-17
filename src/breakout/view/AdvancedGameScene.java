@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import breakout.controller.AdvancedGameLoop;
 import breakout.model.AdvancedMode;
 import breakout.model.Brick;
 import breakout.model.BrickImpl;
@@ -50,13 +49,13 @@ public class AdvancedGameScene extends AbstractGameScene {
         this.score.setFont(this.getFont());
         this.score.setId(this.getTextStyle());
         this.score.relocate(SCORE_POSITION, 0);
-        this.updateScore(1000);//TODO solo di prova: ver√† fatto nel loop
+        this.updateScore(1000);//TODO solo di prova: ver‡ fatto nel loop
         
         this.level.setFont(this.getFont());
         this.level.setId(this.getTextStyle());
         this.level.relocate(LEVEL_POSITION, 0);
         
-        this.updateLife(8);//TODO solo di prova: ver√† fatto nel loop
+        this.updateLife(8);//TODO solo di prova: ver‡ fatto nel loop
         
         this.getStatsContainer().setStyle(
                 "-fx-background-image: url(\"file:res/Images/statsBackground.png\");-fx-background-size:stretch;-fx-border-color: black;-fx-border-width:5;");
