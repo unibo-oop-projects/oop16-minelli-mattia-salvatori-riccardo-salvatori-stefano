@@ -4,45 +4,53 @@ import javafx.geometry.Point2D;
 
 /**
  * A class that defines an AABB bounding box.<br/>
- * It adds some methods to {@link javafx.geometry.BoundingBox} 
+ * It adds some methods to {@link javafx.geometry.BoundingBox}
  *
  */
 public class BoundingBox extends javafx.geometry.BoundingBox {
 
-    public BoundingBox(double minX, double minY, double width, double height) {
+    /* The vertices of the bounding box */
+    private final Point2D upLeft;
+    private final Point2D upRight;
+    private final Point2D bottomRight;
+    private final Point2D bottomLeft;
+
+    /**
+     * See {@link BoundingBox}. 
+     */
+    public BoundingBox(final double minX, final double minY, final double width, final double height) {
         super(minX, minY, width, height);
+        this.upLeft = new Point2D(this.getMinX(), this.getMinY());
+        this.upRight = new Point2D(upLeft.getX() + this.getWidth(), upLeft.getY());
+        this.bottomRight = new Point2D(this.getMaxX(), this.getMaxY());
+        this.bottomLeft = new Point2D(this.getMinX(), this.getMaxY());
     }
 
     /**
-     * @param collided the object colliding with this bounding box
-     * @return a double rappresenting the width of the rectangle formed by the intersections of the two colliding boundingbox 
+     * @param collided
+     *            the object colliding with this bounding box
+     * @return a double rappresenting the width of the rectangle formed by the
+     *         intersections of the two colliding boundingbox
      */
-    public double overlapX(final GameObject collided) {
-        final Point2D upLeft = new Point2D(this.getMinX(), this.getMinY());
-        final Point2D upRight = new Point2D(upLeft.getX() + this.getWidth(), upLeft.getY());
-        final Point2D bottomRight = new Point2D(this.getMaxX(), this.getMaxY());
-
-        if (collided.getBounds().contains(upRight) || collided.getBounds().contains(bottomRight)) {
-            return upRight.getX() - collided.getBounds().getMinX();
+    public double overlapX(final BoundingBox collided) {
+        if (collided.contains(upRight) || collided.contains(bottomRight)) {
+            return Math.abs(upRight.getX() - collided.getMinX());
         } else {
-            return collided.getBounds().getMaxX() - upLeft.getX();
+            return Math.abs(collided.getMaxX() - bottomLeft.getX());
         }
     }
 
-    
     /**
-     * @param collided the object colliding with this bounding box
-     * @return a double rappresenting the height of the rectangle formed by the intersections of the two colliding boundingbox 
+     * @param collided
+     *            the object colliding with this bounding box
+     * @return a double rappresenting the height of the rectangle formed by the
+     *         intersections of the two colliding boundingbox
      */
-    public double overlapY(final GameObject collided) {
-        final Point2D upLeft = new Point2D(this.getMinX(), this.getMinY());
-        final Point2D upRight = new Point2D(upLeft.getX() + this.getWidth(), upLeft.getY());
-        final Point2D bottomRight = new Point2D(this.getMaxX(), this.getMaxY());
-
-        if (collided.getBounds().contains(upRight) || collided.getBounds().contains(upLeft)) {
-            return upRight.getY() - collided.getBounds().getMaxY();
+    public double overlapY(final BoundingBox collided) {
+        if (collided.contains(upRight) || collided.contains(upLeft)) {
+            return Math.abs(upRight.getY() - collided.getMaxY());
         } else {
-            return bottomRight.getY() - collided.getBounds().getMinY();
+            return Math.abs(bottomRight.getY() - collided.getMinY());
         }
     }
 

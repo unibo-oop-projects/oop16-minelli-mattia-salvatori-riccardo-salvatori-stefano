@@ -6,20 +6,20 @@ package breakout.model;
  */
 public enum GameStatus {
     /**
-     * Player win if he complets all levels
+     * Player win if he complets all levels.
      */
     Won,
     /**
-     * The game is over when the player loose all his lives
+     * The game is over when the player loose all his lives.
      */
     Over,
     /**
      * The game is running.
      */
     Running,
-    
+
     /**
-     * The game is stopped
+     * The game is stopped.
      */
     Stopped;
 }

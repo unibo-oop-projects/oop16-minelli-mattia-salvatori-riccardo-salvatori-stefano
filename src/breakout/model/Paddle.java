@@ -10,15 +10,15 @@ import javafx.geometry.Point2D;
  * A simple class to define the paddle used by the player.
  *
  */
-public class Paddle extends GameObjectImpl {
+public class Paddle extends AbstractGameObject {
     
-    private int movementSpeed;
-    private Point2D lastCheckedPos;
+    private final int movementSpeed;
+
 
     /**
-     * Constructor that create a {@link GameObjectImpl} for the Paddle. The angle of the velocity vector is
-     * automatically set to 0 so that the paddle is always perpendicular to the
-     * x-axis
+     * Constructor that create the game object paddle. The
+     * angle of the velocity vector is automatically set to 0 so that the paddle
+     * is always perpendicular to the x-axis
      * 
      * @param posX
      *            the x coordinate of the upperleft corner of it's rectangular
@@ -39,36 +39,54 @@ public class Paddle extends GameObjectImpl {
     }
 
     /**
-     * Move the bar left along the x-axis
+     * Move the bar left along the x-axis.
      */
     public void moveLeft() {
         this.setVelocity(-this.movementSpeed, 0);
     }
 
     /**
-     * Move the bar right along the x-axis
+     * Move the bar right along the x-axis.
      */
     public void moveRight() {
         this.setVelocity(this.movementSpeed, 0);
     }
 
     /**
-     * Update the paddle.
-     * If the paddle collides with a wall , the paddle is replaced in the last known position with no collisions with that wall.
+     * Update the paddle. If the paddle collides with a wall , the paddle is
+     * replaced in the last known position with no collisions with that wall.
      * Then the velocity is setted to zero.
-     * @param time the elapsed time
-     * @param wallList the list of walls 
+     * 
+     * @param time
+     *            the elapsed time
+     * @param wallList
+     *            the list of walls
      */
     public void update(final double time, final List<Wall> wallList) {
         super.update(time);
+
+        // check for collision with walls. If a collsion is detected the paddle
+        // is restored to a uncollided position
         for (final Wall w : wallList) {
             if (this.collidedWith(w)) {
-                this.setPosition(lastCheckedPos.getX(), lastCheckedPos.getY());
+                if (this.isMovingRight()) {
+                    this.setPosition(w.getPosition().getX() - this.getWidth() + 1, this.getPosition().getY());
+                } else {
+                    this.setPosition(w.getPosition().getX() + w.getWidth() + 1, this.getPosition().getY());
+                }
             }
         }
-        this.lastCheckedPos = this.getPosition();
+ 
+        //Stop the paddle
         this.setVelocity(Point2D.ZERO.getX(), Point2D.ZERO.getY());
     }
 
+    /**
+     * @return true of the paddle is moving right.<br/>
+     *         false otherwise
+     */
+    private boolean isMovingRight() {
+        return (this.getVelocity().getX() >= 0);
+    }
 
 }

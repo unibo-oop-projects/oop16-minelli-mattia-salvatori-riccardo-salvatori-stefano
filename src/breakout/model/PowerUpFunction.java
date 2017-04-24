@@ -1,12 +1,12 @@
 package breakout.model;
 
 /**
- * Functional interface for powerup effect.
+ * Functional interface for power up effect.
  */
 public interface PowerUpFunction {
-    
+
     /**
-     * This method that determines the function of the powerup on the game
+     * This method determines the effect of the powerup on the game.
      * 
      * @param model
      *            the model in which apply this function

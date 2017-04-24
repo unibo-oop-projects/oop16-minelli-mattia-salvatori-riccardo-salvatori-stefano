@@ -8,33 +8,42 @@ import breakout.model.physics.GameObject;
 import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
 
-public class Ball extends GameObjectImpl {
+/**
+ * Defines the game object of the ball. 
+ */
+public class Ball extends AbstractGameObject {
 
+    //For better movement management
     private Optional<GameObject> lastCollidedWith = Optional.empty();
-    private BounceHandler<Ball> bouncer = BallBouncer.STANDARD_BOUNCE;
-        
-
+    
+    private BounceHandler<Ball> bouncer = BallBouncer.CLASSIC_BOUNCE;
 
     /**
-     * A user friendly constructor to create a {@link GameObjectImpl} for a Ball.
+     * Constructor to create a Ball.
      *
-     * @param x the x coordinate of the upperleft corner of it's rectangular bounds
-     * @param y the y coordinate of the upperleft corner of it's rectangular bounds
-     * @param speed the magnitude of the velocity vector
-     * @param angle the vector angle relatively to the x-axis
-     * @param width the width of the rectangular box that contains the ball
-     * @param height the height of the rectangular box that contains the ball
+     * @param x
+     *            the x coordinate of the upperleft corner of it's rectangular
+     *            bounds
+     * @param y
+     *            the y coordinate of the upperleft corner of it's rectangular
+     *            bounds
+     * @param speed
+     *            the magnitude of the velocity vector
+     * @param angle
+     *            the angle of the velocity vector
+     * @param radius
+     *            the ball's radius
      */
-    public Ball(final double x, final double y, final int speed, final double angle, final double width,
-            final double height) {
-        super(new Point2D(x, y), Vector2D.valueOfPolar(speed, angle), new BoundingBox(x, y, width, height));
+    public Ball(final double x, final double y, final int speed, final double angle, final double radius) {
+        super(new Point2D(x, y), Vector2D.valueOfPolar(speed, angle), new BoundingBox(x, y, radius * 2, radius * 2));
 
     }
 
     /**
-     * The function to be called when the ball hits any object
+     * The function to be called when the ball hits any object.
      * 
-     * @param the object on which the ball has to bounce
+     * @param collided
+     *            the object on which the ball has to bounce
      */
     public void bounce(final GameObject collided) {
         if (!this.lastCollidedWith.equals(Optional.of(collided)) || !this.lastCollidedWith.isPresent()) {
@@ -42,15 +51,33 @@ public class Ball extends GameObjectImpl {
             this.lastCollidedWith = Optional.of(collided);
         }
     }
-    
-    public boolean isOnFire(){
-      return this.bouncer.equals(BallBouncer.FIRE_BOUNCE);
-    }
-    
-    public void setBounce(final BallBouncer b){
-        this.bouncer = b;
+
+    /**
+     * @return true if this ball is on fire.<br/>
+     *         false otherwise
+     */
+    public boolean isOnFire() {
+        return this.bouncer.equals(BallBouncer.FIRE_BOUNCE);
     }
 
+    /**
+     * Set this ball with a particular bounce property defined in
+     * {@link BallBouncer}.
+     * 
+     * @param bouncer
+     *            the type of bounce to be set
+     */
+    public void setBounce(final BallBouncer bouncer) {
+        this.bouncer = bouncer;
+    }
 
+    /**
+     * Getter for the radius of the ball.
+     * 
+     * @return the radius of the ball
+     */
+    public double getRadius() {
+        return this.getWidth() / 2;
+    }
 
 }

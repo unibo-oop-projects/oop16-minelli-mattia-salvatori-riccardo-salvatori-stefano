@@ -9,25 +9,34 @@ package breakout.model;
 public enum BrickType {
 
     /**
-     * Bricks types for a classic model
+     * Bricks types for a classic model.
      */
     ONE_CLASSIC(1, BrickStructure.SIMPLE), 
     THREE_CLASSIC(3, BrickStructure.SIMPLE), 
     FIVE_CLASSIC(5, BrickStructure.SIMPLE), 
-    SEVEN_CLASSIC(7,BrickStructure.SIMPLE);
-    
-    //TODO brick type for advanced model
-    
-    
-    
-    
-    
-    private int value;
-    private BrickStructure type;
+    SEVEN_CLASSIC(7, BrickStructure.SIMPLE),
 
-    private BrickType(final int value, final BrickStructure type) {
+    /**
+     * Advanced brick type.
+     */
+    UNBREAKABLE_ADVANCED(0, BrickStructure.UNBREAKABLE), 
+    SIMPLE_ADVANCED(5, BrickStructure.SIMPLE), 
+    HARD_ADVANCED(12, BrickStructure.HARD);
+
+    private int value;
+    private BrickStructure structure;
+
+    /**
+     * Defines a brick type.
+     * 
+     * @param value
+     *            point given when the brick is destroyed
+     * @param type
+     *            a structure defined in the enum {@link BrickStructure}
+     */
+    BrickType(final int value, final BrickStructure structure) {
         this.value = value;
-        this.type = type;
+        this.structure = structure;
     }
 
     /**
@@ -41,43 +50,46 @@ public enum BrickType {
      * @return the life of the brick
      */
     public int getLife() {
-        return this.type.life;
+        return this.structure.life;
     }
 
     /**
      * @return how much life this brick lose when hit
      */
     public int decLife() {
-        return this.type.decLife;
+        return this.structure.decLife;
     }
-    
+
     /**
      * @return the brick structur that "implement" this brick
      */
-    public BrickStructure getType() {
-        return this.type;
-    }
-    
-    public String toString(){
-        return this.name();
+    public BrickStructure getStructure() {
+        return this.structure;
     }
 
-    private enum BrickStructure {
+
+
+
+    /**
+     * Enum for all the possible brick structure. A brick straucture defines the
+     * life of a brick and the damage recived when hit
+     */
+    public enum BrickStructure {
 
         /**
-         * A brick that is destroyed with one hit
+         * A brick that is destroyed with one hit.
          */
         SIMPLE(1, 1),
 
         /**
-         * A brick that is destroyed with 3 hit
+         * A brick that is destroyed with 3 hit.
          */
         HARD(3, 1),
 
         /**
-         * This type is undestroyable by a normal ball hit
+         * This type is undestroyable by a normal ball hit.
          */
-        UNDESTROYABLE(1, 0); 
+        UNBREAKABLE(1, 0);
 
         private int life;
         private int decLife;
@@ -93,10 +105,6 @@ public enum BrickType {
         BrickStructure(final int life, final int decLife) {
             this.life = life;
             this.decLife = decLife;
-        }
-        
-        public String toString(){
-            return this.name();
         }
     }
 
