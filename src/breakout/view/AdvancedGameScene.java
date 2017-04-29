@@ -1,124 +1,258 @@
 package breakout.view;
 
+import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Random;
 
 import breakout.controller.AdvancedGameLoop;
 import breakout.model.AdvancedMode;
-import breakout.model.Brick;
-import breakout.model.BrickImpl;
-import breakout.model.BrickType;
 import breakout.model.Level;
 import breakout.model.LevelImpl;
-import breakout.model.Wall;
+import breakout.model.entities.Brick;
+import breakout.model.entities.BrickImpl;
+import breakout.model.entities.BrickType;
+import breakout.model.entities.Wall;
+import breakout.view.graphics.Colors;
+import breakout.view.utils.CustomButton;
+import breakout.view.utils.ViewUtils;
+import javafx.geometry.HPos;
 import javafx.geometry.Point2D;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.StrokeType;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 /**
- * The main Scene for the advance mode game
- * 
+ * The main Scene for the advance mode game.
  */
-public class AdvancedGameScene extends AbstractGameScene {
+public final class AdvancedGameScene extends AbstractGameScene {
+    private static final Font TEXT_FONT = Font.loadFont(ViewUtils.getPath("Fonts/airstrikeacad.ttf"),
+            ViewUtils.widthScaledToScreen(0.0819));
 
-    private static final Font TEXT_FONT = Font.loadFont("file:res/Fonts/airstrikeacad.ttf", 140);
-    private static final double LIFE_SIZE = 30;
-    private static final Image LIFE = new Image("file:res/Images/Balls/Ball_RED.png", LIFE_SIZE, LIFE_SIZE, false,
-            false);
+    private static final double LIFE_SIZE = ViewUtils.widthScaledToScreen(0.0208);
+
+    private static final Image LIFE = new Image(ViewUtils.getPath("Images/Balls/Ball_RED.png"), LIFE_SIZE, LIFE_SIZE,
+            false, false);
+
+    private static final double SCORE_COLUMN_WIDTH = 30;
+
+    private static final double LIFE_COLUMN_WIDTH = 15;
+
+    private static final double LEVEL_COLUMN_WIDTH = 30;
+
+    private static final double MENU_COLUMN_WIDTH = 25;
+
+    private static final int PAUSE_TEXT_TIME = 1000;
+
+    // TODO non devono essere qui
+    private static final double BRICK_WIDTH = ViewUtils.widthScaledToScreen(0.0451);
+    private static final double BRICK_HEIGHT = ViewUtils.heightScaledToScreen(0.0333);
+    private static final double WALL_WIDTH = 1;
+    private static final double WALL_HEIGHT = ViewUtils.heightScaledToScreen(0.9111);
+
     private static final int LIFE_PER_ROW = 8;
-    private static final double LIFE_POSITION_X = (500 * SCREEN_WIDTH) / 1440;
-    private static final double LIFE_POSITION_Y = 25;
-    private static final double SCORE_POSITION = (450 * SCREEN_WIDTH) / 1440;
-    private static final double LEVEL_POSITION = LIFE_POSITION_X + LIFE_PER_ROW * LIFE_SIZE + 50;
 
-    private List<ImageView> life = new ArrayList<>();
+    private static final int MAX_LIFE_ROW = 3;
+
     private final Text score = new Text();
-    private final Text level = new Text("SPACE");
+    private final List<ImageView> life = new ArrayList<>();
+    private final AnchorPane lifePane = new AnchorPane();
+    private final Text levelName = new Text("SPACE");
+    private final Rectangle c = new Rectangle(65, 65);
+    private final CustomButton backMenu = new CustomButton(c, "");
+    // TODO non vanno qui, sono solo per test
+    private final Level classicLevel = new LevelImpl(new Rectangle2D(0, 0, this.getWidth(), this.getHeight()));
+    private final Level classicLevel2 = new LevelImpl(new Rectangle2D(0, 0, this.getWidth(), this.getHeight()));
 
-  
-
+    /**
+     * Constrtuctor of this scene.
+     * 
+     * @param mainStage
+     *            The Stage where the scene is called
+     */
     public AdvancedGameScene(final Stage mainStage) {
         super(mainStage);
-        this.getStatsContainer().getChildren().addAll(this.score,this.level);
-        
-        this.score.setFont(this.getFont());
-        this.score.setId(this.getTextStyle());
-        this.score.relocate(SCORE_POSITION, 0);
-        this.updateScore(1000);//TODO solo di prova: verà fatto nel loop
-        
-        this.level.setFont(this.getFont());
-        this.level.setId(this.getTextStyle());
-        this.level.relocate(LEVEL_POSITION, 0);
-        
-        this.updateLife(8);//TODO solo di prova: verà fatto nel loop
-        
-        this.getStatsContainer().setStyle(
-                "-fx-background-image: url(\"file:res/Images/statsBackground.png\");-fx-background-size:stretch;-fx-border-color: black;-fx-border-width:5;");
-        this.getCanvas().getGraphicsContext2D().drawImage(new Image("file:res/Images/universe.jpg"), 0, 0, this.getCanvas().getWidth(),
-                this.getCanvas().getHeight());
-
-    }
-
-    public void updateLife(final int newLife) {
-        if (this.life.size() > newLife) {
-            for (int i = 0; i < this.life.size() - newLife; i++) {
-                this.getStatsContainer().getChildren().remove(life.get(life.size() - 1));
-            }
-            this.life = this.life.stream().limit(newLife).collect(Collectors.toList());
-        } else {
-            while (this.life.size() < newLife) {
-                final ImageView i = new ImageView(LIFE);
-                this.life.add(i);
-                this.getStatsContainer().getChildren().add(i);
-                i.relocate(
-                        LIFE_POSITION_X + (this.life.size() % LIFE_PER_ROW > 0
-                                ? LIFE.getWidth() * (this.life.size() % LIFE_PER_ROW) : LIFE.getWidth() * LIFE_PER_ROW),
-                        LIFE_POSITION_Y + (this.life.size() % LIFE_PER_ROW > 0
-                                ? LIFE.getHeight() * (this.life.size() / LIFE_PER_ROW)
-                                : LIFE.getHeight() * ((this.life.size() - 1) / LIFE_PER_ROW)));
+        // Generate all the invisible lives
+        for (int row = 0; row < MAX_LIFE_ROW; row++) {
+            for (int x = 0; x < LIFE_PER_ROW; x++) {
+                final ImageView img = new ImageView(LIFE);
+                img.setVisible(false);
+                this.lifePane.getChildren().add(img);
+                img.relocate(x * LIFE_SIZE, (row + 0.5) * LIFE_SIZE);
+                this.life.add(img);
             }
         }
+        this.score.setFont(this.getFont());
+        this.score.setId(this.getTextStyle());
+        this.levelName.setFont(this.getFont());
+        this.levelName.setId(this.getTextStyle());
+        this.backMenu.setImage(new Image(ViewUtils.getPath("Images/Menu_Button.png"), c.getWidth(), c.getHeight(), true, true));
+        this.backMenu.setShapeStroke(StrokeType.OUTSIDE, 3, Color.WHITE);
+        this.backMenu.setOnMouseClicked(e -> {
+            mainStage.setScene(new MainMenu(mainStage));
+        });
+        this.getStatsContainer().setPrefWidth(ViewUtils.SCREEN_WIDTH);
+        this.getStatsContainer().add(score, 0, 0);
+        this.getStatsContainer().add(lifePane, 1, 0);
+        this.getStatsContainer().add(levelName, 2, 0);
+        this.getStatsContainer().add(backMenu, 3, 0);
+        final ColumnConstraints scoreWidth = new ColumnConstraints();
+        scoreWidth.setPercentWidth(SCORE_COLUMN_WIDTH);
+        scoreWidth.setHalignment(HPos.CENTER);
+        final ColumnConstraints lifeWidth = new ColumnConstraints();
+        lifeWidth.setPercentWidth(LIFE_COLUMN_WIDTH);
+        lifeWidth.setHalignment(HPos.CENTER);
+        final ColumnConstraints levelWidth = new ColumnConstraints();
+        levelWidth.setPercentWidth(LEVEL_COLUMN_WIDTH);
+        levelWidth.setHalignment(HPos.LEFT);
+        final ColumnConstraints backMenuWidth = new ColumnConstraints();
+        backMenuWidth.setPercentWidth(MENU_COLUMN_WIDTH);
+        backMenuWidth.setHalignment(HPos.CENTER);
+        this.backMenu.setTranslateX(-(MENU_COLUMN_WIDTH / 100) * this.getStatsContainer().getPrefWidth() / 4);
+        this.getStatsContainer().getColumnConstraints().addAll(scoreWidth, lifeWidth, levelWidth, backMenuWidth);
+        this.getStatsContainer().setId("advanced_stats_container");
+
+        this.createLevel1();
+        this.createLevel2();
+
+        final AdvancedMode model = new AdvancedMode(Arrays.asList(this.classicLevel, this.classicLevel2));
+        final AdvancedGameLoop gameloop = new AdvancedGameLoop(model, this);
+        gameloop.start();
     }
 
+    /**
+     * {@inheritDoc}:<br/>
+     * Shows player's life as a sequence of red balls(each ball is a life).<br/>
+     * When {@link #LIFE_PER_ROW} count is reached additional balls are added in
+     * a row below
+     */
+    public void updateLife(final int newLife) {
+        this.life.stream().forEach(life -> life.setVisible(false));
+        this.life.stream().limit(newLife).forEach(life -> life.setVisible(true));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public void updateScore(final int newScore) {
-        this.score.setText("" + newScore);
-        this.score.relocate(
-                SCORE_POSITION - this.getStatsContainer().getChildren().get(0).getLayoutBounds().getWidth(), 0);
+        this.score.setText(String.valueOf(newScore));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public void updateLevel(final String newLevel) {
-        this.level.setText(newLevel);
+        this.levelName.setText(newLevel);
     }
 
-    @Override
+    /**
+     * {@inheritDoc}
+     */
     public Font getFont() {
         return TEXT_FONT;
     }
 
-    @Override
+    /**
+     * {@inheritDoc}
+     */
     public String getTextStyle() {
         return "advanced_text";
     }
 
-    @Override
+    /**
+     * {@inheritDoc}
+     */
     public String getSceneStyle() {
         return "advanced_screen";
     }
 
-    @Override
-    public void pause() {   
-        
-        super.pause();
+    /**
+     * {@inheritDoc}
+     */
+    public void pause() {
+        if (AdvancedGameLoop.getCurrentGameLoop().isRunning()) {
+            this.showText("PAUSE", PAUSE_TEXT_TIME);
+            AdvancedGameLoop.getCurrentGameLoop().stop();
+        } else {
+            this.showText("RESUMED", PAUSE_TEXT_TIME / 2);
+            AdvancedGameLoop.getCurrentGameLoop().start();
+        }
     }
- 
-    
 
+    // TODO eliminare quando sarà finito l'editor
+    private void createLevel1() {
+        // Crea un primo livello con colori random
+        for (int i = 0; i < 6; i++) {
+            Colors color = null;
+            Brick brick = null;
+            for (int j = 0; j < 10; j++) {
+                color = (Colors) Colors.ADVANCED_HARD.toArray()[new Random().nextInt(Colors.ADVANCED_HARD.size())];
+                final Integer random = new Random().nextInt(5);
+                brick = new BrickImpl(((random != 1) ? BrickType.SIMPLE_ADVANCED : BrickType.HARD_ADVANCED),
+                        new Point2D(j * BRICK_WIDTH + ViewUtils.widthScaledToScreen(0.0486),
+                                i * BRICK_HEIGHT + ViewUtils.heightScaledToScreen(0.0555)),
+                        BRICK_WIDTH, BRICK_HEIGHT);
+                this.classicLevel.addBrick(brick, color);
+            }
+        }
+        this.classicLevel.addWall(new Wall(-1, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
+        this.classicLevel.addWall(new Wall(this.getWidth(), 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
+        this.classicLevel.addWall(new Wall(WALL_WIDTH, 0, this.getWidth() - WALL_WIDTH, 1), Colors.CLASSICGREY);
+        this.classicLevel.setBackground(new Image(ViewUtils.getPath("Images/universe.jpg")));
 
+    }
+    // TODO eliminare quando sarà finito l'editor
+    private void createLevel2() {
+     // Crea un secondo livello con un colore per riga e qualche blocco
+        // indistruttibile
+        for (int i = 0; i < 6; i++) {
+            Colors color = null;
+            Brick brick = null;
+            for (int j = 0; j < 20; j++) {
+                switch (i) {
+                case 0:
+                    color = Colors.BLACK;
+                    break;
+                case 1:
+                    color = Colors.BLUE;
+                    break;
+                case 2:
+                    color = Colors.GREEN;
+                    break;
+                case 3:
+                    color = Colors.OLIVEGREEN;
+                    break;
+                case 4:
+                    color = Colors.LIGHTYELLOW;
+                    break;
+                case 5:
+                    color = Colors.DARKBLUE;
+                    break;
+                default:
+                    color = Colors.PINK;
+                    break;
+                }
+                final Integer random = new Random().nextInt(5);
+                brick = new BrickImpl(((random != 1) ? BrickType.SIMPLE_ADVANCED : BrickType.UNBREAKABLE_ADVANCED),
+                        new Point2D(j * BRICK_WIDTH + ViewUtils.widthScaledToScreen(0.04861),
+                                i * BRICK_HEIGHT + ViewUtils.heightScaledToScreen(0.0555)),
+                        BRICK_WIDTH, BRICK_HEIGHT);
+                this.classicLevel2.addBrick(brick, (random != 1) ? color : Colors.SILVER);
+            }
+        }
 
+        this.classicLevel2.addWall(new Wall(-1, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
+        this.classicLevel2.addWall(new Wall(this.getWidth(), 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
+        this.classicLevel2.addWall(new Wall(WALL_WIDTH, 0, this.getWidth() - WALL_WIDTH, 1), Colors.CLASSICGREY);
+        this.classicLevel2.setBackground(new Image(ViewUtils.getPath("Images/universe4.jpg")));
+
+    }
 }
