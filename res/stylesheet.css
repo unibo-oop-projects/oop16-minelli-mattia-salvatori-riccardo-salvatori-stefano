@@ -1,0 +1,94 @@
+/*Main Menu */
+
+#logo{
+	-fx-fill: white;
+    -fx-stroke: black;
+    -fx-stroke-width: 2;
+}
+
+#menu_button{
+	-fx-background-color: linear-gradient(#DDDDDD 0%, #969696 50%, #808080 51%, #646464 100%);
+	-fx-border-width: 2;
+	-fx-border-color: linear-gradient(to left, red, blue);
+	-fx-text-fill: linear-gradient(to left, #3333FF, #333399);
+
+}
+
+#menu_button:hover {
+	-fx-text-fill: linear-gradient(to left, red, blue);
+	-fx-border-width: 2;
+    -fx-effect: dropshadow( gaussian  , white , 50 , 0.1 , 0 , 0 );
+}
+
+#menu_button:pressed {
+	-fx-text-fill: linear-gradient(to left, red, blue);
+	-fx-border-width: 2;
+    -fx-effect: innershadow( gaussian  , black , 15 , 0.1 , 0 , 0 );
+}
+
+#menu_image {
+	-fx-background-image: url("Images/Breakout2600.png");
+    -fx-background-size: stretch;
+}
+
+#menu_image_advanced {
+	-fx-background-image: url("Images/universe.jpg");
+    -fx-background-size: stretch;
+}
+#menu_image_level {
+	-fx-background-image: url("Images/Levels_Background.png");
+    -fx-background-size: stretch;
+}
+
+
+/*Advanced Game */
+#advanced_button{
+	-fx-text-fill: white;
+	-fx-background-color:#666699;
+	-fx-border-width: 2;
+	-fx-border-color: #333399;
+	-fx-border-radius: 10;
+	-fx-background-radius: 10; 
+	-fx-pref-width: 70px;
+	-fx-pref-height: 70px;
+}
+
+#advanced_button:hover {
+	-fx-border-color: #333399;
+    -fx-effect: innershadow( gaussian  , white , 15 , 0.1 , 0 , 0 );
+}
+
+#advanced_button:pressed {
+	-fx-border-width: 2;
+    -fx-effect: innershadow( gaussian  , black , 15 , 0.1 , 0 , 0 );
+}
+
+#advanced_text{	
+	-fx-fill: white;
+    -fx-stroke: black;
+    -fx-stroke-width: 1;
+}
+
+/*Classic Game */
+
+#classic_screen{
+	-fx-background-color: black;
+}
+
+#classic_text{
+	-fx-fill: grey;
+}
+#classic_button{
+	-fx-pref-width: 70px;
+	-fx-pref-height: 70px;
+}
+
+#classic_button:hover {
+}
+
+#classic:pressed {
+}
+
+
+
+
