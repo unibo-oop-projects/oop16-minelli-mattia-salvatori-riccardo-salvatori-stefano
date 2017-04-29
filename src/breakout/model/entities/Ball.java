@@ -1,10 +1,11 @@
-package breakout.model;
+package breakout.model.entities;
 
 import java.util.Optional;
 
+import breakout.model.BallBouncer;
 import breakout.model.physics.BounceHandler;
-import breakout.model.physics.BoundingBox;
 import breakout.model.physics.GameObject;
+import breakout.model.physics.MyBoundingBox;
 import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
 
@@ -13,10 +14,8 @@ import javafx.geometry.Point2D;
  */
 public class Ball extends AbstractGameObject {
 
-    //For better movement management
     private Optional<GameObject> lastCollidedWith = Optional.empty();
-    
-    private BounceHandler<Ball> bouncer = BallBouncer.CLASSIC_BOUNCE;
+    private BounceHandler<Ball> bouncer;
 
     /**
      * Constructor to create a Ball.
@@ -34,16 +33,30 @@ public class Ball extends AbstractGameObject {
      * @param radius
      *            the ball's radius
      */
-    public Ball(final double x, final double y, final int speed, final double angle, final double radius) {
-        super(new Point2D(x, y), Vector2D.valueOfPolar(speed, angle), new BoundingBox(x, y, radius * 2, radius * 2));
+    public Ball(final double x, final double y, final double speed, final double angle, final double radius) {
+        super(new Point2D(x, y), Vector2D.valueOfPolar(speed, angle), new MyBoundingBox(x, y, radius * 2, radius * 2));
+    }
 
+    /**
+     * Constructor.
+     * 
+     * @param p
+     *            the position
+     * @param v
+     *            the velocity
+     * @param radius
+     *            the radius
+     */
+    public Ball(final Point2D p, final Vector2D v, final double radius) {
+        super(p, v, new MyBoundingBox(p.getX(), p.getY(), radius * 2, radius * 2));
+        this.bouncer =  BallBouncer.ADVANCED_BOUNCE;
     }
 
     /**
      * The function to be called when the ball hits any object.
      * 
      * @param collided
-     *            the object on which the ball has to bounce
+     *            the object on which the ball is bouncing
      */
     public void bounce(final GameObject collided) {
         if (!this.lastCollidedWith.equals(Optional.of(collided)) || !this.lastCollidedWith.isPresent()) {
@@ -51,7 +64,6 @@ public class Ball extends AbstractGameObject {
             this.lastCollidedWith = Optional.of(collided);
         }
     }
-
     /**
      * @return true if this ball is on fire.<br/>
      *         false otherwise
@@ -79,5 +91,14 @@ public class Ball extends AbstractGameObject {
     public double getRadius() {
         return this.getWidth() / 2;
     }
+
+
+
+    @Override
+    public String toString() {
+        return super.toString() + (isOnFire() ? "IS ON FIRE" : "NORMAL");
+
+    }
+
 
 }

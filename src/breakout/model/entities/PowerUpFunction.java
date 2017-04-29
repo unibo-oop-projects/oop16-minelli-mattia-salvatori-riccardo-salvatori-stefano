@@ -1,4 +1,6 @@
-package breakout.model;
+package breakout.model.entities;
+
+import breakout.model.AdvancedMode;
 
 /**
  * Functional interface for power up effect.

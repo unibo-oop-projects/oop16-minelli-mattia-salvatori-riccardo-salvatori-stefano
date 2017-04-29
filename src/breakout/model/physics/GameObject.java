@@ -3,8 +3,7 @@ package breakout.model.physics;
 import javafx.geometry.Point2D;
 
 /**
- * The main interface that defines default methods for all the objects in the
- * game.
+ * An interface that defines the main proprties for all the objects in the game.
  */
 
 public interface GameObject {
@@ -49,7 +48,7 @@ public interface GameObject {
      * 
      * @return BoundingBox.
      */
-    BoundingBox getBounds();
+    MyBoundingBox getBounds();
 
     /**
      * Set a bounding box for this object.
@@ -80,5 +79,6 @@ public interface GameObject {
      *         false otherwise.
      */
     boolean collidedWith(final GameObject object);
+
 
 }

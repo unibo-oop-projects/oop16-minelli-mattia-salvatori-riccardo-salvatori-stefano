@@ -1,6 +1,6 @@
-package breakout.model;
+package breakout.model.entities;
 
-import breakout.model.physics.BoundingBox;
+import breakout.model.physics.MyBoundingBox;
 import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
 
@@ -26,15 +26,11 @@ public class Wall extends AbstractGameObject {
      *            the height of the rectangular box that contains the wall
      */
     public Wall(final double x, final double y, final double width, final double height) {
-        super(new Point2D(x, y), Vector2D.ZERO, new BoundingBox(x, y, width, height));
+        super(new Point2D(x, y), Vector2D.ZERO, new MyBoundingBox(x, y, width, height));
     }
 
     @Override
     public void setVelocity(final double x, final double y) {
-    }
-
-    @Override
-    public void incSpeed(final double inc) {
     }
 
     @Override

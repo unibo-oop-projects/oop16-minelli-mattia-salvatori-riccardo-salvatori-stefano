@@ -1,18 +1,22 @@
-package breakout.model;
+package breakout.model.entities;
 
 import java.util.Timer;
 import java.util.TimerTask;
 
+import breakout.model.AdvancedMode;
+import breakout.model.BallBouncer;
+import breakout.model.GameStatus;
+
+//FIXME Powerup timer do not stop when the game is paused
 /**
  * Enum with all the possible power up that the player can take during the game.
  */
 public enum PowerUpType implements PowerUpFunction {
 
 
-    // TODO check bug when applying long bar then short bar fast or viceversa
+    // FIXME bug when applying long bar then short bar fast or viceversa
     LongBar(m -> {
         m.getPaddle().setBounds(m.getPaddle().getWidth() * 1.5, m.getPaddle().getHeight());
-
     }, m -> {
         m.getPaddle().setBounds(m.getPaddle().getWidth() / 1.5, m.getPaddle().getHeight());
     }, 5),
@@ -23,16 +27,17 @@ public enum PowerUpType implements PowerUpFunction {
         m.getPaddle().setBounds(m.getPaddle().getWidth() * 1.5, m.getPaddle().getHeight());
     }, 5),
 
-    FireBall(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.FIRE_BOUNCE)),
-             m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.CLASSIC_BOUNCE)), 5),
+    //TODO change type casting
+    FireBall(m -> m.getBalls().stream().iterator().forEachRemaining(b -> ((Ball) b).setBounce(BallBouncer.FIRE_BOUNCE)),
+             m -> m.getBalls().stream().iterator().forEachRemaining(b -> ((Ball) b).setBounce(BallBouncer.ADVANCED_BOUNCE)), 5),
 
-    
 
-    SpeedUP(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.getVelocity().mul(1.2)),
-            m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.getVelocity().mul(0.83)), 5),
 
-    SpeedDown(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.getVelocity().mul(0.83)),
-              m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.getVelocity().mul(1.2)), 5),
+    SpeedUP(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed()*1.2)),
+            m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed()*(1/1.2))), 5),
+
+    SpeedDown(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed()*(1/1.2))),
+              m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed()*1.2)), 5),
 
     ThreeBall(m -> {
         while (m.getBalls().size() < 3) {
@@ -40,20 +45,42 @@ public enum PowerUpType implements PowerUpFunction {
         }
     }),
 
-    LifePlusOne(m -> m.setLife(m.getLife() + 1));
+    LifePlusOne(m -> m.setLife(m.getLife() + 1)),
 
-    /* TO BE RENDERED
-    Bullets(m -> m.paddleShoot()),
-    
-    RandomBounce(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.RANDOM_BOUNCE)),
+    Bullets(m -> {
+        final Timer t = new Timer();
+        t.schedule(new TimerTask() {
+            private int repetitions;
+
+            @Override
+            public void run() {
+                if (m.getGameStatus().equals(GameStatus.Running)) {
+                    m.bulletSpawn();
+                    repetitions++;
+                    if ((repetitions == 10)) {
+                        t.cancel();
+                    }
+                }
+            }
+        }, 0, 500);
+    }, m -> {
+        m.clearBullets();
+    }, 5);
+
+    // __________TO BE RENDERED__________
+
+    /*RandomBounce(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.RANDOM_BOUNCE)),
                  m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.CLASSIC_BOUNCE)), 5);
 
     ScorePlus100(m -> m.setScore(m.getScore() + 100));*/
 
-    private PowerUpFunction function;
-    private PowerUpFunction reverse;
+    //____________________________________
+
+    private final PowerUpFunction function;
+    private final PowerUpFunction reverse;
     private final int duration;
     private Timer timer; // Timer that handle the life time of a powerup
+    private Timer backUpTimer;
 
     /**
      * Constructor to create a new type of power up.
@@ -75,7 +102,7 @@ public enum PowerUpType implements PowerUpFunction {
     }
 
     /**
-     * Creates a permanent power up
+     * Creates a permanent power up.
      * 
      * @param function
      *            the function to be applied on the model when this power up is
@@ -99,29 +126,24 @@ public enum PowerUpType implements PowerUpFunction {
         timer.schedule(new TimerTask() {
             @Override
             public void run() {
-                timer.cancel();
                 reverse.action(m);
-                remove(m);
+                disable(m);
             }
         }, this.duration * 1000, 1);
     }
 
     /**
-     * Remove this power up from the list of all active power up in the given
-     * game.
+     * Disable the effect of the power up.
      * 
      * @param m
-     *            the model where to remove the power up.
+     *            the model where to disable the power up
      */
-    private void remove(final AdvancedMode m) {
+    public void disable(final AdvancedMode m) {
         m.removeActivePowerUp(this);
-    }
-
-    /**
-     * Clear the timer of the power up.
-     */
-    public void clearTime() {
         this.timer.cancel();
+    }
+    
+    public void pausePowerUp(){
     }
 
 }

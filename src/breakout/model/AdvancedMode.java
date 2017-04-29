@@ -6,101 +6,111 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
-import java.util.Timer;
-import java.util.TimerTask;
+import breakout.model.entities.Ball;
+import breakout.model.entities.Brick;
+import breakout.model.entities.Paddle;
+import breakout.model.entities.PowerUp;
+import breakout.model.entities.PowerUpType;
+import breakout.model.entities.Projectile;
+import breakout.model.entities.Wall;
 
-import javafx.geometry.Point2D;
 /**
  * Advance game.
  */
 public class AdvancedMode extends AbstractModel {
 
     // Power up
-    private final List<PowerUp> puList;
-    private final PowerUpGenerator puGenerator;
+    private final List<PowerUp> powerUpList;
+    private final PowerUpGenerator generator;
     private final List<PowerUpType> activePowerUp;
 
-    // Player Bullet
-    private static final int MUNITIONS = 10;
+    // Player bullets
     private final List<Projectile> bullets;
 
     /**
+     * Creates and advanced game.
      * 
      * @param lvlList
-     * @param screenWidth
-     * @param screenHeight
-     * @param fps
+     *            the lis of level to be played
      */
-    public AdvancedMode(final List<Level> lvlList, final double screenWidth, final double screenHeight,
-            final float fps) {
-        super(lvlList, screenWidth, screenHeight, fps);
-        this.puList = new ArrayList<>();
-        this.puGenerator = new PowerUpGenerator(lvlList.get(0).getPowerUpSpawnProbability());
+    public AdvancedMode(final List<Level> lvlList) {
+        super(lvlList);
+        this.powerUpList = new ArrayList<>();
+        this.generator = new PowerUpGenerator(lvlList.get(0).getPowerUpSpawnProbability());
         this.activePowerUp = new ArrayList<>();
         this.bullets = new ArrayList<>();
-        //this.getBalls().forEach(b -> b.setBounce(BallBouncer.ADVANCED_BOUNCE));
     }
+
 
     @Override
     public void updateAll(final double time) {
         super.updateAll(time);
-
         // Power up update
-        if (this.getGameStatus().equals(GameStatus.Stopped) || this.getGameStatus().equals(GameStatus.Won)) {
+        if (this.getGameStatus().equals(GameStatus.Dead) || this.getGameStatus().equals(GameStatus.Won)) {
             this.clearPowerUp();
         }
-        if (!this.puList.isEmpty()) {
-            super.updateAndRemove(this.puList, time);
-        }
-
+        updateAndRemove(this.powerUpList, time, p -> this.checkFall(p));
+        updateAndRemove(this.bullets, time, p -> p.isOutOfBounds());
     }
 
     private void clearPowerUp() {
-        this.puList.clear();
-        this.activePowerUp.stream().forEach(p -> p.clearTime());
+        this.powerUpList.clear();
+        this.bullets.clear();
+        this.activePowerUp.stream().forEach(p -> p.disable(this));
         this.activePowerUp.clear();
+
+    }
+
+    /**
+     * Clear bullet list.
+     */
+    public void clearBullets() {
+        this.bullets.clear();
     }
 
     @Override
     public void checkCollisions() {
         super.checkCollisions();
-
         // Check if paddle hits power up
-        if (!this.puList.isEmpty()) {
-            this.puList.stream().filter(pu -> pu.collidedWith(this.getPaddle())).findAny().ifPresent(pu -> {
-                if (!this.activePowerUp.contains(pu.getType())) {  //You cannot apply the action of a power up type that is already effecting the game
-                    pu.apply(this);
-                    this.activePowerUp.add(pu.getType());
-                }
-                this.puList.remove(pu);
-            });
-        }
+        this.powerUpList.stream().filter(pu -> pu.collidedWith(this.getPaddle())).findAny().ifPresent(pu -> {
+            if (!this.activePowerUp.contains(pu.getType())) {
+                pu.applyTo(this);
+                this.activePowerUp.add(pu.getType());
+            }
+            this.powerUpList.remove(pu);
+        });
+        // Check bullets hitting bricks
 
-        // Check for bullets hitting bricks
-        //TODO controllare concurrent modification exception. rimuove brick mentre fa stream89
-        if (!this.bullets.isEmpty()) {
-            this.bullets.stream().forEach(projectile -> {
-                this.getBricks().stream().filter(brick -> projectile.collidedWith(brick)).findAny()
-                        .ifPresent(brick -> {
-                            brick.hit();
-                            if (brick.isDead()) {
-                                this.setScore(this.getScore() + brick.getBrickValue());
-                                this.removeBrick(brick);
+        // TODO la getBricks() e la getBullets() ritornano unmodifiableList,
+        //      però con this.bullets.remove(...) o this.brick.remove(...) le
+        //      modifichiamo.
+        //      Per evitare concurrentModification devo crearmi 2 copie.
+        // TODO forse getBricks e getBullets dovrebbero tornare copie difensive
+        //      e non collections unmodifiable
+        final List<Brick> bricks = new ArrayList<>(this.getBricks());
+        final List<Projectile> projectiles = new ArrayList<>(this.getBullets());
+        projectiles.forEach(projectile -> {
+                      bricks.stream()
+                            .filter(brick -> projectile.collidedWith(brick))
+                            .findAny()
+                            .ifPresent(brick -> {
                                 this.bullets.remove(projectile);
-                            }
-                        });
+                                brick.hit(); 
+                                this.gameUpdateOnBrickCollision(brick);
+                                if (brick.isDead()) {
+                                    this.setScore(this.getScore() + brick.getBrickValue());
+                                }
+                            });
             });
-        }
-
     }
 
     @Override
     protected void gameUpdateOnBrickCollision(final Brick brick) {
-        //Randomly generate a power up after a brick destruction
         if (brick.isDead()) {
-            final Optional<PowerUp> p = this.puGenerator.generateFrom(brick.getPosition());
+            //Randomly generate a power up after a brick destruction
+            final Optional<PowerUp> p = this.generator.generateFrom(brick.getPosition());
             if (p.isPresent()) {
-                this.puList.add(p.get());
+                this.powerUpList.add(p.get());
             }
         }
 
@@ -115,37 +125,25 @@ public class AdvancedMode extends AbstractModel {
     protected void gameUpdateOnWallCollision(final Wall wall) {
     }
 
+ 
+    /**
+     * 
+     */
     // TODO migliorare
     public void addBall() {
-        Ball b = this.getBalls().get(0);
-        b.getVelocity().setAngle(-(b.getVelocity().getAngle() + new Random().ints(30, 150).findAny().getAsInt()));
-        /*Ball newBall = new Ball(b.getPosition().getX(), b.getPosition().getY(), (int) b.getSpeed(),
-                -(b.getVelocity().getAngle() + new Random().ints(30, 150).findAny().getAsInt()), b.getRadius());*/
-        this.addBall(b);
-    }
+        final Ball b = this.getBalls().get(0);
+        final Ball newBall = new Ball(b.getPosition().getX(), b.getPosition().getY(), (int) b.getSpeed(),
+                -(b.getVelocity().getAngle() + new Random().ints(30, 150).findAny().getAsInt()), b.getRadius()); //MEMO magic number here
 
-
-
-    /**
-     * Activate the paddle's bullets.
-     */
-    public void paddleShoot() {
-        final Timer t = new Timer();
-        t.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                bulletSpawn();
-            }
-        }, 1000, MUNITIONS);
+        this.addBall(newBall);
     }
 
     /**
      * Creates projectiles at paddle's sides.
      */
-    private void bulletSpawn() {
-        this.bullets.addAll(Arrays.asList(Projectile.instaciate(this.getPaddle().getPosition()),
-                Projectile.instaciate(new Point2D(this.getPaddle().getPosition().getX() + this.getPaddle().getWidth(),
-                        this.getPaddle().getPosition().getY()))));
+    public void bulletSpawn() {
+        this.bullets.addAll(Arrays.asList(AdvancedFactory.projectile(this.getPaddle().getPosition()),
+                                          AdvancedFactory.projectile(this.getPaddle().getPosition().add(this.getPaddle().getWidth(), 0))));
     }
 
     /**
@@ -154,8 +152,27 @@ public class AdvancedMode extends AbstractModel {
      * @return a list of power up
      */
     public List<PowerUp> getPowerUps() {
-        return Collections.unmodifiableList(this.puList);
+        return Collections.unmodifiableList(this.powerUpList);
     }
+
+    /**
+     * Getter for all the active power up affecting the game.
+     * 
+     * @return a list of all active power up
+     */
+    public List<PowerUpType> getActivePowerUps() {
+        return Collections.unmodifiableList(this.activePowerUp);
+    }
+
+    /**
+     * Getter for all the projectiles on the game space.
+     * 
+     * @return a list of projectiles
+     */
+    public List<Projectile> getBullets() {
+        return Collections.unmodifiableList(this.bullets);
+    }
+
 
     /**
      * Deactivate a power up.
@@ -167,5 +184,17 @@ public class AdvancedMode extends AbstractModel {
         this.activePowerUp.remove(p);
 
     }
+
+    @Override
+    protected Ball mainBall() {
+        return AdvancedFactory.advancedBall(getCurrentLevel().getBallStartingPosition());
+    }
+
+    @Override
+    protected Paddle mainPaddle() {
+        return AdvancedFactory.advancedPaddle(getCurrentLevel().getPaddleStartingPosition());
+    }
+    
+
 
 }

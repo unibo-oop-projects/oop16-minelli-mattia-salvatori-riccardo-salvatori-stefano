@@ -1,13 +1,19 @@
 package breakout.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
+import breakout.model.entities.Ball;
+import breakout.model.entities.Brick;
+import breakout.model.entities.Paddle;
+import breakout.model.entities.Wall;
+import breakout.model.entities.BrickType.BrickStructure;
 import breakout.model.physics.GameObject;
-import breakout.view.ViewScaler;
 
 /**
  * An abstract implementation of the model interface to summarize the main
@@ -16,13 +22,7 @@ import breakout.view.ViewScaler;
  */
 public abstract class AbstractModel implements Model {
 
-    private static final double BALL_STARTING_ANGLE = 90;
-    private static final int PLAYER_LIFE = 25;
-    private static final int BALL_RADIUS = 10;
-    private static final int BALL_SPEED = 500;
-    private static final int PADDLE_SPEED = 1200;
-
-    private final int ballRadius;
+    private static final int PLAYER_LIFE = 4;
 
     // Level
     private Level currentLvl;
@@ -37,8 +37,6 @@ public abstract class AbstractModel implements Model {
     // Player
     private int score;
     private int playerLife;
-    private int ballSpeed;
-    private int paddleSpeed;
 
     // Game status
     private GameStatus gameStatus;
@@ -48,44 +46,28 @@ public abstract class AbstractModel implements Model {
      * the given level.
      * 
      * @param lvlList
-     *            The list of levels to be playaed
-     * @param screenWidth
-     *            width
-     * @param screenHeight
-     *            height
-     * @param fps
-     *            frame rate
+     *            The list of levels to be played
      * @throws IllegalArgumentException
      *             if level list is empty
      */
-    public AbstractModel(final List<Level> lvlList, final double screenWidth, final double screenHeight,
-            final float fps) throws IllegalArgumentException {
+    public AbstractModel(final List<Level> lvlList) throws IllegalArgumentException {
         if (!lvlList.isEmpty()) {
-            this.ballRadius = (int) ViewScaler.sizeScaledToScreen(BALL_RADIUS);
-            this.ballSpeed = (int) ViewScaler.sizeScaledToScreen(BALL_SPEED);
-            this.paddleSpeed = (int) ViewScaler.sizeScaledToScreen(PADDLE_SPEED);
 
             // Level init
             this.lvlIterator = lvlList.iterator();
             this.currentLvl = this.lvlIterator.next();
 
             // Entity init
-            this.ballList = new ArrayList<>();
-            this.ballList.add(new Ball(this.currentLvl.getBallStartingPosition().getX(),
-                    this.currentLvl.getBallStartingPosition().getY(), this.ballSpeed, BALL_STARTING_ANGLE, ballRadius));
-
-            this.paddle = new Paddle(this.currentLvl.getPaddleStartingPosition().getX(),
-                    this.currentLvl.getPaddleStartingPosition().getY(), this.paddleSpeed, 7 * ballRadius * 2,
-                    ballRadius * 2); // Paddle's size is in function of the ball
-
+            this.ballList = new ArrayList<>(Arrays.asList(this.mainBall()));
             this.brickList = this.currentLvl.getBricks();
             this.wallList = this.currentLvl.getWalls();
+            this.paddle = this.mainPaddle();
 
             // Player init
             this.score = 0;
-            this.playerLife = AbstractModel.PLAYER_LIFE;
+            this.playerLife = PLAYER_LIFE;
 
-            this.gameStatus = GameStatus.Stopped;
+            this.gameStatus = GameStatus.Running;
         } else {
             throw new IllegalArgumentException("You cannot play a game with no level");
 
@@ -93,77 +75,66 @@ public abstract class AbstractModel implements Model {
 
     }
 
+
     /**
      * {@inheritDoc}.
      */
     public void updateAll(final double time) {
         if (this.gameStatus.equals(GameStatus.Running)) {
             this.paddle.update(time, this.wallList);
-            this.brickList.stream().forEach(b -> b.update(time)); // If bricks
-                                                                  // can move
-                                                                  // they need
-                                                                  // update
-                                                                  // (currently
-                                                                  // not needed)
-            this.updateAndRemove(this.ballList, time);
+            this.updateAndRemove(this.ballList, time, ball -> this.checkFall(ball));
+            this.updateAndRemove(this.brickList, time, brick -> brick.isDead());
+
             if (this.ballList.isEmpty()) {
                 if (!this.gameOver()) {
                     this.playerLife--;
-                    this.ballList.add(new Ball(this.currentLvl.getBallStartingPosition().getX(),
-                            this.currentLvl.getBallStartingPosition().getY(), this.ballSpeed, BALL_STARTING_ANGLE,
-                            ballRadius));
-                    this.paddle = new Paddle(this.currentLvl.getPaddleStartingPosition().getX(),
-                            this.currentLvl.getPaddleStartingPosition().getY(), this.paddleSpeed, 7 * ballRadius * 2,
-                            ballRadius * 2); // Paddle's size is in function of
-                                             // the ball
-                    this.gameStatus = GameStatus.Stopped;
+                    this.ballList.add(this.mainBall());
+                    this.paddle = this.mainPaddle();
+                    this.gameStatus = GameStatus.Dead;
                 } else {
                     this.gameStatus = GameStatus.Over;
                 }
             }
 
             // If player win
-            if (this.getBreakableBricks().isEmpty()) { // player wins if he
-                                                       // destorys all breakable
-                                                       // bricks
+            if (this.getBreakableBricks().isEmpty()) { 
                 if (this.lvlIterator.hasNext()) {
                     this.setLevel(this.lvlIterator.next());
                 } else {
-                    this.setLevel(this.currentLvl); // If there are no more
-                                                    // levels
-                                                    // you play always the last
-                                                    // one
-
+                    //You play always the last level
+                    this.setLevel(this.currentLvl);
                 }
                 this.gameStatus = GameStatus.Won;
             }
         }
     }
 
-    /**
-     * @return the list of all breakable bricks by the player
-     */
     private List<Brick> getBreakableBricks() {
-        return Collections.unmodifiableList(
-                this.brickList.stream().filter(brick -> !brick.getBrickType().equals(BrickType.UNBREAKABLE_ADVANCED))
-                        .collect(Collectors.toList()));
+        return Collections.unmodifiableList(this.brickList.stream()
+                .filter(brick -> !brick.getType().getStructure().equals(BrickStructure.UNBREAKABLE))
+                .collect(Collectors.toList()));
     }
 
     /**
      * Update the objects in the given list.<br/>
      * It also removes from that list the objects that has to be removed after
-     * the update according to the method {@link #checkFall()}.
+     * the update according to the given predicate.
      * 
      * @param list
      *            the list to be update
      * @param time
      *            the elapsed time
+     * @param toRemove
+     *            the function that determines if an object must be removed
+     * @param <T>
+     *            the type of the given objects
      */
     // TODO consider removing this
-    protected void updateAndRemove(final List<? extends GameObject> list, final double time) {
+    protected <T extends GameObject> void updateAndRemove(final List<T> list, final double time,
+            final Predicate<T> toRemove) {
         if (!list.isEmpty()) {
             list.stream().forEach(o -> o.update(time));
-            list.removeAll(list.stream().filter(o -> this.checkFall(o)).collect(Collectors.toList()));
+            list.removeAll(list.stream().filter(toRemove).collect(Collectors.toList()));
         }
     }
 
@@ -193,19 +164,9 @@ public abstract class AbstractModel implements Model {
             this.gameUpdateOnBrickCollision(brick);
             if (brick.isDead()) {
                 this.score += brick.getBrickValue() * this.ballList.size();
-                this.brickList.remove(brick);
             }
         });
     }
-
-    /**
-     * Abstract function that defines the behavior of a particular model when a
-     * brick has been hit.
-     * 
-     * @param brick
-     *            the brick hit
-     */
-    protected abstract void gameUpdateOnBrickCollision(final Brick brick);
 
     /**
      * Check if a ball hits the paddle. If a collision happens it updates the
@@ -223,12 +184,6 @@ public abstract class AbstractModel implements Model {
     }
 
     /**
-     * Abstract function that defines the behavior of a particular model when a
-     * ball hits the paddle.
-     */
-    protected abstract void gameUpdateOnPaddleCollision();
-
-    /**
      * Check if a ball hits a wall. If a collision happens it updates the game
      * and calls the abstract function {@link #gameUpdateOnWallCollision()}.
      * 
@@ -241,6 +196,21 @@ public abstract class AbstractModel implements Model {
             this.gameUpdateOnWallCollision(w);
         });
     }
+
+    /**
+     * Abstract function that defines the behavior of a particular model when a
+     * brick has been hit.
+     * 
+     * @param brick
+     *            the brick hit
+     */
+    protected abstract void gameUpdateOnBrickCollision(final Brick brick);
+
+    /**
+     * Abstract function that defines the behavior of a particular model when
+     * the paddle has been hit.
+     */
+    protected abstract void gameUpdateOnPaddleCollision();
 
     /**
      * Abstract function that defines the behavior of a particular model when a
@@ -293,14 +263,10 @@ public abstract class AbstractModel implements Model {
         this.brickList = this.currentLvl.getBricks();
         this.wallList = this.currentLvl.getWalls();
         this.ballList = new ArrayList<>();
-        this.ballList.add(new Ball(this.currentLvl.getBallStartingPosition().getX(),
-                this.currentLvl.getBallStartingPosition().getY(), this.ballSpeed, BALL_STARTING_ANGLE, ballRadius));
-        this.paddle = new Paddle(this.currentLvl.getPaddleStartingPosition().getX(),
-                this.currentLvl.getPaddleStartingPosition().getY(), this.paddleSpeed, 7 * ballRadius * 2,
-                ballRadius * 2); // Paddle's size is in function of the ball
-        this.gameStatus = GameStatus.Stopped;
+        this.ballList.add(this.mainBall());
+        this.paddle = this.mainPaddle();
+        this.gameStatus = GameStatus.Dead;
         // TODO other things when updating lvl
-        //
     }
 
     /**
@@ -322,7 +288,7 @@ public abstract class AbstractModel implements Model {
         if (newScore >= 0) {
             this.score = newScore;
         } else {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("The score is to be greater or equal to 0");
         }
     }
 
@@ -345,7 +311,7 @@ public abstract class AbstractModel implements Model {
         if (newLife >= 0) {
             this.playerLife = newLife;
         } else {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("The life is to be greater or equal to 0");
         }
     }
 
@@ -354,6 +320,14 @@ public abstract class AbstractModel implements Model {
      */
     public Paddle getPaddle() {
         return this.paddle;
+    }
+
+
+    /**
+     * {@inheritDoc}.
+     */
+    public List<Brick> getBricks() {
+        return Collections.unmodifiableList(this.brickList);
     }
 
     /**
@@ -366,26 +340,10 @@ public abstract class AbstractModel implements Model {
     /**
      * {@inheritDoc}.
      */
-    public List<Brick> getBricks() {
-        return Collections.unmodifiableList(this.brickList);
-    }
-
-    /**
-     * {@inheritDoc}.
-     */
     public List<Wall> getWalls() {
         return Collections.unmodifiableList(this.wallList);
     }
-    
-    // TODO consider removing this
-    protected void removeBrick(final Brick brick) {
-        this.brickList.remove(brick);
-    }
 
-    // TODO consider removing this
-    protected void addBall(final Ball ball) {
-        this.ballList.add(ball);
-    }
 
     /**
      * {@inheritDoc}.
@@ -404,5 +362,41 @@ public abstract class AbstractModel implements Model {
     public void setGameStatus(final GameStatus newGameStatus) {
         this.gameStatus = newGameStatus;
     }
+
+    /** 
+     * @return the main ball of the game.
+     */
+    protected abstract Ball mainBall();
+
+    /** 
+     * @return the main ball of the game.
+     */
+    protected abstract Paddle mainPaddle();
+
+    /**
+     * Adds a ball to the ball list.
+     * @param ball
+     *          the ball to add.
+     */
+    // TODO consider removing this
+    protected void addBall(final Ball ball) {
+        this.ballList.add(ball);
+    }
+
+
+    /**
+     * Pause the game.
+     */
+    public void pause() {
+        this.setGameStatus(GameStatus.Pause);
+    }
+
+    /**
+     * Unpause the game.
+     */
+    public void unPause() {
+        this.setGameStatus(GameStatus.Running);
+    }
+
 
 }

@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
+import breakout.model.entities.PowerUp;
+import breakout.model.entities.PowerUpType;
 import javafx.geometry.Point2D;
 
 /**
@@ -30,7 +32,7 @@ public class PowerUpGenerator {
         if (probability < 0 || probability > 100) {
             throw new IllegalArgumentException();
         }
-        this.types = new ArrayList<>(Arrays.asList(PowerUpType.values()));
+        this.types = new ArrayList<>(Arrays.asList(PowerUpType.FireBall));
         this.probability = probability;
     }
 
@@ -45,7 +47,7 @@ public class PowerUpGenerator {
      */
     public Optional<PowerUp> generateFrom(final Point2D pos) {
         if (this.isToGenerate()) {
-            return Optional.of(new PowerUp(this.getTypeFromList(), pos));
+            return Optional.of(AdvancedFactory.powerUp(this.getTypeFromList(), pos));
         } else {
             return Optional.empty();
         }
@@ -59,8 +61,7 @@ public class PowerUpGenerator {
      *         false otherwise
      */
     private boolean isToGenerate() {
-        final int r = new Random().nextInt(100);
-        return this.probability >= r;
+        return this.probability >= new Random().nextInt(100);
     }
 
     /**

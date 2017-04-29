@@ -7,7 +7,7 @@ import javafx.geometry.Point2D;
  * It adds some methods to {@link javafx.geometry.BoundingBox}
  *
  */
-public class BoundingBox extends javafx.geometry.BoundingBox {
+public class MyBoundingBox extends javafx.geometry.BoundingBox {
 
     /* The vertices of the bounding box */
     private final Point2D upLeft;
@@ -16,9 +16,9 @@ public class BoundingBox extends javafx.geometry.BoundingBox {
     private final Point2D bottomLeft;
 
     /**
-     * See {@link BoundingBox}. 
+     * {@link javafx.geometry.BoundingBox}.
      */
-    public BoundingBox(final double minX, final double minY, final double width, final double height) {
+    public MyBoundingBox(final double minX, final double minY, final double width, final double height) {
         super(minX, minY, width, height);
         this.upLeft = new Point2D(this.getMinX(), this.getMinY());
         this.upRight = new Point2D(upLeft.getX() + this.getWidth(), upLeft.getY());
@@ -32,7 +32,7 @@ public class BoundingBox extends javafx.geometry.BoundingBox {
      * @return a double rappresenting the width of the rectangle formed by the
      *         intersections of the two colliding boundingbox
      */
-    public double overlapX(final BoundingBox collided) {
+    public double overlapX(final MyBoundingBox collided) {
         if (collided.contains(upRight) || collided.contains(bottomRight)) {
             return Math.abs(upRight.getX() - collided.getMinX());
         } else {
@@ -46,7 +46,7 @@ public class BoundingBox extends javafx.geometry.BoundingBox {
      * @return a double rappresenting the height of the rectangle formed by the
      *         intersections of the two colliding boundingbox
      */
-    public double overlapY(final BoundingBox collided) {
+    public double overlapY(final MyBoundingBox collided) {
         if (collided.contains(upRight) || collided.contains(upLeft)) {
             return Math.abs(upRight.getY() - collided.getMaxY());
         } else {

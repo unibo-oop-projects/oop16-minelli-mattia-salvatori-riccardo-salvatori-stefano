@@ -10,28 +10,6 @@ import javafx.geometry.Point2D;
 public final class Vector2D {
 
     /**
-     * Direction of the vector
-     */
-    @SuppressWarnings("unused")
-    private enum Direction {
-        LEFT,
-
-        RIGHT,
-
-        UP,
-
-        DOWN,
-
-        UP_LEFT,
-
-        UP_RIGHT,
-
-        DOWN_LEFT,
-
-        DOWN_RIGHT;
-
-    }
-    /**
      * A constant to create a null vector.
      */
     public static final Vector2D ZERO = new Vector2D(0, 0);
@@ -141,16 +119,6 @@ public final class Vector2D {
         return Math.atan2(this.getY(), this.getX());
     }
 
-
-    /**
-     * Multiply this vector with the given scalar.
-     * 
-     * @param scalar
-     *            the scalar that multiplies the vector
-     */
-    public void mul(final double scalar) {
-        this.vector = new Point2D(this.getX() * scalar, this.getY() * scalar);
-    }
 
     @Override
     public String toString() {

@@ -1,6 +1,6 @@
-package breakout.model;
+package breakout.model.entities;
 
-import breakout.model.physics.BoundingBox;
+import breakout.model.physics.MyBoundingBox;
 import breakout.model.physics.GameObject;
 import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
@@ -14,7 +14,7 @@ public abstract class AbstractGameObject implements GameObject {
 
     private Point2D position;
     private Vector2D velocity;
-    private BoundingBox bounds;
+    private MyBoundingBox bounds;
 
     /**
      * Constructor for an object living in the 2D space The coordinates are
@@ -28,7 +28,7 @@ public abstract class AbstractGameObject implements GameObject {
      *            a rectangular bounds that describes the area occupied by the
      *            object
      */
-    public AbstractGameObject(final Point2D position, final Vector2D velocity, final BoundingBox bounds) {
+    public AbstractGameObject(final Point2D position, final Vector2D velocity, final MyBoundingBox bounds) {
         this.position = position;
         this.velocity = velocity;
         this.bounds = bounds;
@@ -74,17 +74,6 @@ public abstract class AbstractGameObject implements GameObject {
         return this.getVelocity().getMagnitude();
     }
 
-    /**
-     * Increse the speed of the object.<br/>
-     * <b>note</b>: The speed of a game object is the magnitude of his velocity
-     * vector.
-     * 
-     * @param inc
-     *            the increment to be applied at the speed.
-     */
-    public void incSpeed(final double inc) {
-        this.getVelocity().setMagnitude(this.getSpeed() + inc);
-    }
 
     /**
      * Set the speed of this object.<br/>
@@ -99,20 +88,6 @@ public abstract class AbstractGameObject implements GameObject {
     }
 
     /**
-     * Changes the direction of the vertical component in the velocity vector.
-     */
-    public void invertVelocityY() {
-        this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());
-    }
-
-    /**
-     * Changes the direction of the horizontal component in the velocity vector.
-     */
-    public void invertVelocityX() {
-        this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());
-    }
-
-    /**
      * {@inheritDoc} <br/>
      * <b>note</b>: The rectangular bounding box is always relative to the
      * object position
@@ -121,14 +96,14 @@ public abstract class AbstractGameObject implements GameObject {
         if (width < 0 || height < 0) {
             throw new IllegalArgumentException();
         } else {
-            this.bounds = new BoundingBox(this.position.getX(), this.position.getY(), width, height);
+            this.bounds = new MyBoundingBox(this.position.getX(), this.position.getY(), width, height);
         }
     }
 
     /**
      * @return the bounding box of this object.
      */
-    public BoundingBox getBounds() {
+    public MyBoundingBox getBounds() {
         return this.bounds;
     }
 
@@ -156,7 +131,7 @@ public abstract class AbstractGameObject implements GameObject {
     public void update(final double time) {
         this.setPosition(this.getPosition().getX() + this.getVelocity().getX() * time,
                 this.getPosition().getY() + this.getVelocity().getY() * time);
-        this.setBounds(getBounds().getWidth(), getBounds().getHeight());
+        this.setBounds(this.getWidth(), this.getHeight());
     }
 
     /**
@@ -171,7 +146,7 @@ public abstract class AbstractGameObject implements GameObject {
      */
     @Override
     public String toString() {
-        return this.getClass().getName().substring(15).toUpperCase() + "\nPos:" + "(" + this.getPosition().getX() + ","
+        return this.getClass().getSimpleName().toUpperCase() + "\nPos:" + "(" + this.getPosition().getX() + ","
                 + this.getPosition().getY() + ")" + "\nVel:" + this.getVelocity() + "\n";
 
     }

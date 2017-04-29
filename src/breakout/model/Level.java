@@ -2,7 +2,9 @@ package breakout.model;
 
 import java.util.List;
 
-import breakout.view.Colors;
+import breakout.model.entities.Brick;
+import breakout.model.entities.Wall;
+import breakout.view.graphics.Colors;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.util.Pair;

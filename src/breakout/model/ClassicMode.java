@@ -3,6 +3,12 @@ package breakout.model;
 import java.util.Arrays;
 import java.util.Optional;
 
+import breakout.model.entities.Ball;
+import breakout.model.entities.Brick;
+import breakout.model.entities.BrickType;
+import breakout.model.entities.Paddle;
+import breakout.model.entities.Wall;
+
 /**
  * Implementation of the Classic BreakOut game.
  * 
@@ -12,27 +18,29 @@ public class ClassicMode extends AbstractModel {
     private static final int FIRST_STEP_SPEED = 4;
     private static final int SECOND_STEP_SPEED = 12;
 
-    private int hitsCounter; // Counts the ball's hit on bricks 
-    private boolean fivePointHit = false;
-    private boolean sevenPointHit = false;
-    private boolean topWallhit = false;
+    private int hitsCounter; // Counts the ball's hit on bricks
+    private boolean fivePointHit;
+    private boolean sevenPointHit;
+    private boolean topWallhit;
 
     /**
      * Constructor for a classic model.
+     * 
      * @param lvl
-     * @param screenWidth
-     * @param screenHeight
-     * @param fps
+     *            lvl
      */
-    public ClassicMode(final Level lvl, final double screenWidth, final double screenHeight, final float fps) {
-        super(Arrays.asList(lvl), screenWidth, screenHeight, fps);
+    public ClassicMode(final Level lvl) {
+        super(Arrays.asList(lvl));
         this.hitsCounter = 0;
+        this.fivePointHit = false;
+        this.sevenPointHit = false;
+        this.topWallhit = false;
     }
 
     @Override
     public void updateAll(final double time) {
         super.updateAll(time);
-        if (this.getGameStatus().equals(GameStatus.Stopped)) {
+        if (this.getGameStatus().equals(GameStatus.Dead)) {
             this.hitsCounter = 0;
             this.topWallhit = false;
         }
@@ -44,8 +52,8 @@ public class ClassicMode extends AbstractModel {
         if (this.hitsCounter == FIRST_STEP_SPEED || this.hitsCounter == SECOND_STEP_SPEED) {
             this.speedUP();
         }
-        if (brick.getBrickType().equals(BrickType.FIVE_CLASSIC) && !this.fivePointHit
-                || this.getBricks().equals(BrickType.SEVEN_CLASSIC) && !this.sevenPointHit) {
+        if (brick.getType().equals(BrickType.FIVE_CLASSIC) && !this.fivePointHit
+                || brick.getType().equals(BrickType.SEVEN_CLASSIC) && !this.sevenPointHit) {
             this.speedUP();
             this.fivePointHit = true;
             this.sevenPointHit = true;
@@ -62,15 +70,20 @@ public class ClassicMode extends AbstractModel {
         }
     }
 
+    @Override
+    protected void gameUpdateOnPaddleCollision() {
+    }
+
     /**
      * Increases the speed of a quarter of the current speed.
      */
     private void speedUP() {
-        this.getBalls().stream().forEach(b -> b.incSpeed(this.getBalls().get(0).getSpeed() / 4));
+        this.getBalls().stream()
+                .forEach(b -> b.setSpeed(this.getBalls().get(0).getSpeed() + this.getBalls().get(0).getSpeed() / 4));
     }
 
     /**
-     * D  ecreases by a quarter the paddle.
+     * Decreases by a quarter the paddle.
      */
     private void halfPaddle() {
         this.getPaddle().setBounds(this.getPaddle().getWidth() - this.getPaddle().getWidth() / 4,
@@ -78,6 +91,12 @@ public class ClassicMode extends AbstractModel {
     }
 
     @Override
-    protected void gameUpdateOnPaddleCollision() {
+    protected Ball mainBall() {
+        return ClassicFactory.classicBall(getCurrentLevel().getBallStartingPosition());
+    }
+
+    @Override
+    protected Paddle mainPaddle() {
+        return ClassicFactory.classicPaddle(getCurrentLevel().getPaddleStartingPosition());
     }
 }

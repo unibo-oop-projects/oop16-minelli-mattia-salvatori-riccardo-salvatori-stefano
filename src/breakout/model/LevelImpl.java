@@ -5,19 +5,22 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import breakout.view.Colors;
-import breakout.view.ViewScaler;
+import breakout.model.entities.Brick;
+import breakout.model.entities.Wall;
+import breakout.view.graphics.Colors;
+import breakout.view.utils.ViewUtils;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.util.Pair;
 
 public class LevelImpl implements Level {
 
-    private List<Pair<Brick, Colors>> bricks = new ArrayList<>();
-    private List<Pair<Wall, Colors>> walls = new ArrayList<>();
+    private static final int SPAWN_PROBABILITY = 100;
+    private final List<Pair<Brick, Colors>> bricks = new ArrayList<>();
+    private final List<Pair<Wall, Colors>> walls = new ArrayList<>();
 
-    private Rectangle2D worldBoundaries;
-    private int prob = 100;
+    private final Rectangle2D worldBoundaries;
+    private final int prob = SPAWN_PROBABILITY;
     private Image background;
 
     public LevelImpl(final Rectangle2D worldBoundaries) {
@@ -71,7 +74,7 @@ public class LevelImpl implements Level {
 
     @Override
     public Point2D getPaddleStartingPosition() {
-        return new Point2D(this.worldBoundaries.getWidth() / 2 - ViewScaler.widthScaledToScreen(75), this.worldBoundaries.getHeight() - ViewScaler.heightScaledToScreen(200));
+        return new Point2D(this.worldBoundaries.getWidth() / 2 - ViewUtils.widthScaledToScreen(0.0521), this.worldBoundaries.getHeight() - ViewUtils.heightScaledToScreen(0.2222));
     }
 
     @Override

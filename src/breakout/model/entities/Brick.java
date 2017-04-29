@@ -1,4 +1,4 @@
-package breakout.model;
+package breakout.model.entities;
 
 import breakout.model.physics.GameObject;
 
@@ -22,7 +22,7 @@ public interface Brick extends GameObject {
     /**
      * @return a brick type specified in the enum {@link BrickType}.
      */
-    BrickType getBrickType();
+    BrickType getType();
 
     /**
      * A method that must be called when an object collides with the brick.

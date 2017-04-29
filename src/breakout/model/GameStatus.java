@@ -19,7 +19,12 @@ public enum GameStatus {
     Running,
 
     /**
-     * The game is stopped.
+     * Player lose a life and the game restart.
      */
-    Stopped;
+    Dead,
+
+    /**
+     * Game paused.
+     */
+    Pause;
 }

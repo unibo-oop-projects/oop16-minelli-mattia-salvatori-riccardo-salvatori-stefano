@@ -1,4 +1,4 @@
-package breakout.model;
+package breakout.model.entities;
 
 /**
  * Enum for the different types of bricks. It defines life and point value of a
@@ -11,17 +11,12 @@ public enum BrickType {
     /**
      * Bricks types for a classic model.
      */
-    ONE_CLASSIC(1, BrickStructure.SIMPLE), 
-    THREE_CLASSIC(3, BrickStructure.SIMPLE), 
-    FIVE_CLASSIC(5, BrickStructure.SIMPLE), 
-    SEVEN_CLASSIC(7, BrickStructure.SIMPLE),
+    ONE_CLASSIC(1, BrickStructure.SIMPLE), THREE_CLASSIC(3, BrickStructure.SIMPLE), FIVE_CLASSIC(5, BrickStructure.SIMPLE), SEVEN_CLASSIC(7, BrickStructure.SIMPLE),
 
     /**
      * Advanced brick type.
      */
-    UNBREAKABLE_ADVANCED(0, BrickStructure.UNBREAKABLE), 
-    SIMPLE_ADVANCED(5, BrickStructure.SIMPLE), 
-    HARD_ADVANCED(12, BrickStructure.HARD);
+    UNBREAKABLE_ADVANCED(0, BrickStructure.UNBREAKABLE), SIMPLE_ADVANCED(5, BrickStructure.SIMPLE), HARD_ADVANCED(12, BrickStructure.HARD);
 
     private int value;
     private BrickStructure structure;

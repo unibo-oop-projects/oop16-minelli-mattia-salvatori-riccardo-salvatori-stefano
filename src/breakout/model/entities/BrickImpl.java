@@ -1,6 +1,6 @@
-package breakout.model;
+package breakout.model.entities;
 
-import breakout.model.physics.BoundingBox;
+import breakout.model.physics.MyBoundingBox;
 import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
 
@@ -25,7 +25,8 @@ public class BrickImpl extends AbstractGameObject implements Brick {
      *            the brick height
      */
     public BrickImpl(final BrickType brickType, final Point2D position, final double brickWidth, final double brickHeight) {
-        super(position, Vector2D.ZERO, new BoundingBox(position.getX(), position.getY(), brickWidth, brickHeight));
+        //Velocity setted to ZERO.
+        super(position, Vector2D.ZERO, new MyBoundingBox(position.getX(), position.getY(), brickWidth, brickHeight));
         this.brickType = brickType;
         this.remainingLife = this.brickType.getLife();
     }
@@ -61,7 +62,7 @@ public class BrickImpl extends AbstractGameObject implements Brick {
     /**
      * {@inheritDoc}.
      */
-    public BrickType getBrickType() {
+    public BrickType getType() {
         return this.brickType;
     }
 }
