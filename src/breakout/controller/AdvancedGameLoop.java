@@ -1,6 +1,24 @@
 package breakout.controller;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import breakout.model.AdvancedMode;
+import breakout.model.GameStatus;
+import breakout.model.Level;
+import breakout.model.entities.Brick;
+import breakout.model.entities.PowerUpType;
+import breakout.view.GameScene;
+import breakout.view.graphics.Colors;
+import breakout.view.utils.ViewUtils;
+import javafx.animation.AnimationTimer;
+import javafx.application.Platform;
+import javafx.scene.image.Image;
+import breakout.view.graphics.Images;
+import breakout.model.entities.BrickType;
 
 /**
  */
@@ -24,10 +42,10 @@ public class AdvancedGameLoop extends AnimationTimer {
             new Image(ViewUtils.getPath("Images/PowerUps/SPEED_UP.png")),
             new Image(ViewUtils.getPath("Images/PowerUps/BULLETS.png"))));
     private final Map<Brick, List<Image>> bricks = new HashMap<>();
-    private final Image ball = Images.BALL.getImage(Colors.DARKBLUE, "");
-    private final Image ballFire = Images.BALL.getImage(Colors.FIRE, "");
-    private final Image paddle = Images.PADDLE.getImage(Colors.GREEN, "");
-    private final Image wall = Images.SIMPLE_BRICK.getImage(Colors.BLACK, "");
+    private final Image ball = Images.BALL.getImage(Colors.DARKBLUE);
+    private final Image ballFire = Images.BALL.getImage(Colors.FIRE);
+    private final Image paddle = Images.PADDLE.getImage(Colors.GREEN);
+    private final Image wall = Images.SIMPLE_BRICK.getImage(Colors.BLACK);
     private final Image projectile = new Image(ViewUtils.getPath("Images/PowerUps/Projectile.png"));
     private Level currentLevel;
 
@@ -104,13 +122,13 @@ public class AdvancedGameLoop extends AnimationTimer {
                 model.getBricks().forEach(b -> gameScene.draw(
                         (Image) bricks.keySet().stream().filter(p -> p.equals(b))
                                 .map(p -> bricks.get(p)
-                                        .get(p.getBrickType().equals(BrickType.HARD_ADVANCED)
+                                        .get(p.getType().equals(BrickType.HARD_ADVANCED)
                                                 ? (bricks.get(p).size() - p.getRemainingLife()) : 0))
                                 .findFirst().get(),
                         b.getPosition().getX(), b.getPosition().getY(), b.getBounds().getWidth(),
                         b.getBounds().getHeight()));
 
-                model.getBalls().forEach(b -> gameScene.draw(((AdvancedBall) b).isOnFire() ? ballFire : ball, b.getPosition().getX(),
+                model.getBalls().forEach(b -> gameScene.draw(b.isOnFire() ? ballFire : ball, b.getPosition().getX(),
                         b.getPosition().getY(), b.getWidth(), b.getHeight()));
 
                 model.getWalls()
@@ -181,14 +199,6 @@ public class AdvancedGameLoop extends AnimationTimer {
     public synchronized void stop() {
         if (this.running) {
             this.model.pause();
-            this.model.getActivePowerUps().stream().map(pu -> pu.getTimer()).forEach(t -> {
-                System.out.println(t);
-                try {
-                    t.wait();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            });
             this.running = false;
             this.lastTime = 0;
             this.accumulatedTime = 0;
@@ -199,7 +209,6 @@ public class AdvancedGameLoop extends AnimationTimer {
     @Override
     public void start() {
         this.model.unPause();
-        this.model.getActivePowerUps().stream().map(pu -> pu.getTimer()).forEach(t -> t.notify());
         this.running = true;
         super.start();
     }
@@ -215,13 +224,13 @@ public class AdvancedGameLoop extends AnimationTimer {
     private void loadBrickImages() {
         this.bricks.clear();
         model.getCurrentLevel().getBricksWithColors().stream().forEach(p -> {
-            this.bricks.put(p.getKey(), p.getKey().getBrickType().equals(BrickType.UNBREAKABLE_ADVANCED)
-                    ? Arrays.asList(Images.UNBREAKABLE_BRICK.getImage(p.getValue(), ""))
-                    : (p.getKey().getBrickType().equals(BrickType.HARD_ADVANCED)
-                            ? Arrays.asList(Images.HARD_BRICK.getImage(p.getValue(), "0"),
-                                    Images.HARD_BRICK.getImage(p.getValue(), "1"),
-                                    Images.HARD_BRICK.getImage(p.getValue(), "2"))
-                            : Arrays.asList(Images.SIMPLE_BRICK.getImage(p.getValue(), ""))));
+            this.bricks.put(p.getKey(), p.getKey().getType().equals(BrickType.UNBREAKABLE_ADVANCED)
+                    ? Arrays.asList(Images.UNBREAKABLE_BRICK.getImage(p.getValue()))
+                    : (p.getKey().getType().equals(BrickType.HARD_ADVANCED)
+                            ? Arrays.asList(Images.HARD_BRICK.getDamagedImage(p.getValue(), 0),
+                                    Images.HARD_BRICK.getDamagedImage(p.getValue(), 1),
+                                    Images.HARD_BRICK.getDamagedImage(p.getValue(), 2))
+                            : Arrays.asList(Images.SIMPLE_BRICK.getImage(p.getValue()))));
         });
     }
 }

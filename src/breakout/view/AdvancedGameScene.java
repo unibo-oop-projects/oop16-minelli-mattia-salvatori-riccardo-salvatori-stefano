@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
 
+import breakout.controller.AdvancedGameLoop;
 import breakout.model.AdvancedMode;
 import breakout.model.Level;
 import breakout.model.LevelImpl;
@@ -118,15 +119,7 @@ public final class AdvancedGameScene extends AbstractGameScene {
         this.backMenu.setTranslateX(-(MENU_COLUMN_WIDTH / 100) * this.getStatsContainer().getPrefWidth() / 4);
         this.getStatsContainer().getColumnConstraints().addAll(scoreWidth, lifeWidth, levelWidth, backMenuWidth);
         this.getStatsContainer().setId("advanced_stats_container");
-        this.score.relocate(SCORE_POSITION, 0);
-        this.updateScore(1000);//TODO solo di prova: ver� fatto nel loop
-        
-        this.level.setFont(this.getFont());
-        this.level.setId(this.getTextStyle());
-        this.level.relocate(LEVEL_POSITION, 0);
-        
-        this.updateLife(8);//TODO solo di prova: ver� fatto nel loop
-        
+
         this.getStatsContainer().setStyle(
                 "-fx-background-image: url(\"file:res/Images/statsBackground.png\");-fx-background-size:stretch;-fx-border-color: black;-fx-border-width:5;");
         this.getCanvas().getGraphicsContext2D().drawImage(new Image("file:res/Images/universe.jpg"), 0, 0, this.getCanvas().getWidth(),
