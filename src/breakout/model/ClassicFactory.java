@@ -15,12 +15,12 @@ public final class ClassicFactory {
         /**
          * Classic ball constants.
          */
-        BALL_RADIUS(0.005), BALL_SPEED(0.294),
+        BALL_RADIUS(8), BALL_SPEED(550), BALL_STARTING_ANGLE(90),
 
         /**
          * Classic paddle constants.
          */
-        PADDLE_SPEED(0.707), PADDLE_WIDTH(0.08), PADDLE_HEIGHT(0.01);
+        PADDLE_SPEED(1000), PADDLE_WIDTH(125), PADDLE_HEIGHT(16);
 
         private double value;
 
@@ -46,7 +46,8 @@ public final class ClassicFactory {
      * @return a classic ball
      */
     public static Ball classicBall(final Point2D position) {
-        final Ball ball = new Ball(position, Vector2D.valueOfPolar(ClassicConstant.BALL_SPEED.value(), 90),
+        final Ball ball = new Ball(position,
+                Vector2D.valueOfPolar(ClassicConstant.BALL_SPEED.value(), ClassicConstant.BALL_STARTING_ANGLE.value()),
                 ClassicConstant.BALL_RADIUS.value);
         ball.setBounce(BallBouncer.CLASSIC_BOUNCE);
         return ball;
