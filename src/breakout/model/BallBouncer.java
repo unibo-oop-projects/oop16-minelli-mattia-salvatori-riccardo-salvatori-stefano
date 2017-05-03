@@ -1,5 +1,7 @@
 package breakout.model;
 
+import java.util.Random;
+
 import breakout.model.entities.Ball;
 import breakout.model.entities.Brick;
 import breakout.model.entities.BrickType.BrickStructure;
@@ -55,9 +57,14 @@ public enum BallBouncer implements BounceHandler<Ball> {
      * The ball bounces randomly when hits walls , bricks or paddle.
      */
     RANDOM_BOUNCE((ball, object) -> {
+        if (object instanceof Paddle) {
+            BounceFactory.advancedPaddleBounce(ball, object);
+        } else {
+            BounceFactory.randomBounce(ball, object);
+        }
     });
 
-    private BounceHandler<Ball> b;
+    private BounceHandler<Ball> bouncer;
 
     /**
      * Constructor for a bouncer
@@ -66,7 +73,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
      *            The bounce handler to compute bounces
      */
     BallBouncer(final BounceHandler<Ball> b) {
-        this.b = b;
+        this.bouncer = b;
     }
 
     /**
@@ -78,7 +85,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
      *            the object that the ball is hitting
      */
     public void computeBounce(final Ball ball, final GameObject which) {
-        this.b.computeBounce(ball, which);
+        this.bouncer.computeBounce(ball, which);
 
     }
 
@@ -146,6 +153,16 @@ public enum BallBouncer implements BounceHandler<Ball> {
                 ball.setVelocity(-ball.getVelocity().getX(), ball.getVelocity().getY());
             } else {
                 ball.setVelocity(ball.getVelocity().getX(), -ball.getVelocity().getY());
+            }
+        }
+
+        public static void randomBounce(final Ball ball, final GameObject obj) {
+            final int rand = new Random().nextInt(100);
+            if (Math.abs(ball.getBounds().overlapX(obj.getBounds())) < Math
+                    .abs(ball.getBounds().overlapY(obj.getBounds()))) {
+                ball.setVelocity(-(ball.getVelocity().getX() + rand), ball.getVelocity().getY());
+            } else {
+                ball.setVelocity(ball.getVelocity().getX(), -(ball.getVelocity().getY() + rand));
             }
         }
 

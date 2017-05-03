@@ -14,26 +14,41 @@ import javafx.geometry.Point2D;
  * Class that handle power up spawns during the advanced game.
  *
  */
-public class PowerUpGenerator {
+public final class PowerUpGenerator {
 
+    private static final PowerUpGenerator SINGLETON = new PowerUpGenerator();
+    private static final int DEFAULT_PROBABILITY = 50;
     private final List<PowerUpType> types;
     private final int probability;
 
     /**
-     * * Constructor for a power up generator.
+     * Private constructure.
+     */
+    private PowerUpGenerator() {
+        this.types = new ArrayList<>(Arrays.asList(PowerUpType.BULLETS));
+        this.probability = DEFAULT_PROBABILITY;
+    }
+
+    /**
+     * @return A power up generator.
+     */
+    public static PowerUpGenerator getPowerUpGenerator() {
+        return SINGLETON;
+    }
+
+    /**
+     * Set the probability to generate a power up.
      * 
      * @param probability
-     *            the probability(0-100) to generate power up
-     * 
+     *            an integer between 0 and 100 that rappresent the porbability
      * @throws IllegalArgumentException
-     *             if the given number isn't a probability.
+     *             if the integer is not a valid probability
      */
-    public PowerUpGenerator(final int probability) throws IllegalArgumentException {
+    public void setProbability(final int probability) throws IllegalArgumentException {
         if (probability < 0 || probability > 100) {
             throw new IllegalArgumentException();
         }
-        this.types = new ArrayList<>(Arrays.asList(PowerUpType.FireBall));
-        this.probability = probability;
+
     }
 
     /**
@@ -47,7 +62,7 @@ public class PowerUpGenerator {
      */
     public Optional<PowerUp> generateFrom(final Point2D pos) {
         if (this.isToGenerate()) {
-            return Optional.of(AdvancedFactory.powerUp(this.getTypeFromList(), pos));
+            return Optional.of(AdvancedFactory.createPowerUp(this.getTypeFromList(), pos));
         } else {
             return Optional.empty();
         }

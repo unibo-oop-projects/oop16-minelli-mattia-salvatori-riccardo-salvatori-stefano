@@ -7,7 +7,6 @@ import breakout.model.entities.Brick;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
 
-
 /**
  * The interface for a generic model. It defines the main methods to build the
  * game.

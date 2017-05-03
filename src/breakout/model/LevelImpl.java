@@ -15,7 +15,7 @@ import javafx.util.Pair;
 
 public class LevelImpl implements Level {
 
-    private static final int SPAWN_PROBABILITY = 100;
+    private static final int SPAWN_PROBABILITY = 60;
     private final List<Pair<Brick, Colors>> bricks = new ArrayList<>();
     private final List<Pair<Wall, Colors>> walls = new ArrayList<>();
 
@@ -74,7 +74,8 @@ public class LevelImpl implements Level {
 
     @Override
     public Point2D getPaddleStartingPosition() {
-        return new Point2D(this.worldBoundaries.getWidth() / 2 - ViewUtils.widthScaledToScreen(0.0521), this.worldBoundaries.getHeight() - ViewUtils.heightScaledToScreen(0.2222));
+        return new Point2D(this.worldBoundaries.getWidth() / 2 - ViewUtils.widthScaledToScreen(0.0521),
+                this.worldBoundaries.getHeight() - ViewUtils.heightScaledToScreen(0.2222));
     }
 
     @Override

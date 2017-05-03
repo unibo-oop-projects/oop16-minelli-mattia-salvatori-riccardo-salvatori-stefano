@@ -24,8 +24,9 @@ public class BrickImpl extends AbstractGameObject implements Brick {
      * @param brickHeight
      *            the brick height
      */
-    public BrickImpl(final BrickType brickType, final Point2D position, final double brickWidth, final double brickHeight) {
-        //Velocity setted to ZERO.
+    public BrickImpl(final BrickType brickType, final Point2D position, final double brickWidth,
+            final double brickHeight) {
+        // Velocity setted to ZERO.
         super(position, Vector2D.ZERO, new MyBoundingBox(position.getX(), position.getY(), brickWidth, brickHeight));
         this.brickType = brickType;
         this.remainingLife = this.brickType.getLife();
@@ -64,5 +65,10 @@ public class BrickImpl extends AbstractGameObject implements Brick {
      */
     public BrickType getType() {
         return this.brickType;
+    }
+
+    @Override
+    public String toString() {
+        return "Type: " + this.brickType + " Life: " + this.remainingLife;
     }
 }

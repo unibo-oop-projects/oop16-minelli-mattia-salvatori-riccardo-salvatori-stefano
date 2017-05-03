@@ -65,7 +65,7 @@ public class ClassicMode extends AbstractModel {
     protected void gameUpdateOnWallCollision(final Wall wall) {
         final Optional<Wall> top = this.getWalls().stream().max((a, b) -> (int) a.getWidth() - (int) b.getWidth());
         if (top.get().equals(wall) && !this.topWallhit) {
-            this.halfPaddle();
+            this.shortPaddle();
             this.topWallhit = true;
         }
     }
@@ -78,25 +78,25 @@ public class ClassicMode extends AbstractModel {
      * Increases the speed of a quarter of the current speed.
      */
     private void speedUP() {
-        this.getBalls().stream()
-                .forEach(b -> b.setSpeed(this.getBalls().get(0).getSpeed() + this.getBalls().get(0).getSpeed() / 4));
+        final double currentSpeed = this.getBalls().get(0).getSpeed();
+        this.getBalls().stream().forEach(b -> b.setSpeed(currentSpeed + currentSpeed / 4));
     }
 
     /**
      * Decreases by a quarter the paddle.
      */
-    private void halfPaddle() {
-        this.getPaddle().setBounds(this.getPaddle().getWidth() - this.getPaddle().getWidth() / 4,
-                this.getPaddle().getHeight());
+    private void shortPaddle() {
+        final double currentWidth = this.getPaddle().getWidth();
+        this.getPaddle().setBounds(currentWidth - currentWidth / 4, this.getPaddle().getHeight());
     }
 
     @Override
     protected Ball mainBall() {
-        return ClassicFactory.classicBall(getCurrentLevel().getBallStartingPosition());
+        return ClassicFactory.createBall(getCurrentLevel().getBallStartingPosition());
     }
 
     @Override
     protected Paddle mainPaddle() {
-        return ClassicFactory.classicPaddle(getCurrentLevel().getPaddleStartingPosition());
+        return ClassicFactory.createPaddle(getCurrentLevel().getPaddleStartingPosition());
     }
 }

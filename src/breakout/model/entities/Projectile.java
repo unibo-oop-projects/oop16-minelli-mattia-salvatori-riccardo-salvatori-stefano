@@ -4,9 +4,7 @@ import breakout.model.physics.MyBoundingBox;
 import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
 
-
 /**
- * Projectile.
  *
  */
 public final class Projectile extends AbstractGameObject {

@@ -5,16 +5,15 @@ import breakout.model.physics.MyBoundingBox;
 import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
 
-
-//MEMO Defines some methods in the class powerup to get simpler powerup manegament in model
+//TODO Defines some methods in the class powerup to get simpler powerup manegament in model
 /**
- * Defines a power up game object. A power up is an object
- * that modifies the status of the game for a certain amount of time then it
- * ends is effect.
+ * Defines a power up game object. A power up is an object that modifies the
+ * status of the game for a certain amount of time then it ends is effect.
  */
 public class PowerUp extends AbstractGameObject {
 
     private final PowerUpType puType;
+
     /**
      * Creates a PowerUp object of a given type in the given position. This
      * object will always fall in the direction of the player's paddle
@@ -46,7 +45,6 @@ public class PowerUp extends AbstractGameObject {
     public void applyTo(final AdvancedMode m) {
         this.puType.action(m);
     }
-
 
     /**
      * @return the type of this power up.

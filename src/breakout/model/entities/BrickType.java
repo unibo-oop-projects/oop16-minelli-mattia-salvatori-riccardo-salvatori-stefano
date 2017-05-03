@@ -62,9 +62,6 @@ public enum BrickType {
         return this.structure;
     }
 
-
-
-
     /**
      * Enum for all the possible brick structure. A brick straucture defines the
      * life of a brick and the damage recived when hit

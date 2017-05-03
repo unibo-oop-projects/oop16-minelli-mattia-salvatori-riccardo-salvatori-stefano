@@ -80,5 +80,4 @@ public interface GameObject {
      */
     boolean collidedWith(final GameObject object);
 
-
 }

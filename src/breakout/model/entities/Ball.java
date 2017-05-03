@@ -10,12 +10,12 @@ import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
 
 /**
- * Defines the game object of the ball. 
+ * Defines the game object of the ball.
  */
 public class Ball extends AbstractGameObject {
 
     private Optional<GameObject> lastCollidedWith = Optional.empty();
-    private BounceHandler<Ball> bouncer;
+    private BounceHandler<Ball> bouncer = BallBouncer.CLASSIC_BOUNCE;
 
     /**
      * Constructor to create a Ball.
@@ -49,7 +49,6 @@ public class Ball extends AbstractGameObject {
      */
     public Ball(final Point2D p, final Vector2D v, final double radius) {
         super(p, v, new MyBoundingBox(p.getX(), p.getY(), radius * 2, radius * 2));
-        this.bouncer =  BallBouncer.ADVANCED_BOUNCE;
     }
 
     /**
@@ -64,6 +63,7 @@ public class Ball extends AbstractGameObject {
             this.lastCollidedWith = Optional.of(collided);
         }
     }
+
     /**
      * @return true if this ball is on fire.<br/>
      *         false otherwise
@@ -92,13 +92,10 @@ public class Ball extends AbstractGameObject {
         return this.getWidth() / 2;
     }
 
-
-
     @Override
     public String toString() {
         return super.toString() + (isOnFire() ? "IS ON FIRE" : "NORMAL");
 
     }
-
 
 }

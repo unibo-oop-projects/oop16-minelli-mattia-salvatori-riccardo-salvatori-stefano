@@ -11,8 +11,6 @@ import javafx.util.Pair;
 
 /**
  * An interface that defines the property of a Level.
- * 
- * @author Ste
  *
  */
 

@@ -23,7 +23,7 @@ public abstract class AbstractGameObject implements GameObject {
      * @param position
      *            a position specified by Cartesian coordinates (x , y)
      * @param velocity
-     *            a vector specified by his x anf y component
+     *            a vector specified by his x and y component
      * @param bounds
      *            a rectangular bounds that describes the area occupied by the
      *            object
@@ -73,7 +73,6 @@ public abstract class AbstractGameObject implements GameObject {
     public double getSpeed() {
         return this.getVelocity().getMagnitude();
     }
-
 
     /**
      * Set the speed of this object.<br/>

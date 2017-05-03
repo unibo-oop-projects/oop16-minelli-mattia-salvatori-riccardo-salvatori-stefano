@@ -59,7 +59,7 @@ public abstract class AbstractModel implements Model {
 
             // Entity init
             this.ballList = new ArrayList<>(Arrays.asList(this.mainBall()));
-            this.brickList = this.currentLvl.getBricks();
+            this.brickList = new ArrayList<>(this.currentLvl.getBricks());
             this.wallList = this.currentLvl.getWalls();
             this.paddle = this.mainPaddle();
 
@@ -74,7 +74,6 @@ public abstract class AbstractModel implements Model {
         }
 
     }
-
 
     /**
      * {@inheritDoc}.
@@ -97,11 +96,11 @@ public abstract class AbstractModel implements Model {
             }
 
             // If player win
-            if (this.getBreakableBricks().isEmpty()) { 
+            if (this.getBreakableBricks().isEmpty()) {
                 if (this.lvlIterator.hasNext()) {
                     this.setLevel(this.lvlIterator.next());
                 } else {
-                    //You play always the last level
+                    // You play always the last level
                     this.setLevel(this.currentLvl);
                 }
                 this.gameStatus = GameStatus.Won;
@@ -110,15 +109,15 @@ public abstract class AbstractModel implements Model {
     }
 
     private List<Brick> getBreakableBricks() {
-        return Collections.unmodifiableList(this.brickList.stream()
+        return this.brickList.stream()
                 .filter(brick -> !brick.getType().getStructure().equals(BrickStructure.UNBREAKABLE))
-                .collect(Collectors.toList()));
+                .collect(Collectors.toList());
     }
 
     /**
      * Update the objects in the given list.<br/>
-     * It also removes from that list the objects that has to be removed after
-     * the update according to the given predicate.
+     * Then removes from that list the objects that has to be removed from the
+     * game after the update according to the given predicate.
      * 
      * @param list
      *            the list to be update
@@ -132,16 +131,15 @@ public abstract class AbstractModel implements Model {
     // TODO consider removing this
     protected <T extends GameObject> void updateAndRemove(final List<T> list, final double time,
             final Predicate<T> toRemove) {
-        if (!list.isEmpty()) {
-            list.stream().forEach(o -> o.update(time));
-            list.removeAll(list.stream().filter(toRemove).collect(Collectors.toList()));
-        }
+        list.stream().forEach(o -> o.update(time));
+        list.removeIf(toRemove);
     }
 
     /**
      * {@inheritDoc}.
      */
     public void checkCollisions() {
+        // check all the ball collisions
         this.ballList.stream().forEach(ball -> {
             this.brickCollision(ball);
             this.paddleCollision(ball);
@@ -158,9 +156,9 @@ public abstract class AbstractModel implements Model {
      *            the ball to check
      */
     private void brickCollision(final Ball ball) {
-        this.getBricks().stream().filter(brick -> ball.collidedWith(brick)).findFirst().ifPresent(brick -> {
-            ball.bounce(brick);
+        this.brickList.stream().filter(brick -> ball.collidedWith(brick)).findFirst().ifPresent(brick -> {
             brick.hit();
+            ball.bounce(brick);
             this.gameUpdateOnBrickCollision(brick);
             if (brick.isDead()) {
                 this.score += brick.getBrickValue() * this.ballList.size();
@@ -260,12 +258,10 @@ public abstract class AbstractModel implements Model {
      */
     private void setLevel(final Level lvl) {
         this.currentLvl = lvl;
-        this.brickList = this.currentLvl.getBricks();
-        this.wallList = this.currentLvl.getWalls();
-        this.ballList = new ArrayList<>();
-        this.ballList.add(this.mainBall());
+        this.brickList = new ArrayList<>(this.currentLvl.getBricks());
+        this.wallList = new ArrayList<>(lvl.getWalls());
+        this.ballList = new ArrayList<>(Arrays.asList(this.mainBall()));
         this.paddle = this.mainPaddle();
-        this.gameStatus = GameStatus.Dead;
         // TODO other things when updating lvl
     }
 
@@ -322,7 +318,6 @@ public abstract class AbstractModel implements Model {
         return this.paddle;
     }
 
-
     /**
      * {@inheritDoc}.
      */
@@ -344,7 +339,6 @@ public abstract class AbstractModel implements Model {
         return Collections.unmodifiableList(this.wallList);
     }
 
-
     /**
      * {@inheritDoc}.
      */
@@ -363,26 +357,26 @@ public abstract class AbstractModel implements Model {
         this.gameStatus = newGameStatus;
     }
 
-    /** 
+    /**
      * @return the main ball of the game.
      */
     protected abstract Ball mainBall();
 
-    /** 
-     * @return the main ball of the game.
+    /**
+     * @return the main paddle of the game.
      */
     protected abstract Paddle mainPaddle();
 
     /**
      * Adds a ball to the ball list.
+     * 
      * @param ball
-     *          the ball to add.
+     *            the ball to add.
      */
     // TODO consider removing this
-    protected void addBall(final Ball ball) {
+    public void addBall(final Ball ball) {
         this.ballList.add(ball);
     }
-
 
     /**
      * Pause the game.
@@ -397,6 +391,5 @@ public abstract class AbstractModel implements Model {
     public void unPause() {
         this.setGameStatus(GameStatus.Running);
     }
-
 
 }

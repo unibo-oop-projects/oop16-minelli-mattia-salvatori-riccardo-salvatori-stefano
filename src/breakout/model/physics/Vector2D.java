@@ -119,11 +119,10 @@ public final class Vector2D {
         return Math.atan2(this.getY(), this.getX());
     }
 
-
     @Override
     public String toString() {
-        return "(" + this.getX() + "," + this.getY() + ")" + " a:" + " "
-                + Math.toDegrees(this.getAngle()) + " mod: " + this.getMagnitude();
+        return "(" + this.getX() + "," + this.getY() + ")" + " a:" + " " + Math.toDegrees(this.getAngle()) + " mod: "
+                + this.getMagnitude();
     }
 
 }

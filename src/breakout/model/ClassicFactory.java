@@ -1,6 +1,9 @@
 package breakout.model;
 
 import breakout.model.entities.Ball;
+import breakout.model.entities.Brick;
+import breakout.model.entities.BrickImpl;
+import breakout.model.entities.BrickType;
 import breakout.model.entities.Paddle;
 import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
@@ -20,7 +23,11 @@ public final class ClassicFactory {
         /**
          * Classic paddle constants.
          */
-        PADDLE_SPEED(1000), PADDLE_WIDTH(125), PADDLE_HEIGHT(16);
+        PADDLE_SPEED(1000), PADDLE_WIDTH(500), PADDLE_HEIGHT(16),
+        /**
+         * Classic brick constants.
+         */
+        BRICK_WIDTH(65), BRICK_HEIGHT(30);
 
         private double value;
 
@@ -45,7 +52,7 @@ public final class ClassicFactory {
      *            the ball position
      * @return a classic ball
      */
-    public static Ball classicBall(final Point2D position) {
+    public static Ball createBall(final Point2D position) {
         final Ball ball = new Ball(position,
                 Vector2D.valueOfPolar(ClassicConstant.BALL_SPEED.value(), ClassicConstant.BALL_STARTING_ANGLE.value()),
                 ClassicConstant.BALL_RADIUS.value);
@@ -59,9 +66,18 @@ public final class ClassicFactory {
      *            the paddle position
      * @return a classic paddle
      */
-    public static Paddle classicPaddle(final Point2D position) {
+    public static Paddle createPaddle(final Point2D position) {
         return new Paddle(position, ClassicConstant.PADDLE_SPEED.value(), ClassicConstant.PADDLE_WIDTH.value(),
                 ClassicConstant.PADDLE_HEIGHT.value());
+    }
+
+    /**
+     * @param position
+     *            the brick position
+     * @return a classic brick
+     */
+    public static Brick createBrick(final BrickType type, final Point2D position) {
+        return new BrickImpl(type, position, ClassicConstant.BRICK_WIDTH.value(), ClassicConstant.BRICK_HEIGHT.value());
     }
 
 }

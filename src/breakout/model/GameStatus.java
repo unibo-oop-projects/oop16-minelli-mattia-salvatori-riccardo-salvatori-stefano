@@ -1,7 +1,7 @@
 package breakout.model;
 
 /**
- * Enumeration to define the status of the Model.
+ * Enum to define the status of the Model.
  * 
  */
 public enum GameStatus {
