@@ -1,28 +1,33 @@
+@font-face{
+	font-family:AirstrikeAcademy;
+	src:url("file:res/Fonts/airstrikeacad.ttf");
+}
+
 /*Main Menu */
 
 #logo{
 	-fx-fill: white;
     -fx-stroke: black;
-    -fx-stroke-width: 2;
+    -fx-stroke-width: 2.0;
 }
 
 #menu_button{
-	-fx-background-color: linear-gradient(#DDDDDD 0%, #969696 50%, #808080 51%, #646464 100%);
-	-fx-border-width: 2;
+	-fx-background-color: linear-gradient(#DDDDDD 0.0%, #969696 50.0%, #808080 51.0%, #646464 100.0%);
+	-fx-border-width: 2.0;
 	-fx-border-color: linear-gradient(to left, red, blue);
 	-fx-text-fill: linear-gradient(to left, #3333FF, #333399);
 
 }
 #menu_button:hover {
 	-fx-text-fill: linear-gradient(to left, red, blue);
-	-fx-border-width: 2;
-    -fx-effect: dropshadow( gaussian  , white , 50 , 0.1 , 0 , 0 );
+	-fx-border-width: 2.0;
+    -fx-effect: dropshadow( gaussian  , white , 50.0 , 0.1 , 0.0 , 0.0 );
 }
 
 #menu_button:pressed {
 	-fx-text-fill: linear-gradient(to left, red, blue);
-	-fx-border-width: 2;
-    -fx-effect: innershadow( gaussian  , black , 15 , 0.1 , 0 , 0 );
+	-fx-border-width: 2.0;
+    -fx-effect: innershadow( gaussian  , black , 15.0 , 0.1 , 0.0 , 0.0 );
 }
 
 #menu_image {
@@ -45,72 +50,60 @@
 
 
 /*Advanced Game */
-#advanced_button{
-	-fx-text-fill: white;
-	-fx-background-color:#666699;
-	-fx-border-width: 2;
-	-fx-border-color: #333399;
-	-fx-border-radius: 10;
-	-fx-background-radius: 10; 
-	-fx-pref-width: 70px;
-	-fx-pref-height: 70px;
-}
-
-#advanced_button:hover {
-	-fx-border-color: #333399;
-    -fx-effect: innershadow( gaussian  , white , 15 , 0.1 , 0 , 0 );
-}
-
-#advanced_button:pressed {
-	-fx-border-width: 2;
-    -fx-effect: innershadow( gaussian  , black , 15 , 0.1 , 0 , 0 );
-}
-
 #advanced_text{	
 	-fx-fill: white;
     -fx-stroke: black;
-    -fx-stroke-width: 1;
+    -fx-stroke-width: 1.0;
 }
-
 #advanced_stats_container{
 	-fx-background-image: url("file:res/Images/statsBackground.png");
 	-fx-background-size:stretch;
 	-fx-border-color: black;
-	-fx-border-width:5;
+	-fx-border-width:5.0;
 }
-
 #advanced_left_line{
-		-fx-stroke-width: 10;
-		-fx-stroke: linear-gradient(to right, black, white);
+		-fx-stroke-width: 10.0;
+		-fx-stroke: linear-gradient(to right, #060606, white);
 		-fx-stroke-type: centered;
 		-fx-stroke-line-cap: round;
 }
 #advanced_right_line{
-		-fx-stroke-width: 10;
-		-fx-stroke: linear-gradient(to left, black, white);
+		-fx-stroke-width: 10.0;
+		-fx-stroke: linear-gradient(to left, #060606, white);
 		-fx-stroke-type: centered;
 		-fx-stroke-line-cap: round;
 }
-#arrow_choose{
+#advanced-dialog-pane{
+	-fx-background-color: radial-gradient(center 50.0% 0.0%, radius 65.0%, darkgray, #060606);
+	-fx-border-color:white;
+	-fx-border-width:3.0;
+}
+ 
+/* Choose Scene */
+#choose_scene{
+	-fx-background-color: #060606;
+}
+#arrow{
 	
 }
-#arrow_choose:pressed{
-	-fx-effect: innershadow( gaussian  , white , 15 , 0.1 , 0 , 0 );
+#arrow:pressed{
+	-fx-effect: innershadow( gaussian  , white , 15.0 , 0.1 , 0.0 , 0.0 );
 }
-#arrow_choose:released{
+#arrow:released{
 	-fx-effect:null;
 }
-
 .list-view{
 	-fx-background-color: #202020;
 }
 .list-cell{
 	-fx-control-inner-background: #202020;
-	-fx-control-inner-background-alt: derive(-fx-control-inner-background, 0%);
+	-fx-control-inner-background-alt: derive(-fx-control-inner-background, 0.0%);
 }
+
+
 /*Classic Game */
 
-#classic_screen{
+#classic_scene{
 	-fx-background-color: black;
 }
 
@@ -118,8 +111,8 @@
 	-fx-fill: grey;
 }
 #classic_button{
-	-fx-pref-width: 70px;
-	-fx-pref-height: 70px;
+	-fx-pref-width: 70.0px;
+	-fx-pref-height: 70.0px;
 }
 
 #classic_button:hover {
@@ -131,6 +124,8 @@
 #classic_stats_container{
 }
 
-
-
-
+/* Score Scene */
+#advanced_tab{
+	-fx-font-family:"AirstrikeAcademy";
+	-fx-font-size: 50.0;
+}

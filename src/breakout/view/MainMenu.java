@@ -19,18 +19,12 @@ import javafx.stage.Stage;
 public class MainMenu extends Scene {
 
     private static final String BUTTON_STYLE = "menu_button";
-
     private static final double BUTTON_HEIGHT = ViewUtils.heightScaledToScreen(0.2222);
-
     private static final double BUTTON_WIDTH = ViewUtils.widthScaledToScreen(0.4167);
-
-    private static final int INSETS = (int) ViewUtils.widthScaledToScreen(0.02778);
-
-    private static final int SPACING = (int) ViewUtils.widthScaledToScreen(0.0069);
-
+    private static final double INSETS = ViewUtils.widthScaledToScreen(0.02778);
+    private static final double SPACING = ViewUtils.widthScaledToScreen(0.0069);
     private static final Font BUTTON_FONT = Font.loadFont(ViewUtils.getPath("Fonts/PixelFont.ttf"),
             ViewUtils.widthScaledToScreen(0.01734));
-
     private static final Font LOGO_FONT = Font.loadFont(ViewUtils.getPath("Fonts/PixelFont.ttf"),
             ViewUtils.widthScaledToScreen(0.0556));
 
@@ -90,6 +84,9 @@ public class MainMenu extends Scene {
         this.score.setId(BUTTON_STYLE);
         this.score.setFont(BUTTON_FONT);
         this.score.setAlignment(Pos.CENTER_LEFT);
+        this.score.setOnMouseClicked(e -> {
+            mainStage.setScene(new ScoreScene(mainStage));
+        });
         this.score.setOnMouseEntered(event -> {
             this.panel.setId("menu_image_score");
         });

@@ -6,7 +6,7 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 /**
- * A class for view scaling utilities.<br/>
+ * A class for view utilities.<br/>
  * Implements some usefull methods to be used in JavaFX scenes.
  *
  */
@@ -31,7 +31,7 @@ public final class ViewUtils {
     }
 
     /**
-     * Set the stage to be full screen mode.
+     * Sets the stage to be full screen mode.
      * 
      * @param currentStage
      *            the stage to maximize
@@ -66,9 +66,9 @@ public final class ViewUtils {
     }
 
     /**
-     * Finds the path of the resource with the given name. A resource is some data (images,
-     * audio, text, etc) that can be accessed by class code in a way that is
-     * independent of the location of the code.
+     * Finds the path of the resource with the given name. A resource is some
+     * data (images, audio, text, etc) that can be accessed by class code in a
+     * way that is independent of the location of the code.
      * 
      * The name of a resource is a '/'-separated path name that identifies the
      * resource.
