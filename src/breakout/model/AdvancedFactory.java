@@ -8,6 +8,7 @@ import breakout.model.entities.Paddle;
 import breakout.model.entities.PowerUp;
 import breakout.model.entities.PowerUpType;
 import breakout.model.entities.Projectile;
+import breakout.model.entities.Wall;
 import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
 
@@ -15,17 +16,17 @@ import javafx.geometry.Point2D;
  * Creates advanced game objects.
  *
  */
-public final class AdvancedFactory {
+public final class AdvancedFactory implements GameFactory {
 
     private enum AdvancedConstant {
         /**
          * Advanced ball constants.
          */
-        BALL_RADIUS(11), BALL_SPEED(700), BALL_STARTING_ANGLE(90),
+        BALL_RADIUS(11), BALL_SPEED(700), BALL_STARTING_ANGLE(90), BALL_POSITION_X(720), BALL_POSITION_Y(450),
         /**
          * Advanced paddle constants.
          */
-        PADDLE_SPEED(1500), PADDLE_WIDTH(300), PADDLE_HEIGHT(22),
+        PADDLE_SPEED(1500), PADDLE_WIDTH(300), PADDLE_HEIGHT(22), PADDLE_POSITION_X(470), PADDLE_POSITION_Y(700),
         /**
          * Projectile constants.
          */
@@ -57,33 +58,35 @@ public final class AdvancedFactory {
         }
     }
 
-    /**
-     * Private constructor.
-     */
-    private AdvancedFactory() {
-    }
+    // MEMO autogenereted constructor.
 
     /**
-     * @param position
-     *            the ball position
-     * @return an advanced ball
+     * {@inheritDoc}.
      */
-    public static Ball createBall(final Point2D position) {
-        final Ball ball = new Ball(position, Vector2D.valueOfPolar(AdvancedConstant.BALL_SPEED.value(), 90),
-                AdvancedConstant.BALL_RADIUS.value);
+    public Ball createBall() {
+        final Ball ball = new Ball(new Point2D(AdvancedConstant.BALL_POSITION_X.value(), AdvancedConstant.BALL_POSITION_Y.value()),
+                                   Vector2D.valueOfPolar(AdvancedConstant.BALL_SPEED.value(), 90), 
+                                   AdvancedConstant.BALL_RADIUS.value());
         ball.setBounce(BallBouncer.ADVANCED_BOUNCE);
         return ball;
     }
 
     /**
-     * @param position
-     *            the paddle position
-     * @return an advanced paddle
+     * {@inheritDoc}.
      */
-    public static Paddle createPaddle(final Point2D position) {
-        return new Paddle(position, AdvancedConstant.PADDLE_SPEED.value(), AdvancedConstant.PADDLE_WIDTH.value(),
-                AdvancedConstant.PADDLE_HEIGHT.value());
+    public Paddle createPaddle() {
+        return new Paddle(new Point2D(AdvancedConstant.PADDLE_POSITION_X.value(), AdvancedConstant.PADDLE_POSITION_Y.value()),
+                          AdvancedConstant.PADDLE_SPEED.value(), 
+                          AdvancedConstant.PADDLE_WIDTH.value(),
+                          AdvancedConstant.PADDLE_HEIGHT.value());
     }
+
+    @Override
+    public Wall createWall() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
 
     /**
      * 
@@ -94,8 +97,11 @@ public final class AdvancedFactory {
      * @return a power up object
      */
     public static PowerUp createPowerUp(final PowerUpType puType, final Point2D position) {
-        return new PowerUp(puType, position, AdvancedConstant.POWERUP_SPEED.value(),
-                AdvancedConstant.POWERUP_WIDTH.value(), AdvancedConstant.POWERUP_HEIGHT.value());
+        return new PowerUp(puType, 
+                           position, 
+                           AdvancedConstant.POWERUP_SPEED.value(),
+                           AdvancedConstant.POWERUP_WIDTH.value(), 
+                           AdvancedConstant.POWERUP_HEIGHT.value());
     }
 
     /**
@@ -106,9 +112,10 @@ public final class AdvancedFactory {
      */
     public static Projectile createProjectile(final Point2D position) {
         return new Projectile(position,
-                Vector2D.valueOfPolar(AdvancedConstant.PROJECTILE_SPEED.value(),
-                        AdvancedConstant.PROJECTILE_ANGLE.value()),
-                AdvancedConstant.PROJECTILE_WIDTH.value(), AdvancedConstant.PROJECTILE_HEIGHT.value());
+                             Vector2D.valueOfPolar(AdvancedConstant.PROJECTILE_SPEED.value(),
+                                                   AdvancedConstant.PROJECTILE_ANGLE.value()),
+                             AdvancedConstant.PROJECTILE_WIDTH.value(), 
+                             AdvancedConstant.PROJECTILE_HEIGHT.value());
     }
 
     /**

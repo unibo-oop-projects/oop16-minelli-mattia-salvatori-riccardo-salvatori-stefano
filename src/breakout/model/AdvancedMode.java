@@ -5,9 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-import breakout.model.entities.Ball;
 import breakout.model.entities.Brick;
-import breakout.model.entities.Paddle;
 import breakout.model.entities.PowerUp;
 import breakout.model.entities.PowerUpType;
 import breakout.model.entities.Projectile;
@@ -135,16 +133,6 @@ public class AdvancedMode extends AbstractModel {
     }
 
     @Override
-    protected Ball mainBall() {
-        return AdvancedFactory.createBall(getCurrentLevel().getBallStartingPosition());
-    }
-
-    @Override
-    protected Paddle mainPaddle() {
-        return AdvancedFactory.createPaddle(getCurrentLevel().getPaddleStartingPosition());
-    }
-
-    @Override
     protected void gameUpdateOnPaddleCollision() {
 
     }
@@ -162,5 +150,10 @@ public class AdvancedMode extends AbstractModel {
      */
     public void removePowerUp(final PowerUpType powerUpType) {
         this.activePowerUp.remove(powerUpType);
+    }
+
+    @Override
+    protected GameFactory makeFactory() {
+        return new AdvancedFactory();
     }
 }

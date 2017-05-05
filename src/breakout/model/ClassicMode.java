@@ -3,10 +3,8 @@ package breakout.model;
 import java.util.Arrays;
 import java.util.Optional;
 
-import breakout.model.entities.Ball;
 import breakout.model.entities.Brick;
 import breakout.model.entities.BrickType;
-import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
 
 /**
@@ -91,12 +89,8 @@ public class ClassicMode extends AbstractModel {
     }
 
     @Override
-    protected Ball mainBall() {
-        return ClassicFactory.createBall(getCurrentLevel().getBallStartingPosition());
+    protected GameFactory makeFactory() {
+        return new ClassicFactory();
     }
 
-    @Override
-    protected Paddle mainPaddle() {
-        return ClassicFactory.createPaddle(getCurrentLevel().getPaddleStartingPosition());
-    }
 }

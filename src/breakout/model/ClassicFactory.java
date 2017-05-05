@@ -1,10 +1,8 @@
 package breakout.model;
 
 import breakout.model.entities.Ball;
-import breakout.model.entities.Brick;
-import breakout.model.entities.BrickImpl;
-import breakout.model.entities.BrickType;
 import breakout.model.entities.Paddle;
+import breakout.model.entities.Wall;
 import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
 
@@ -12,18 +10,19 @@ import javafx.geometry.Point2D;
  * Creates classic game objects.
  *
  */
-public final class ClassicFactory {
+public class ClassicFactory implements GameFactory {
 
     private enum ClassicConstant {
         /**
          * Classic ball constants.
          */
-        BALL_RADIUS(8), BALL_SPEED(550), BALL_STARTING_ANGLE(90),
+        BALL_RADIUS(8), BALL_SPEED(550), BALL_STARTING_ANGLE(90), BALL_POSITION_X(720), BALL_POSITION_Y(450),
 
         /**
          * Classic paddle constants.
          */
-        PADDLE_SPEED(1000), PADDLE_WIDTH(500), PADDLE_HEIGHT(16),
+        PADDLE_SPEED(1000), PADDLE_WIDTH(500), PADDLE_HEIGHT(16), PADDLE_POSITION_X(470), PADDLE_POSITION_Y(700),
+
         /**
          * Classic brick constants.
          */
@@ -40,44 +39,36 @@ public final class ClassicFactory {
         }
     }
 
-    /**
-     * Private constructor.
-     */
-    private ClassicFactory() {
-    }
+  //MEMO autogenereted constructor.
 
     /**
-     * 
-     * @param position
-     *            the ball position
-     * @return a classic ball
+     * [{@inheritDoc}.
      */
-    public static Ball createBall(final Point2D position) {
-        final Ball ball = new Ball(position,
-                Vector2D.valueOfPolar(ClassicConstant.BALL_SPEED.value(), ClassicConstant.BALL_STARTING_ANGLE.value()),
-                ClassicConstant.BALL_RADIUS.value);
+    public Ball createBall() {
+        final Ball ball = new Ball(new Point2D(ClassicConstant.BALL_POSITION_X.value(), ClassicConstant.BALL_POSITION_Y.value()),
+                                   Vector2D.valueOfPolar(ClassicConstant.BALL_SPEED.value(), ClassicConstant.BALL_STARTING_ANGLE.value()),
+                                   ClassicConstant.BALL_RADIUS.value());
         ball.setBounce(BallBouncer.CLASSIC_BOUNCE);
         return ball;
     }
 
     /**
-     * 
-     * @param position
-     *            the paddle position
-     * @return a classic paddle
+     * [{@inheritDoc}.
      */
-    public static Paddle createPaddle(final Point2D position) {
-        return new Paddle(position, ClassicConstant.PADDLE_SPEED.value(), ClassicConstant.PADDLE_WIDTH.value(),
-                ClassicConstant.PADDLE_HEIGHT.value());
+    public Paddle createPaddle() {
+        return new Paddle(new Point2D(ClassicConstant.PADDLE_POSITION_X.value(), ClassicConstant.PADDLE_POSITION_Y.value()), 
+                                      ClassicConstant.PADDLE_SPEED.value(), 
+                                      ClassicConstant.PADDLE_WIDTH.value(),
+                                      ClassicConstant.PADDLE_HEIGHT.value());
     }
 
-    /**
-     * @param position
-     *            the brick position
-     * @return a classic brick
-     */
-    public static Brick createBrick(final BrickType type, final Point2D position) {
-        return new BrickImpl(type, position, ClassicConstant.BRICK_WIDTH.value(), ClassicConstant.BRICK_HEIGHT.value());
+
+    //TODO brick method
+
+    @Override
+    public Wall createWall() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }

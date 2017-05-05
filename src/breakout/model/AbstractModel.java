@@ -40,6 +40,7 @@ public abstract class AbstractModel implements Model {
 
     // Game status
     private GameStatus gameStatus;
+    private GameFactory gameFactory;
 
     /**
      * An abstract model constructor to initialize the game with the features of
@@ -56,12 +57,13 @@ public abstract class AbstractModel implements Model {
             // Level init
             this.lvlIterator = lvlList.iterator();
             this.currentLvl = this.lvlIterator.next();
+            this.gameFactory = this.makeFactory();
 
             // Entity init
-            this.ballList = new ArrayList<>(Arrays.asList(this.mainBall()));
+            this.ballList = new ArrayList<>(Arrays.asList(this.gameFactory.createBall()));
             this.brickList = new ArrayList<>(this.currentLvl.getBricks());
             this.wallList = this.currentLvl.getWalls();
-            this.paddle = this.mainPaddle();
+            this.paddle = this.gameFactory.createPaddle();
 
             // Player init
             this.score = 0;
@@ -87,8 +89,8 @@ public abstract class AbstractModel implements Model {
             if (this.ballList.isEmpty()) {
                 if (!this.gameOver()) {
                     this.playerLife--;
-                    this.ballList.add(this.mainBall());
-                    this.paddle = this.mainPaddle();
+                    this.ballList.add(this.gameFactory.createBall());
+                    this.paddle = this.gameFactory.createPaddle();
                     this.gameStatus = GameStatus.Dead;
                 } else {
                     this.gameStatus = GameStatus.Over;
@@ -260,8 +262,8 @@ public abstract class AbstractModel implements Model {
         this.currentLvl = lvl;
         this.brickList = new ArrayList<>(this.currentLvl.getBricks());
         this.wallList = new ArrayList<>(lvl.getWalls());
-        this.ballList = new ArrayList<>(Arrays.asList(this.mainBall()));
-        this.paddle = this.mainPaddle();
+        this.ballList = new ArrayList<>(Arrays.asList(this.gameFactory.createBall()));
+        this.paddle = this.gameFactory.createPaddle();
         // TODO other things when updating lvl
     }
 
@@ -358,14 +360,9 @@ public abstract class AbstractModel implements Model {
     }
 
     /**
-     * @return the main ball of the game.
+     * @return a game factory.
      */
-    protected abstract Ball mainBall();
-
-    /**
-     * @return the main paddle of the game.
-     */
-    protected abstract Paddle mainPaddle();
+    protected abstract GameFactory makeFactory();
 
     /**
      * Adds a ball to the ball list.

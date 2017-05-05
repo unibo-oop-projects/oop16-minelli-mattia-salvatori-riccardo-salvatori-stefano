@@ -40,7 +40,7 @@ public enum PowerUpType implements PowerUpFunction {
     THREE_BALL(m -> {
         final Ball mainBall = m.getBalls().get(0);
         while (m.getBalls().size() < 3) {
-            final Ball newBall = AdvancedFactory.createBall(mainBall.getPosition());
+            final Ball newBall = new AdvancedFactory().createBall();
             newBall.setSpeed(mainBall.getSpeed());
             newBall.getVelocity()
                     .setAngle(-(mainBall.getVelocity().getAngle() + new Random()
