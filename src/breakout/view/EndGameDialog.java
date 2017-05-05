@@ -3,6 +3,7 @@ package breakout.view;
 import java.util.Optional;
 
 import breakout.view.utils.ViewUtils;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.Label;
 import javafx.scene.control.Labeled;
@@ -21,6 +22,9 @@ import javafx.stage.StageStyle;
 public class EndGameDialog {
     private static final Font TEXT_FONT = Font.loadFont(ViewUtils.getPath("Fonts/airstrikeacad.ttf"),
             ViewUtils.widthScaledToScreen(0.0316));
+    private static final Font BUTTON_FONT = Font.loadFont(ViewUtils.getPath("Fonts/airstrikeacad.ttf"),
+            ViewUtils.widthScaledToScreen(0.0136));
+    private static final int MAX_CHAR = 10;
 
     private final TextInputDialog dialog = new TextInputDialog();
 
@@ -46,10 +50,15 @@ public class EndGameDialog {
                         ((GridPane) node).getChildren().remove(child);
                         ((GridPane) node).addRow(1, child);
                         ((TextField) child).setFont(new Font(TEXT_FONT.getFamily(), TEXT_FONT.getSize() / 2));
+                        ((TextField) child).setOnKeyPressed(e -> {
+                            if (((TextField) child).getText().length() > MAX_CHAR) {
+                                ((TextField) child).deletePreviousChar();
+                            }
+                        });
                     }
                 });
             } else if (node instanceof ButtonBar) {
-                ((ButtonBar) node).getButtons().forEach(button -> button.setStyle("-fx-font-size:25"));
+                ((ButtonBar) node).getButtons().forEach(button -> ((Button) button).setFont(BUTTON_FONT));
                 ((Labeled) ((ButtonBar) node).getButtons().get(0)).setText("Save");
                 ((Labeled) ((ButtonBar) node).getButtons().get(1)).setText("Don't Save");
             }

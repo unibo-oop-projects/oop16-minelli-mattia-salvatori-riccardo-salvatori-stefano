@@ -211,9 +211,13 @@ public final class ClassicGameScene extends AbstractGameScene {
      * {@inheritDoc}
      */
     public void pause() {
-        ClassicGameLoop.getCurrentGameLoop().stop();
-        this.resume.setVisible(true);
-        this.exit.setVisible(true);
+        if (ClassicGameLoop.getCurrentGameLoop().isRunning()) {
+            ClassicGameLoop.getCurrentGameLoop().stop();
+            this.resume.setVisible(true);
+            this.exit.setVisible(true);
+        } else {
+            this.unPause();
+        }
 
     }
 

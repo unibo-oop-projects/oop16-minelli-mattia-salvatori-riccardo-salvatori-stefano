@@ -81,7 +81,7 @@ public enum Colors {
     RED(Color.rgb(172, 50, 50)),
 
     /** Silver. */
-    SILVER(null),
+    SILVER(Color.rgb(203, 219, 252)),
 
     /** Yellow. */
     YELLOW(Color.rgb(223, 113, 38));

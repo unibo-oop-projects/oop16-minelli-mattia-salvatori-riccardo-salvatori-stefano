@@ -6,8 +6,6 @@ import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import breakout.controller.AdvancedGameLoop;
-import breakout.controller.ClassicGameLoop;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -61,11 +59,7 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
         // Inputs
         this.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ESCAPE) || event.getCode().equals(KeyCode.P)) {
-                if (AdvancedGameLoop.getCurrentGameLoop().isRunning() || ClassicGameLoop.getCurrentGameLoop().isRunning()) {
-                    this.pause();
-                } else {
-                    this.unPause();
-                }
+                this.pause();
 
             } else if (!this.inputs.contains(event.getCode())) {
                 this.inputs.add(event.getCode());

@@ -105,7 +105,9 @@ public final class AdvancedGameScene extends AbstractGameScene {
                 new Image(ViewUtils.getPath("Images/Menu_Button.png"), c.getWidth(), c.getHeight(), true, true));
         this.backMenu.setShapeStroke(StrokeType.OUTSIDE, 2, Color.WHITE);
         this.backMenu.setOnMouseClicked(e -> {
-            this.pause();
+            if (AdvancedGameLoop.getCurrentGameLoop().isRunning()) {
+                this.pause();
+            }
             final MenuDialog dialog = new MenuDialog(this.mainStage);
             if (dialog.showAndWait().get().getButtonData() == ButtonData.OK_DONE) {
                 mainStage.setScene(new MainMenu(mainStage));
@@ -208,8 +210,12 @@ public final class AdvancedGameScene extends AbstractGameScene {
      * {@inheritDoc}
      */
     public void pause() {
-        this.showText("PAUSE", PAUSE_TEXT_TIME);
-        AdvancedGameLoop.getCurrentGameLoop().stop();
+        if (AdvancedGameLoop.getCurrentGameLoop().isRunning()) {
+            this.showText("PAUSE", PAUSE_TEXT_TIME);
+            AdvancedGameLoop.getCurrentGameLoop().stop();
+        } else {
+            this.unPause();
+        }
     }
 
     /**

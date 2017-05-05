@@ -33,7 +33,7 @@ public class AdvancedGameLoop extends AnimationTimer {
     private float accumulatedTime;
     private boolean running = true;
     private final List<Image> powerUpsImages = new ArrayList<>(Arrays.asList(
-            new Image(ViewUtils.getPath("Images/PowerUps/FIRE_BALL.png")),
+            new Image(ViewUtils.getPath("Images/PowerUps/FIREBALL.png")),
             new Image(ViewUtils.getPath("Images/PowerUps/LIFE_UP.png")),
             new Image(ViewUtils.getPath("Images/PowerUps/LONG_PADDLE.png")),
             new Image(ViewUtils.getPath("Images/PowerUps/SHORT_PADDLE.png")),
@@ -141,35 +141,35 @@ public class AdvancedGameLoop extends AnimationTimer {
                         model.getPaddle().getHeight());
 
                 model.getPowerUps().forEach(p -> {
-                    if (p.getType().equals(PowerUpType.FireBall)) {
+                    if (p.getType().equals(PowerUpType.FIREBALL)) {
                         gameScene.draw(powerUpsImages.get(0), p.getPosition().getX(), p.getPosition().getY(),
                                 ViewUtils.widthScaledToScreen(powerUpsImages.get(0).getWidth()/1440),
                                 ViewUtils.heightScaledToScreen(powerUpsImages.get(0).getHeight()/900));
-                    } else if (p.getType().equals(PowerUpType.LifePlusOne)) {
+                    } else if (p.getType().equals(PowerUpType.LIFE_UP)) {
                         gameScene.draw(powerUpsImages.get(1), p.getPosition().getX(), p.getPosition().getY(),
                                 ViewUtils.widthScaledToScreen(powerUpsImages.get(1).getWidth()/1440),
                                 ViewUtils.heightScaledToScreen(powerUpsImages.get(1).getHeight()/900));
-                    } else if (p.getType().equals(PowerUpType.LongBar)) {
+                    } else if (p.getType().equals(PowerUpType.LONG_PADDLE)) {
                         gameScene.draw(powerUpsImages.get(2), p.getPosition().getX(), p.getPosition().getY(),
                                 ViewUtils.widthScaledToScreen(powerUpsImages.get(2).getWidth()/1440),
                                 ViewUtils.heightScaledToScreen(powerUpsImages.get(2).getHeight()/900));
-                    } else if (p.getType().equals(PowerUpType.ShortBar)) {
+                    } else if (p.getType().equals(PowerUpType.SHORT_PADDLE)) {
                         gameScene.draw(powerUpsImages.get(3), p.getPosition().getX(), p.getPosition().getY(),
                                 ViewUtils.widthScaledToScreen(powerUpsImages.get(3).getWidth()/1440),
                                 ViewUtils.heightScaledToScreen(powerUpsImages.get(3).getHeight()/900));
-                    } else if (p.getType().equals(PowerUpType.ThreeBall)) {
+                    } else if (p.getType().equals(PowerUpType.THREE_BALL)) {
                         gameScene.draw(powerUpsImages.get(4), p.getPosition().getX(), p.getPosition().getY(),
                                 ViewUtils.widthScaledToScreen(powerUpsImages.get(4).getWidth()/1440),
                                 ViewUtils.heightScaledToScreen(powerUpsImages.get(4).getHeight()/900));
-                    } else if (p.getType().equals(PowerUpType.SpeedDown)) {
+                    } else if (p.getType().equals(PowerUpType.SPEED_DOWN)) {
                         gameScene.draw(powerUpsImages.get(5), p.getPosition().getX(), p.getPosition().getY(),
                                 ViewUtils.widthScaledToScreen(powerUpsImages.get(5).getWidth()/1440),
                                 ViewUtils.heightScaledToScreen(powerUpsImages.get(5).getHeight()/900));
-                    } else if (p.getType().equals(PowerUpType.SpeedUP)) {
+                    } else if (p.getType().equals(PowerUpType.SPEED_UP)) {
                         gameScene.draw(powerUpsImages.get(6), p.getPosition().getX(), p.getPosition().getY(),
                                 ViewUtils.widthScaledToScreen(powerUpsImages.get(6).getWidth()/1440),
                                 ViewUtils.heightScaledToScreen(powerUpsImages.get(6).getHeight()/900));
-                    } else if (p.getType().equals(PowerUpType.Bullets)) {
+                    } else if (p.getType().equals(PowerUpType.BULLETS)) {
                         gameScene.draw(powerUpsImages.get(7), p.getPosition().getX(), p.getPosition().getY(),
                                 ViewUtils.widthScaledToScreen(powerUpsImages.get(7).getWidth()/1440),
                                 ViewUtils.heightScaledToScreen(powerUpsImages.get(7).getHeight()/900));

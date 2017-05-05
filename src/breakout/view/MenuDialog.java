@@ -8,6 +8,7 @@ import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -48,7 +49,7 @@ public class MenuDialog {
                 ((Label) child).setTextFill(Color.WHITE);
                 ((Label) child).setTextAlignment(TextAlignment.CENTER);
             } else if (child instanceof ButtonBar) {
-                ((ButtonBar) child).getButtons().forEach(button -> button.setStyle("-fx-font-size:25"));
+                ((ButtonBar) child).getButtons().forEach(button -> ((Button) button).setFont(TEXT_FONT));
             }
         });
     }
