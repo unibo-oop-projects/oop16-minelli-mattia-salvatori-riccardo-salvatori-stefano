@@ -23,13 +23,11 @@
 	-fx-border-width: 2.0;
     -fx-effect: dropshadow( gaussian  , white , 50.0 , 0.1 , 0.0 , 0.0 );
 }
-
 #menu_button:pressed {
 	-fx-text-fill: linear-gradient(to left, red, blue);
 	-fx-border-width: 2.0;
     -fx-effect: innershadow( gaussian  , black , 15.0 , 0.1 , 0.0 , 0.0 );
 }
-
 #menu_image {
 	-fx-background-image: url("Images/Breakout2600.png");
     -fx-background-size: stretch;
@@ -47,42 +45,32 @@
 	-fx-background-image: url("Images/Trofeo.jpg");
     -fx-background-size: stretch;
 }
+#menu_image_exit {
+	-fx-background-image: url("Images/Exit.jpg");
+    -fx-background-size: stretch;
+}
 
 
 /*Advanced Game */
-#advanced_text{	
-	-fx-fill: white;
-    -fx-stroke: black;
-    -fx-stroke-width: 1.0;
-}
-#advanced_stats_container{
-	-fx-background-image: url("file:res/Images/statsBackground.png");
-	-fx-background-size:stretch;
-	-fx-border-color: black;
-	-fx-border-width:5.0;
-}
-#advanced_left_line{
-		-fx-stroke-width: 10.0;
+#black_white_gradient{
+		-fx-stroke-width: 8.0;
 		-fx-stroke: linear-gradient(to right, #060606, white);
 		-fx-stroke-type: centered;
 		-fx-stroke-line-cap: round;
 }
-#advanced_right_line{
-		-fx-stroke-width: 10.0;
+#white_black_gradient{
+		-fx-stroke-width: 8.0;
 		-fx-stroke: linear-gradient(to left, #060606, white);
 		-fx-stroke-type: centered;
 		-fx-stroke-line-cap: round;
 }
-#advanced-dialog-pane{
+#grey_black_radial{
 	-fx-background-color: radial-gradient(center 50.0% 0.0%, radius 65.0%, darkgray, #060606);
 	-fx-border-color:white;
 	-fx-border-width:3.0;
 }
  
 /* Choose Scene */
-#choose_scene{
-	-fx-background-color: #060606;
-}
 #arrow{
 	
 }
@@ -100,29 +88,6 @@
 	-fx-control-inner-background-alt: derive(-fx-control-inner-background, 0.0%);
 }
 
-
-/*Classic Game */
-
-#classic_scene{
-	-fx-background-color: black;
-}
-
-#classic_text{
-	-fx-fill: grey;
-}
-#classic_button{
-	-fx-pref-width: 70.0px;
-	-fx-pref-height: 70.0px;
-}
-
-#classic_button:hover {
-}
-
-#classic:pressed {
-}
-
-#classic_stats_container{
-}
 
 /* Score Scene */
 #advanced_tab{

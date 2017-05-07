@@ -1,6 +1,8 @@
 package breakout.view;
 
-import breakout.view.utils.ViewUtils;
+import breakout.view.graphics.AdvancedStyle;
+import breakout.view.graphics.ClassicStyle;
+import breakout.view.graphics.Fonts;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,14 +21,12 @@ import javafx.stage.Stage;
 public class MainMenu extends Scene {
 
     private static final String BUTTON_STYLE = "menu_button";
-    private static final double BUTTON_HEIGHT = ViewUtils.heightScaledToScreen(0.2222);
-    private static final double BUTTON_WIDTH = ViewUtils.widthScaledToScreen(0.4167);
-    private static final double INSETS = ViewUtils.widthScaledToScreen(0.02778);
-    private static final double SPACING = ViewUtils.widthScaledToScreen(0.0069);
-    private static final Font BUTTON_FONT = Font.loadFont(ViewUtils.getPath("Fonts/PixelFont.ttf"),
-            ViewUtils.widthScaledToScreen(0.01734));
-    private static final Font LOGO_FONT = Font.loadFont(ViewUtils.getPath("Fonts/PixelFont.ttf"),
-            ViewUtils.widthScaledToScreen(0.0556));
+    private static final double BUTTON_HEIGHT = 170;
+    private static final double BUTTON_WIDTH = 530;
+    private static final double INSETS = 35;
+    private static final double SPACING = 8;
+    private static final Font BUTTON_FONT = Fonts.PIXEL_FONT.get(22);
+    private static final Font LOGO_FONT = Fonts.PIXEL_FONT.get(70);
 
     private final BorderPane panel = new BorderPane();
     private final Text breakout = new Text("\nBREAKOUT");
@@ -56,7 +56,7 @@ public class MainMenu extends Scene {
         this.classic.setFont(BUTTON_FONT);
         this.classic.setAlignment(Pos.CENTER_LEFT);
         this.classic.setOnMouseClicked(e -> {
-            mainStage.setScene(new ClassicGameScene(mainStage));
+            mainStage.setScene(new ClassicGameScene(mainStage, new ClassicStyle()));
         });
         this.classic.setOnMouseEntered(e -> {
             this.panel.setId("menu_image");
@@ -66,7 +66,7 @@ public class MainMenu extends Scene {
         this.advanced.setFont(BUTTON_FONT);
         this.advanced.setAlignment(Pos.CENTER_LEFT);
         this.advanced.setOnMouseClicked(e -> {
-            mainStage.setScene(new ChooseScene(mainStage));
+            mainStage.setScene(new ChooseScene(mainStage, new AdvancedStyle()));
         });
         this.advanced.setOnMouseEntered(event -> {
             this.panel.setId("menu_image_advanced");
@@ -95,6 +95,9 @@ public class MainMenu extends Scene {
         this.exit.setId(BUTTON_STYLE);
         this.exit.setFont(BUTTON_FONT);
         this.exit.setAlignment(Pos.CENTER_LEFT);
+        this.exit.setOnMouseEntered(event -> {
+            this.panel.setId("menu_image_exit");
+        });
         this.exit.setOnMouseClicked(event -> {
             Platform.exit();
         });
