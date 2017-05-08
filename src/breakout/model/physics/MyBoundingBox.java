@@ -1,5 +1,4 @@
 package breakout.model.physics;
-
 import javafx.geometry.Point2D;
 
 /**
@@ -17,6 +16,15 @@ public class MyBoundingBox extends javafx.geometry.BoundingBox {
 
     /**
      * {@link javafx.geometry.BoundingBox}.
+     * 
+     * @param minX
+     *          X coordinate of the upper left point
+     * @param minY
+     *          Y coordinate of the upper left point
+     * @param width
+     *          width of the rectangle
+     * @param height
+     *          height of the rectangle
      */
     public MyBoundingBox(final double minX, final double minY, final double width, final double height) {
         super(minX, minY, width, height);

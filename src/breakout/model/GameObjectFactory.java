@@ -1,14 +1,16 @@
 package breakout.model;
 
 import breakout.model.entities.Ball;
+import breakout.model.entities.Brick;
+import breakout.model.entities.BrickType;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
+import javafx.util.Pair;
 
 /**
- * Factory.
- *
+ * Creates the game objects.
  */
-public interface GameFactory {
+public interface GameObjectFactory {
 
     /**
      * @return a ball.
@@ -21,8 +23,13 @@ public interface GameFactory {
     Paddle createPaddle();
 
     /**
-     * @return a paddle.
+     * @return a wall.
      */
     Wall createWall();
+    
+    /**
+     * @return a brick of the given type {@link BrickType};
+     */
+    Brick createBrick(final BrickType type, final Pair<Integer, Integer> position);
 
 }

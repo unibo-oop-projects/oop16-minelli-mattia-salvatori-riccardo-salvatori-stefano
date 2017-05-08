@@ -6,6 +6,7 @@ import java.util.Optional;
 import breakout.model.entities.Brick;
 import breakout.model.entities.BrickType;
 import breakout.model.entities.Wall;
+import breakout.model.levels.BasicLevel;
 
 /**
  * Implementation of the Classic BreakOut game.
@@ -27,7 +28,7 @@ public class ClassicMode extends AbstractModel {
      * @param lvl
      *            lvl
      */
-    public ClassicMode(final Level lvl) {
+    public ClassicMode(final BasicLevel lvl) {
         super(Arrays.asList(lvl));
         this.hitsCounter = 0;
         this.fivePointHit = false;
@@ -89,8 +90,8 @@ public class ClassicMode extends AbstractModel {
     }
 
     @Override
-    protected GameFactory makeFactory() {
-        return new ClassicFactory();
+    protected GameObjectFactory makeFactory() {
+        return ClassicFactory.get();
     }
 
 }

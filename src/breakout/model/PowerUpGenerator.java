@@ -7,53 +7,34 @@ import java.util.Optional;
 import java.util.Random;
 
 import breakout.model.entities.PowerUp;
-import breakout.model.entities.PowerUpType;
+import breakout.model.entities.PowerUpEffect;
 import javafx.geometry.Point2D;
 
 /**
  * Class that handle power up spawns during the advanced game.
  *
  */
-public final class PowerUpGenerator {
+public class PowerUpGenerator {
 
-    private static final PowerUpGenerator SINGLETON = new PowerUpGenerator();
-    private static final int DEFAULT_PROBABILITY = 50;
-    private final List<PowerUpType> types;
+    private final List<PowerUpEffect> types;
     private final int probability;
 
     /**
      * Private constructure.
-     */
-    private PowerUpGenerator() {
-        this.types = new ArrayList<>(Arrays.asList(PowerUpType.BULLETS));
-        this.probability = DEFAULT_PROBABILITY;
-    }
-
-    /**
-     * @return A power up generator.
-     */
-    public static PowerUpGenerator getPowerUpGenerator() {
-        return SINGLETON;
-    }
-
-    /**
-     * Set the probability to generate a power up.
      * 
      * @param probability
-     *            an integer between 0 and 100 that rappresent the porbability
-     * @throws IllegalArgumentException
-     *             if the integer is not a valid probability
+     *            the probability for a power up to spawn.
      */
-    public void setProbability(final int probability) throws IllegalArgumentException {
+    public PowerUpGenerator(final int probability) {
         if (probability < 0 || probability > 100) {
             throw new IllegalArgumentException();
         }
-
+        this.types = new ArrayList<>(Arrays.asList(PowerUpEffect.values()));
+        this.probability = probability;
     }
-
     /**
      * Randomly generates a power up in the given position from all the
-     * possible. power up from {@link PowerUpType}
+     * possible. power up from {@link PowerUpEffect}
      * 
      * @param pos
      *            The position where the power up must spawn
@@ -62,7 +43,7 @@ public final class PowerUpGenerator {
      */
     public Optional<PowerUp> generateFrom(final Point2D pos) {
         if (this.isToGenerate()) {
-            return Optional.of(AdvancedFactory.createPowerUp(this.getTypeFromList(), pos));
+            return Optional.of(AdvancedFactory.get().createPowerUp(this.getTypeFromList(), pos));
         } else {
             return Optional.empty();
         }
@@ -84,7 +65,7 @@ public final class PowerUpGenerator {
      * 
      * @return a power up type
      */
-    private PowerUpType getTypeFromList() {
+    private PowerUpEffect getTypeFromList() {
         return this.types.get(new Random().nextInt(this.types.size()));
 
     }

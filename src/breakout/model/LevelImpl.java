@@ -1,30 +1,41 @@
 package breakout.model;
 
 import javafx.geometry.Rectangle2D;
+
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.attribute.FileAttribute;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import breakout.model.entities.Brick;
+import breakout.model.entities.BrickType;
 import breakout.model.entities.Wall;
+import breakout.model.levels.DecoratedLevel;
 import breakout.view.graphics.Colors;
-import breakout.view.utils.ViewUtils;
-import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.util.Pair;
 
-public class LevelImpl implements Level {
+public class LevelImpl implements DecoratedLevel, Serializable {
 
-    private static final int SPAWN_PROBABILITY = 60;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 8273192489019105120L;
+    private static final int SPAWN_PROBABILITY = 15;
     private final List<Pair<Brick, Colors>> bricks = new ArrayList<>();
     private final List<Pair<Wall, Colors>> walls = new ArrayList<>();
 
-    private final Rectangle2D worldBoundaries;
     private final int prob = SPAWN_PROBABILITY;
-    private Image background;
+    private String name;
+    private transient Image background;
 
     public LevelImpl(final Rectangle2D worldBoundaries) {
-        this.worldBoundaries = worldBoundaries;
     }
 
     public void addBrick(final Brick brick, final Colors color) {
@@ -59,6 +70,10 @@ public class LevelImpl implements Level {
         return this.background;
     }
 
+    public void setName(final String name) {
+        this.name = name;
+    }
+
     public void addWall(final Wall wall, final Colors color) {
         this.walls.add(new Pair<>(wall, color));
     }
@@ -68,19 +83,13 @@ public class LevelImpl implements Level {
     }
 
     @Override
-    public Point2D getBallStartingPosition() {
-        return new Point2D(this.worldBoundaries.getWidth() / 2, this.worldBoundaries.getHeight() / 2);
-    }
-
-    @Override
-    public Point2D getPaddleStartingPosition() {
-        return new Point2D(this.worldBoundaries.getWidth() / 2 - ViewUtils.widthScaledToScreen(0.0521),
-                this.worldBoundaries.getHeight() - ViewUtils.heightScaledToScreen(0.2222));
-    }
-
-    @Override
-    public int getPowerUpSpawnProbability() {
+    public int getSpawnProb() {
         return this.prob;
+    }
+
+    @Override
+    public String getName() {
+        return this.name;
     }
 
 }

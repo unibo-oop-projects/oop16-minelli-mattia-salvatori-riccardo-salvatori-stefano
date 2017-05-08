@@ -6,6 +6,7 @@ import breakout.model.entities.Ball;
 import breakout.model.entities.Brick;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
+import breakout.model.levels.BasicLevel;
 
 /**
  * The interface for a generic model. It defines the main methods to build the
@@ -19,7 +20,7 @@ public interface Model {
      * 
      * @return the current level.
      */
-    Level getCurrentLevel();
+    BasicLevel getCurrentLevel();
 
     /**
      * Getter for the Score.
@@ -84,5 +85,25 @@ public interface Model {
      * 
      */
     void checkCollisions();
+
+    /**
+     * @param level
+     *            the level to be played
+     * @return a classic model
+     */
+    static ClassicMode classicGame(final BasicLevel level) {
+        return new ClassicMode(level);
+    }
+
+    /**
+     * 
+     * @param levelList
+     *            the levels list to be played
+     * @return an advanced model
+     */
+    static AdvancedMode advanceGame(final List<BasicLevel> levelList) {
+        return new AdvancedMode(levelList);
+    }
+
 
 }

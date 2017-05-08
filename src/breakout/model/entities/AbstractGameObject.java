@@ -1,9 +1,9 @@
 package breakout.model.entities;
 
 import breakout.model.physics.MyBoundingBox;
+import javafx.geometry.Point2D;
 import breakout.model.physics.GameObject;
 import breakout.model.physics.Vector2D;
-import javafx.geometry.Point2D;
 
 /**
  * An abstract class that defines a particular game object with position,

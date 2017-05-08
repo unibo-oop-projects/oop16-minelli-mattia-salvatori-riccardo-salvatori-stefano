@@ -1,0 +1,44 @@
+/**
+ * 
+ */
+package physicsTest;
+
+import junit.framework.*;
+
+import static org.junit.Assert.*;
+
+import org.hamcrest.CoreMatchers;
+import org.junit.Test;
+
+import breakout.model.physics.Vector2D;
+
+public class Vector2DTest {
+
+    final static double EPS = 0.00000001;//Epsilon for double testing precision
+
+    @Test
+    public void test() {
+        Vector2D zero = Vector2D.ZERO;
+        Vector2D v1 = Vector2D.valueOfCartesian(1, 1);
+        Vector2D v2 = Vector2D.valueOfPolar(Math.sqrt(2), 45);
+
+        assertSame(zero, Vector2D.valueOfCartesian(0, 0));
+        assertSame(zero, Vector2D.valueOfPolar(0, 0));
+        assertEquals(v1.getMagnitude(), v2.getMagnitude(), EPS);
+        v2.setAngle(90);
+        assertEquals(v2.getY(), v2.getMagnitude(), EPS);
+        v2.setAngle(0);
+        assertEquals(v2.getX(), v2.getMagnitude(), EPS);
+        v1.setMagnitude(0);
+        assertEquals(v1.getX(), 0, EPS);
+        assertEquals(v1.getY(), 0, EPS);
+        
+        Vector2D v3 = Vector2D.valueOfPolar(Math.sqrt(2), 45);
+        v3.setAngle(-v2.getAngle());
+        System.out.println(v2);
+        System.out.println(v3);
+        assertThat(v2.getX(), CoreMatchers.is(v3.getX()));
+        assertThat(v2.getY(), CoreMatchers.is(-v3.getY()));
+    }
+
+}

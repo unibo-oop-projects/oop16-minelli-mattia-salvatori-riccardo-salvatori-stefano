@@ -1,8 +1,8 @@
 package breakout.model.entities;
 
 import breakout.model.physics.MyBoundingBox;
-import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
+import breakout.model.physics.Vector2D;
 
 /**
  * A class that describes an uncrossable and undestroyable object with no speed.

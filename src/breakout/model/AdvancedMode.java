@@ -7,9 +7,10 @@ import java.util.List;
 import java.util.Optional;
 import breakout.model.entities.Brick;
 import breakout.model.entities.PowerUp;
-import breakout.model.entities.PowerUpType;
+import breakout.model.entities.PowerUpEffect;
 import breakout.model.entities.Projectile;
 import breakout.model.entities.Wall;
+import breakout.model.levels.BasicLevel;
 
 /**
  * Advance game.
@@ -19,7 +20,7 @@ public class AdvancedMode extends AbstractModel {
     // Power up
     private final List<PowerUp> powerUpList;
     private final PowerUpGenerator generator;
-    private final List<PowerUpType> activePowerUp;
+    private final List<PowerUpEffect> activePowerUp;
 
     // Player bullets
     private final List<Projectile> bullets;
@@ -30,11 +31,10 @@ public class AdvancedMode extends AbstractModel {
      * @param lvlList
      *            the list of level to be played
      */
-    public AdvancedMode(final List<Level> lvlList) {
+    public AdvancedMode(final List<BasicLevel> lvlList) {
         super(lvlList);
         this.powerUpList = new ArrayList<>();
-        this.generator = PowerUpGenerator.getPowerUpGenerator();
-        this.generator.setProbability(lvlList.get(0).getPowerUpSpawnProbability());
+        this.generator = new PowerUpGenerator(this.getCurrentLevel().getSpawnProb());
         this.activePowerUp = new ArrayList<>();
         this.bullets = new ArrayList<>();
     }
@@ -65,8 +65,8 @@ public class AdvancedMode extends AbstractModel {
         // Paddle taking power ups
         this.powerUpList.stream().filter(powerUp -> powerUp.collidedWith(this.getPaddle())).findAny()
                 .ifPresent(powerUp -> {
-                    if (!this.activePowerUp.contains(powerUp.getType())) {
-                        this.activePowerUp.add(powerUp.getType());
+                    if (!this.activePowerUp.contains(powerUp.getEffectType())) {
+                        this.activePowerUp.add(powerUp.getEffectType());
                         powerUp.applyTo(this);
                     }
                     this.powerUpList.remove(powerUp);
@@ -101,8 +101,8 @@ public class AdvancedMode extends AbstractModel {
      * Creates projectiles at paddle's sides.
      */
     public void bulletSpawn() {
-        this.bullets.addAll(Arrays.asList(AdvancedFactory.createProjectile(this.getPaddle().getPosition()),
-                AdvancedFactory.createProjectile(this.getPaddle().getPosition().add(this.getPaddle().getWidth(), 0))));
+        this.bullets.addAll(Arrays.asList(AdvancedFactory.get().createProjectile(this.getPaddle().getPosition()),
+                AdvancedFactory.get().createProjectile(this.getPaddle().getPosition().add(this.getPaddle().getWidth(), 0))));
     }
 
     /**
@@ -115,11 +115,11 @@ public class AdvancedMode extends AbstractModel {
     }
 
     /**
-     * Getter for all the active power up affecting the game.
+     * Getter for all the active power up currently affecting the game.
      * 
      * @return a list of all active power up
      */
-    public List<PowerUpType> getActivePowerUps() {
+    public List<PowerUpEffect> getActivePowerUps() {
         return Collections.unmodifiableList(this.activePowerUp);
     }
 
@@ -130,6 +130,15 @@ public class AdvancedMode extends AbstractModel {
      */
     public List<Projectile> getBullets() {
         return Collections.unmodifiableList(this.bullets);
+    }
+    /**
+     * Remove a powerUp from the list.
+     * 
+     * @param powerUpType
+     *            The type of powerup to remove
+     */
+    public void removePowerUp(final PowerUpEffect powerUpType) {
+        this.activePowerUp.remove(powerUpType);
     }
 
     @Override
@@ -142,18 +151,9 @@ public class AdvancedMode extends AbstractModel {
 
     }
 
-    /**
-     * Remove a powerUp from the list.
-     * 
-     * @param powerUpType
-     *            The type of powerup to remove
-     */
-    public void removePowerUp(final PowerUpType powerUpType) {
-        this.activePowerUp.remove(powerUpType);
-    }
 
     @Override
-    protected GameFactory makeFactory() {
-        return new AdvancedFactory();
+    protected GameObjectFactory makeFactory() {
+        return AdvancedFactory.get();
     }
 }
