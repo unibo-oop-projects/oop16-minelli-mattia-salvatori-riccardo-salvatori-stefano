@@ -8,11 +8,38 @@ import breakout.view.graphics.Colors;
 import javafx.scene.image.Image;
 import javafx.util.Pair;
 
+/**
+ * Interface for a level that can be used in editor or during game loop.
+ *
+ */
 public interface DecoratedLevel extends BasicLevel {
-	
-	String getName();
-	Image getBackground();
-	List<Pair<Brick, Colors>> getBricksWithColors();
-	List<Pair<Wall, Colors>> getWallsWithColors();
+
+    /**
+     * 
+     * @return the name of the level
+     */
+    String getName();
+
+    /**
+     * @return the list fo bricks with respective colors
+     */
+    List<Pair<Brick, Colors>> getBricksWithColors();
+
+    /**
+     * @return the list of walls with thir respective color
+     */
+    List<Pair<Wall, Colors>> getWallsWithColors();
+
+    /**
+     * @return the background image
+     */
+    Image getBackgroundImage();
+
+    /**
+     * @return the path to the background image
+     */
+    String pathToBackgroundImage();
+    
+    
 
 }

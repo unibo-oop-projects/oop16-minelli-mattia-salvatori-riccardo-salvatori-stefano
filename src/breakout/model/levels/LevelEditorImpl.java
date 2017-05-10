@@ -13,6 +13,7 @@ import breakout.model.entities.BrickType;
 import breakout.view.graphics.Colors;
 import javafx.scene.image.Image;
 import javafx.util.Pair;
+import breakout.view.graphics.Images;
 
 /**
  * Implementation of a decorated level.
@@ -27,11 +28,16 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
 
     private String name;
     private int spawn;
-    private String pathToImage;
-    private transient Image image;
+    private String imageName;
     private final Map<Pair<Integer, Integer>, Pair<BrickType, Colors>> listaBrick = new HashMap<>();
     private final transient Map<Wall, Colors> walls = new HashMap<>();
 
+    
+    
+    public Map<Pair<Integer, Integer>, Pair<BrickType, Colors>> getGrid() {
+    	return this.listaBrick;
+    }
+    
     /**
      * Clear the current level and creates a new one with the list in inpu.
      * 
@@ -74,12 +80,11 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      * 
      * @param image
      *            the background image
-     * @param pathToImage
+     * @param imageName
      *            the path to the image
      */
-    public void setBackground(final Image image, final String pathToImage) {
-        this.image = image;
-        this.pathToImage = pathToImage;
+    public void setBackground(final String image) {
+        this.imageName = image;
     }
 
     /**
@@ -135,7 +140,7 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      * {@inheritDoc}
      */
     public String pathToBackgroundImage() {
-        return this.pathToImage;
+        return this.imageName;
     }
 
     /**
@@ -160,7 +165,8 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
     }
 
     @Override
-    public Image getBackground() {
-        return this.image;
+    public Image getBackgroundImage() {
+        return Images.BACKGROUNDS.getImage(this.imageName);
     }
+
 }
