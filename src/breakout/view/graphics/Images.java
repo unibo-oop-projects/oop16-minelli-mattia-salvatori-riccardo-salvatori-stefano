@@ -2,7 +2,7 @@ package breakout.view.graphics;
 
 import java.util.EnumSet;
 
-import breakout.model.entities.PowerUps;
+import breakout.model.entities.PowerUpEffect;
 import breakout.view.utils.ViewUtils;
 import javafx.scene.image.Image;
 
@@ -71,7 +71,7 @@ public enum Images {
      *            The power up you want the image.
      * @return The image of the power up
      */
-    public Image getImage(final PowerUps powerUp) {
+    public Image getImage(final PowerUpEffect powerUp) {
         if (this.equals(POWER_UPS)) {
             return new Image(ViewUtils.getPath(this.pathToImage + powerUp.name() + ".png"));
         } else {

@@ -7,18 +7,15 @@ import java.util.Iterator;
 import java.util.Random;
 
 import breakout.controller.AdvancedGameLoop;
-import breakout.model.AdvancedFactory;
 import breakout.model.AdvancedMode;
-import breakout.model.LevelImpl;
-import breakout.model.entities.Brick;
 import breakout.model.entities.BrickType;
 import breakout.model.entities.Wall;
+import breakout.model.levels.LevelEditorImpl;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.GraphicStyle;
 import breakout.view.utils.CustomButton;
 import breakout.view.utils.ViewUtils;
 import javafx.geometry.HPos;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -69,8 +66,8 @@ public final class AdvancedGameScene extends AbstractGameScene {
     private final Rectangle c = new Rectangle(MENU_BUTTON_SIZE, MENU_BUTTON_SIZE);
     private final CustomButton backMenu = new CustomButton(c, "");
     // MEMO non vanno qui, sono solo per test
-    private final LevelImpl classicLevel = new LevelImpl(new Rectangle2D(0, 0, this.getWidth(), this.getHeight()));
-    private final LevelImpl classicLevel2 = new LevelImpl(new Rectangle2D(0, 0, this.getWidth(), this.getHeight()));
+    private final LevelEditorImpl classicLevel = new LevelEditorImpl();
+    private final LevelEditorImpl classicLevel2 = new LevelEditorImpl();
 
     /**
      * @param style
@@ -124,11 +121,11 @@ public final class AdvancedGameScene extends AbstractGameScene {
         this.getStatsContainer().setStyle(style.statsContainerStyle());
         this.createLevel1();
         this.createLevel2();
-        final AdvancedMode model = new AdvancedMode(Arrays.asList(this.classicLevel, this.classicLevel2));
+        final AdvancedMode model = new AdvancedMode(Arrays.asList(this.classicLevel2, this.classicLevel));
         final AdvancedGameLoop gameloop = new AdvancedGameLoop(
                 model,
                 this,
-                Arrays.asList(this.classicLevel, this.classicLevel2));
+                Arrays.asList(this.classicLevel2, this.classicLevel));
         gameloop.start();
     }
 
@@ -219,19 +216,17 @@ public final class AdvancedGameScene extends AbstractGameScene {
         // Crea un primo livello con colori random
         for (int i = 0; i < 6; i++) {
             Colors color = null;
-            Brick brick = null;
             for (int j = 0; j < 20; j++) {
                 color = (Colors) Colors.ADVANCED_HARD.toArray()[new Random().nextInt(Colors.ADVANCED_HARD.size())];
                 final Integer random = new Random().nextInt(5);
-                brick = AdvancedFactory.get().createBrick(
-                        ((random != 1) ? BrickType.SIMPLE_ADVANCED : BrickType.HARD_ADVANCED), new Pair<>(j, i));
-                this.classicLevel.addBrick(brick, color);
+                this.classicLevel.addBrick(new Pair<>(j, i),
+                        (random != 1) ? BrickType.SIMPLE_ADVANCED : BrickType.HARD_ADVANCED, color);
             }
         }
         this.classicLevel.addWall(new Wall(-1, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
         this.classicLevel.addWall(new Wall(this.getWidth(), 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
         this.classicLevel.addWall(new Wall(WALL_WIDTH, 0, this.getWidth() - WALL_WIDTH, 1), Colors.CLASSICGREY);
-        this.classicLevel.setBackground(new Image(ViewUtils.getPath("/Images/universe.jpg")));
+        this.classicLevel.setBackground(new Image(ViewUtils.getPath("/Images/universe.jpg")), "/Images/universe.jpg");
         this.classicLevel.setName("Level1");
 
     }
@@ -242,7 +237,6 @@ public final class AdvancedGameScene extends AbstractGameScene {
         // indistruttibile
         for (int i = 0; i < 6; i++) {
             Colors color = null;
-            Brick brick = null;
             for (int j = 0; j < 20; j++) {
                 switch (i) {
                 case 0:
@@ -268,16 +262,16 @@ public final class AdvancedGameScene extends AbstractGameScene {
                     break;
                 }
                 final Integer random = new Random().nextInt(5);
-                brick = AdvancedFactory.get().createBrick(
-                        ((random != 1) ? BrickType.SIMPLE_ADVANCED : BrickType.UNBREAKABLE_ADVANCED), new Pair<>(j, i));
-                this.classicLevel2.addBrick(brick, (random != 1) ? color : Colors.SILVER);
+                this.classicLevel2.addBrick(new Pair<>(j, i),
+                        (random != 1) ? BrickType.SIMPLE_ADVANCED : BrickType.UNBREAKABLE_ADVANCED,
+                        (random != 1) ? color : Colors.SILVER);
             }
         }
 
         this.classicLevel2.addWall(new Wall(-1, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
         this.classicLevel2.addWall(new Wall(this.getWidth(), 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
         this.classicLevel2.addWall(new Wall(WALL_WIDTH, 0, this.getWidth() - WALL_WIDTH, 1), Colors.CLASSICGREY);
-        this.classicLevel2.setBackground(new Image(ViewUtils.getPath("/Images/universe.jpg")));
+        this.classicLevel2.setBackground(new Image(ViewUtils.getPath("/Images/universe.jpg")), "/Images/universe.jpg");
         this.classicLevel2.setName("Level2");
 
     }

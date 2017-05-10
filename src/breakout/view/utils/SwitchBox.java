@@ -15,7 +15,7 @@ import javafx.scene.layout.HBox;
  * @param <T>
  *            the class of the node to switch
  */
-public class SwitchBox<T extends Node> extends Group {
+public final class SwitchBox<T extends Node> extends Group {
 
     private final ImageView leftArrow = new ImageView();
     private final List<T> toSwitch;
@@ -40,18 +40,10 @@ public class SwitchBox<T extends Node> extends Group {
         this.rightArrow.setImage(rightArrow);
         this.current = toSwitch.get(0);
         this.leftArrow.setOnMousePressed(e -> {
-            final int nextIndex = this.toSwitch.indexOf(current) - 1;
-            if (nextIndex >= 0) {
-                this.box.getChildren().replaceAll(n -> n.equals(current) ? this.toSwitch.get(nextIndex) : n);
-                current = this.toSwitch.get(nextIndex);
-            }
+            this.showPreviousItem();
         });
         this.rightArrow.setOnMousePressed(e -> {
-            final int nextIndex = this.toSwitch.indexOf(current) + 1;
-            if (nextIndex < this.toSwitch.size()) {
-                this.box.getChildren().replaceAll(n -> n.equals(current) ? this.toSwitch.get(nextIndex) : n);
-                current = this.toSwitch.get(nextIndex);
-            }
+            this.showNextItem();
         });
         this.leftArrow.setFitHeight(leftArrow.getHeight());
         this.leftArrow.setFitWidth(leftArrow.getWidth());

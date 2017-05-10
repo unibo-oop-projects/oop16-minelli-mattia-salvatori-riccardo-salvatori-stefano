@@ -2,18 +2,17 @@ package breakout.view;
 
 import breakout.controller.ClassicGameLoop;
 import breakout.model.ClassicMode;
-import breakout.model.LevelImpl;
-import breakout.model.entities.Brick;
 import breakout.model.entities.BrickImpl;
 import breakout.model.entities.BrickType;
 import breakout.model.entities.Wall;
+import breakout.model.levels.LevelEditorImpl;
 import javafx.geometry.Point2D;
 import breakout.view.graphics.Colors;
 import javafx.geometry.HPos;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.util.Pair;
 import breakout.view.graphics.GraphicStyle;
 
 /**
@@ -80,11 +79,10 @@ public final class ClassicGameScene extends AbstractGameScene {
         this.life.setStyle(style.getTextStyle());
 
         // TODO non devono essere qui. servono per test.
-        final LevelImpl classicLevel = new LevelImpl(new Rectangle2D(0, 0, this.getWidth(), this.getHeight()));
+        final LevelEditorImpl classicLevel = new LevelEditorImpl();
         for (int i = 0; i < ROWS; i++) {
             Colors color = null;
             BrickType type = null;
-            Brick brick = null;
             for (int j = 0; j < BRICK_PER_ROW; j++) {
                 switch (i) {
                 case 0:
@@ -115,18 +113,18 @@ public final class ClassicGameScene extends AbstractGameScene {
                     color = Colors.CLASSICBLUE;
                     type = BrickType.ONE_CLASSIC;
                 }
-                brick = new BrickImpl(
+                new BrickImpl(
                         type,
                         new Point2D(j * BRICK_WIDTH + WALL_WIDTH, i * BRICK_HEIGHT + BRICK_WALL_OFFSET),
                         BRICK_WIDTH,
                         BRICK_HEIGHT);
-                classicLevel.addBrick(brick, color);
+                classicLevel.addBrick(new Pair<>(j, i), type, color);
             }
         }
         classicLevel.addWall(new Wall(0, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
         classicLevel.addWall(new Wall(this.getWidth() - WALL_WIDTH, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
         classicLevel.addWall(new Wall(0, 0, this.getWidth() - WALL_WIDTH, WALL_WIDTH), Colors.CLASSICGREY);
-        final ClassicMode model = new ClassicMode(classicLevel);
+        new ClassicMode(classicLevel);
 
         this.exit.setOnMousePressed(event -> {
             ClassicGameLoop.getCurrentGameLoop().stop();
@@ -146,7 +144,7 @@ public final class ClassicGameScene extends AbstractGameScene {
         this.exit.setStyle(style.getTextStyle());
         this.exit.setFont(style.getFont(TEXT_SIZE));
         this.exit.relocate(EXIT_POSITION_X, EXIT_POSITION_Y);
-        final ClassicGameLoop gameloop = new ClassicGameLoop(model, this, classicLevel);
+        final ClassicGameLoop gameloop = new ClassicGameLoop(this, classicLevel);
         gameloop.start();
     }
 
