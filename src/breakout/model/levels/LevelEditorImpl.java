@@ -1,6 +1,7 @@
 package breakout.model.levels;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -63,13 +64,14 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
 		this.background = p;
 	}
 
+	//TODO copia difensiva da committare
 	public List<Pair<Brick, Colors>> getBricksWithColors() {
-		return this.listaBrick.keySet().stream().map(q -> new Pair<>(q, listaBrick.get(q)))
-				.collect(Collectors.toList());
+		return new ArrayList<>(listaBrick.keySet().stream().map(q -> new Pair<>(q, listaBrick.get(q)))
+				.collect(Collectors.toList()));
 	}
-
+    //TODO copia difensiva da committare
 	public List<Brick> getBricks() {
-		return this.listaBrick.keySet().stream().collect(Collectors.toList());
+		return new ArrayList<>(this.listaBrick.keySet().stream().collect(Collectors.toList()));
 	}
 
 	public List<Wall> getWalls() {
