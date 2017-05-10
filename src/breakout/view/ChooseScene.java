@@ -3,16 +3,18 @@ package breakout.view;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import breakout.view.graphics.AdvancedStyle;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.Images;
 import breakout.view.utils.SwitchBox;
 import breakout.view.utils.CustomButton;
 import breakout.view.utils.ViewUtils;
+import breakout.view.graphics.Fonts;
+import breakout.view.graphics.GraphicStyle;
 import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -34,81 +36,79 @@ import javafx.stage.Stage;
  */
 public final class ChooseScene extends Scene {
 
-    private static final double PLAY_BUTTON_WIDTH = ViewUtils.widthScaledToScreen(0.1736);
-    private static final double PLAY_BUTTON_HEIGHT = ViewUtils.heightScaledToScreen(0.1111);
-    private static final Shape PLAY_BUTTON_SHAPE = new Polygon(ViewUtils.widthScaledToScreen(0.0347), 0.0,
-            PLAY_BUTTON_WIDTH + ViewUtils.widthScaledToScreen(0.0347), 0.0, PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT, 0.0,
+    private static final double PLAY_BUTTON_WIDTH = 200;
+    private static final double PLAY_BUTTON_HEIGHT = 85;
+    private static final Shape PARALLELOGRAM_SHAPE = new Polygon(
+            35,
+            0.0,
+            PLAY_BUTTON_WIDTH + 35,
+            0.0,
+            PLAY_BUTTON_WIDTH,
+            PLAY_BUTTON_HEIGHT,
+            0.0,
             PLAY_BUTTON_HEIGHT);
-    private static final double LINE_SCREEN_OFFSET = ViewUtils.widthScaledToScreen(0.0208);
-    private static final double LINE_TEXT_OFFSET = ViewUtils.widthScaledToScreen(0.0069);
-    private static final double PLAYER_X = ViewUtils.widthScaledToScreen(0.2083);
-    private static final double PLAYER_Y = ViewUtils.heightScaledToScreen(0.0555);
-    private static final double LEVEL_X = ViewUtils.widthScaledToScreen(0.2083);
-    private static final double LEVEL_Y = ViewUtils.heightScaledToScreen(0.3333);
-    private static final double PLAY_BUTTON_Y = ViewUtils.heightScaledToScreen(0.8889);
-    private static final double PLAY_BUTTON_X = ViewUtils.widthScaledToScreen(0.5412);
-    private static final Font TEXT_FONT = Font.loadFont(ViewUtils.getPath("Fonts/airstrikeacad.ttf"),
-            ViewUtils.widthScaledToScreen(0.0611));
+    private static final double LINE_SCREEN_OFFSET = 30;
+    private static final double PLAY_BUTTON_Y = 630;
+    private static final double PLAY_BUTTON_X = 700;
+    private static final double TEXT_SIZE = 70;
 
     private final Text playerLabel = new Text("Player");
-    private final Text levelLabel = new Text("Levels");
     private final Line playerLineLeft = new Line();
     private final Line playerLineRight = new Line();
+    private final HBox player = new HBox(playerLineLeft, playerLabel, playerLineRight);
+
+    private final Text levelLabel = new Text("Levels");
     private final Line levelLineLeft = new Line();
     private final Line levelLineRight = new Line();
+    private final HBox levels = new HBox(levelLineLeft, levelLabel, levelLineRight);
+
     private final PlayerPane editPlayer = new PlayerPane(0, 0);
-    private final LevelsPane editLevel = new LevelsPane(0, LEVEL_Y);
-    private final CustomButton play = new CustomButton(PLAY_BUTTON_SHAPE, "Play");
-    private final AnchorPane mainPane = new AnchorPane(playerLineLeft, playerLabel, playerLineRight, levelLineLeft,
-            levelLabel, levelLineRight, editPlayer, editLevel, play);
+    private final LevelsPane editLevel = new LevelsPane(0, 0);
+    private final CustomButton play = new CustomButton(PARALLELOGRAM_SHAPE, "Play");
+    private final AnchorPane mainPane = new AnchorPane(player, levels, editPlayer, editLevel, play);
 
     /**
-     * Constructor for this scene.
-     * 
+     * @param style
+     *            the style of the scene
      * @param mainStage
-     *            The Stage where the scene is called
+     *            The stage form where the scene is called
      */
-    public ChooseScene(final Stage mainStage) {
+    public ChooseScene(final Stage mainStage, final GraphicStyle style) {
         super(new StackPane(), mainStage.getWidth(), mainStage.getHeight());
+        this.mainPane.setStyle(style.mainPaneStyle());
+        this.playerLabel.setStyle(style.getTextStyle());
+        this.playerLabel.setFont(style.getFont(TEXT_SIZE));
+        this.player.setSpacing(15);
+        this.levels.relocate(0, mainStage.getHeight() / 4);
+        this.editLevel.relocate(0, mainStage.getHeight() / 4);
+        this.levels.setSpacing(15);
+        this.levelLabel.setStyle(style.getTextStyle());
+        this.levelLabel.setFont(style.getFont(TEXT_SIZE));
 
-        this.mainPane.setId("choose_scene");
-        this.playerLabel.relocate(PLAYER_X, PLAYER_Y);
-        this.playerLabel.setId("advanced_text");
-        this.playerLabel.setFont(TEXT_FONT);
-        this.editPlayer.setPrefSize(mainStage.getWidth(), LEVEL_Y);
-
-        this.levelLabel.relocate(LEVEL_X, LEVEL_Y);
-        this.levelLabel.setId("advanced_text");
-        this.levelLabel.setFont(TEXT_FONT);
-        this.editLevel.setPrefSize(mainStage.getWidth(), mainStage.getHeight() - LEVEL_Y);
-
-        this.play.setTextFont(TEXT_FONT);
+        this.play.setTextFont(style.getFont(TEXT_SIZE));
         this.play.setTextColor(Color.WHITE);
         this.play.setShapeStroke(StrokeType.CENTERED, 4, Color.WHITE);
         this.play.relocate(PLAY_BUTTON_X, PLAY_BUTTON_Y);
         this.play.setStyleOnMousePressed("-fx-effect:innershadow( gaussian  , white , 25 , 0.1 , 0 , 0 );");
         this.play.setOnMouseClicked(event -> {
-            mainStage.setScene(new AdvancedGameScene(mainStage));
+            mainStage.setScene(new AdvancedGameScene(mainStage, new AdvancedStyle()));
         });
-        this.playerLineLeft.setId("advanced_left_line");
-        this.playerLineLeft.relocate(LINE_SCREEN_OFFSET,
-                this.playerLabel.getBoundsInParent().getMinY() + this.playerLabel.getLayoutBounds().getHeight() / 2);
-        this.playerLineLeft.setEndX(this.playerLabel.getBoundsInParent().getMinX() - LINE_SCREEN_OFFSET);
-        this.playerLineRight.setId("advanced_right_line");
-        this.playerLineRight.relocate(this.playerLabel.getBoundsInParent().getMaxX() + LINE_TEXT_OFFSET,
-                this.playerLabel.getBoundsInParent().getMinY() + this.playerLabel.getLayoutBounds().getHeight() / 2);
-        this.playerLineRight
-                .setEndX(mainStage.getWidth() - this.playerLabel.getBoundsInParent().getMaxX() - LINE_TEXT_OFFSET);
-        this.levelLineLeft.setId("advanced_left_line");
-        this.levelLineLeft.relocate(LINE_SCREEN_OFFSET,
-                this.levelLabel.getBoundsInParent().getMinY() + this.levelLabel.getLayoutBounds().getHeight() / 2);
-        this.levelLineLeft.setEndX(this.levelLabel.getBoundsInParent().getMinX() - LINE_SCREEN_OFFSET);
-        this.levelLineRight.setId("advanced_right_line");
-        this.levelLineRight.relocate(this.levelLabel.getBoundsInParent().getMaxX() + LINE_TEXT_OFFSET,
-                this.levelLabel.getBoundsInParent().getMinY() + this.levelLabel.getLayoutBounds().getHeight() / 2);
-        this.levelLineRight
-                .setEndX(mainStage.getWidth() - this.levelLabel.getBoundsInParent().getMaxX() - LINE_TEXT_OFFSET);
 
+        final double translateLine = this.playerLabel.getBoundsInParent().getHeight() / 2;
+        this.playerLineLeft.setId("black_white_gradient");
+        this.playerLineLeft.setEndX(-mainStage.getWidth() / 6);
+        this.playerLineLeft.setTranslateY(translateLine);
+        this.playerLineRight.setId("white_black_gradient");
+        this.playerLineRight.setStartX(this.playerLabel.getBoundsInParent().getMaxX());
+        this.playerLineRight.setEndX(mainStage.getWidth() - LINE_SCREEN_OFFSET - mainStage.getWidth() / 6);
+        this.playerLineRight.setTranslateY(translateLine);
+        this.levelLineLeft.setId("black_white_gradient");
+        this.levelLineLeft.setEndX(-mainStage.getWidth() / 6);
+        this.levelLineLeft.setTranslateY(translateLine);
+        this.levelLineRight.setId("white_black_gradient");
+        this.levelLineRight.setStartX(this.levelLabel.getBoundsInParent().getMaxX());
+        this.levelLineRight.setEndX(mainStage.getWidth() - LINE_SCREEN_OFFSET - mainStage.getWidth() / 6);
+        this.levelLineRight.setTranslateY(translateLine);
         this.setRoot(this.mainPane);
         this.getStylesheets().add("stylesheet.css");
     }
@@ -120,40 +120,37 @@ public final class ChooseScene extends Scene {
     }
 
     /**
-     * {@inheritDoc}
-     */
-    public List<KeyCode> getInputs() {
-        return null;
-    }
-
-    /**
      * A custom pane that allow the user to change colors of his ball and
      * paddle.
      */
-    private static class PlayerPane extends Pane {
+    private static final class PlayerPane extends Pane {
 
         private static final String ARROW_STYLE = "arrow";
-        private static final Image LEFT_ARROW = new Image(ViewUtils.getPath("Images/Green_Arrow_LEFT.png"));
-        private static final Image RIGHT_ARROW = new Image(ViewUtils.getPath("Images/Green_Arrow_RIGHT.png"));
-        private static final double BOX_INSETS = ViewUtils.widthScaledToScreen(0.0208);
-        private static final double BALL_CHOOSER_X = ViewUtils.widthScaledToScreen(0.2);
-        private static final double BALL_CHOOSER_Y = ViewUtils.heightScaledToScreen(0.16);
-        private static final double BALL_PREVIEW_SIZE = ViewUtils.widthScaledToScreen(0.0278);
-        private static final double PADDLE_CHOOSER_X = ViewUtils.widthScaledToScreen(0.5);
-        private static final double PADDLE_CHOOSER_Y = ViewUtils.heightScaledToScreen(0.16);
-        private static final double PADDLE_PREVIEW_SIZE = ViewUtils.widthScaledToScreen(0.1736);
+        private static final Image LEFT_ARROW = new Image(ViewUtils.getPath("/Images/Green_Arrow_LEFT.png"));
+        private static final Image RIGHT_ARROW = new Image(ViewUtils.getPath("/Images/Green_Arrow_RIGHT.png"));
+        private static final double BOX_INSETS = 26;
+        private static final double BALL_CHOOSER_X = 254;
+        private static final double BALL_CHOOSER_Y = 123;
+        private static final double BALL_PREVIEW_SIZE = 35;
+        private static final double PADDLE_CHOOSER_X = 635;
+        private static final double PADDLE_CHOOSER_Y = 123;
+        private static final double PADDLE_PREVIEW_SIZE = 220;
 
         private final List<ImageView> balls = Colors.ADVANCED_SIMPLE.stream()
-                .map(c -> new ImageView(Images.BALL.getImage(c))).peek(imageView -> {
+                .map(c -> new ImageView(Images.BALLS.getImage(c)))
+                .peek(imageView -> {
                     imageView.setFitHeight(BALL_PREVIEW_SIZE);
                     imageView.setFitWidth(BALL_PREVIEW_SIZE);
-                }).collect(Collectors.toList());
+                })
+                .collect(Collectors.toList());
         private final SwitchBox<ImageView> ballChooser = new SwitchBox<>(LEFT_ARROW, balls, RIGHT_ARROW);
         private final List<ImageView> paddles = Colors.ADVANCED_SIMPLE.stream()
-                .map(c -> new ImageView(Images.PADDLE.getImage(c))).peek(imageView -> {
+                .map(c -> new ImageView(Images.PADDLES.getImage(c)))
+                .peek(imageView -> {
                     imageView.setFitHeight(BALL_PREVIEW_SIZE);
                     imageView.setFitWidth(PADDLE_PREVIEW_SIZE);
-                }).collect(Collectors.toList());
+                })
+                .collect(Collectors.toList());
         private final SwitchBox<ImageView> paddleChooser = new SwitchBox<>(LEFT_ARROW, paddles, RIGHT_ARROW);
 
         /**
@@ -177,16 +174,15 @@ public final class ChooseScene extends Scene {
     /**
      * A custom pane that allow the user to change the level list to play.
      */
-    private static class LevelsPane extends Pane {
+    private static final class LevelsPane extends Pane {
 
-        private static final Font LIST_FONT = Font.loadFont(ViewUtils.getPath("Fonts/airstrikeacad.ttf"),
-                ViewUtils.widthScaledToScreen(0.0278));
-        private static final double LIST_HEIGHT = ViewUtils.heightScaledToScreen(0.4444);
-        private static final double LIST_WIDTH = ViewUtils.widthScaledToScreen(0.2778);
-        private static final double LEVEL_LIST_X = ViewUtils.widthScaledToScreen(0.1389);
-        private static final double LEVEL_LIST_Y = ViewUtils.heightScaledToScreen(0.0778);
-        private static final double CUSTOM_LIST_X = ViewUtils.widthScaledToScreen(0.52);
-        private static final double LEVELS_PREVIEW_HEIGHT = ViewUtils.heightScaledToScreen(0.1111);
+        private static final Font LIST_FONT = Fonts.ADVANCED_FONT.get(35);
+        private static final double LIST_HEIGHT = 341;
+        private static final double LIST_WIDTH = 353;
+        private static final double LEVEL_LIST_X = 176;
+        private static final double LEVEL_LIST_Y = 80;
+        private static final double CUSTOM_LIST_X = 660;
+        private static final double LEVELS_PREVIEW_HEIGHT = 85;
         private static final double LEVELS_PREVIEW_WIDTH = LIST_WIDTH / 2.5;
         // TODO eliminare
         private static final int IMAGE_NUMBER = 6;
@@ -208,7 +204,7 @@ public final class ChooseScene extends Scene {
 
             // TODO La lista si prende dal controller
             for (int i = 0; i < IMAGE_NUMBER; i++) {
-                final ImageView preview = new ImageView(new Image(ViewUtils.getPath("Images/Levels/Level_SPACE.png")));
+                final ImageView preview = new ImageView(new Image(ViewUtils.getPath("/Images/Levels/Level_SPACE.png")));
                 preview.setFitWidth(LEVELS_PREVIEW_WIDTH);
                 preview.setFitHeight(LEVELS_PREVIEW_HEIGHT);
                 final Text name = new Text("Name " + i);

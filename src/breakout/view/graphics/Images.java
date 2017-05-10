@@ -1,6 +1,8 @@
 package breakout.view.graphics;
 
-import breakout.model.entities.PowerUpType;
+import java.util.EnumSet;
+
+import breakout.model.entities.PowerUpEffect;
 import breakout.view.utils.ViewUtils;
 import javafx.scene.image.Image;
 
@@ -13,32 +15,35 @@ public enum Images {
     /**
      * Simple Bricks images.
      */
-    SIMPLE_BRICK("Images/Bricks/Simple/Brick"),
+    SIMPLE_BRICKS("/Images/Bricks/Simple/Brick"),
 
     /**
      * Hard Bricks images.
      */
-    HARD_BRICK("Images/Bricks/Hard/Hard"),
+    HARD_BRICKS("/Images/Bricks/Hard/Hard"),
 
     /**
      * Unbreakable Bricks images.
      */
-    UNBREAKABLE_BRICK("Images/Bricks/Unbreakable/Unbreakable"),
+    UNBREAKABLE_BRICKS("/Images/Bricks/Unbreakable/Unbreakable"),
 
     /**
      * Paddles images.
      */
-    PADDLE("Images/Paddles/Paddle"),
+    PADDLES("/Images/Paddles/Paddle"),
 
     /**
      * Balls images.
      */
-    BALL("Images/Balls/Ball"),
+    BALLS("/Images/Balls/Ball"),
 
     /**
      * Power Ups images.
      */
-    POWER_UP("Images/PowerUps/");
+    POWER_UPS("/Images/PowerUps/");
+
+    private static final EnumSet<Images> DAMAGEABLE = EnumSet.of(HARD_BRICKS);
+    private static final EnumSet<Images> STANDARD = EnumSet.of(SIMPLE_BRICKS, UNBREAKABLE_BRICKS, PADDLES, BALLS);
 
     private final String pathToImage;
 
@@ -53,7 +58,25 @@ public enum Images {
      * @return the image of the object
      */
     public Image getImage(final Colors color) {
-        return new Image(ViewUtils.getPath(this.pathToImage + "_" + color.name() + ".png"));
+        if (STANDARD.contains(this)) {
+            return new Image(ViewUtils.getPath(this.pathToImage + "_" + color.name() + ".png"));
+        } else {
+            throw new IllegalStateException("The image you want is not a standard image");
+        }
+    }
+
+    /**
+     * 
+     * @param powerUp
+     *            The power up you want the image.
+     * @return The image of the power up
+     */
+    public Image getImage(final PowerUpEffect powerUp) {
+        if (this.equals(POWER_UPS)) {
+            return new Image(ViewUtils.getPath(this.pathToImage + powerUp.name() + ".png"));
+        } else {
+            throw new IllegalStateException("The image you want is not a powerUp");
+        }
     }
 
     /**
@@ -64,17 +87,11 @@ public enum Images {
      * @return The image of the object
      */
     public Image getDamagedImage(final Colors color, final int damage) {
-        return new Image(ViewUtils.getPath(this.pathToImage + damage + "_" + color.name() + ".png"));
-    }
-
-    /**
-     * 
-     * @param powerUp
-     *            The power up you want the image.
-     * @return The image of the power up
-     */
-    public Image getPowerUpImage(final PowerUpType powerUp) {
-        return new Image(ViewUtils.getPath(this.pathToImage + powerUp.name() + ".png"));
+        if (DAMAGEABLE.contains(this)) {
+            return new Image(ViewUtils.getPath(this.pathToImage + damage + "_" + color.name() + ".png"));
+        } else {
+            throw new IllegalStateException("The image isn't damageable");
+        }
     }
 
 }

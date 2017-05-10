@@ -110,7 +110,7 @@ public class SwitchBox<T extends Node> extends Group {
     /**
      * Switch the current item with the next one in the list. (This method
      * should be called only to override setOnMousePressed of
-     * {@link #rightArrow}
+     * {@link #rightArrow})
      * 
      * @return true if the list has another item to show, false otherwise
      */
@@ -127,7 +127,7 @@ public class SwitchBox<T extends Node> extends Group {
 
     /**
      * Switch the current value with the next one. (This method should be called
-     * only to override setOnMousePressed of {@link #leftArrow}
+     * only to override setOnMousePressed of {@link #leftArrow})
      * 
      * @return true if the list has a previous item to show, false otherwise
      */

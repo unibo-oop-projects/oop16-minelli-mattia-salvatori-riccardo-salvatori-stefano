@@ -12,7 +12,8 @@ import breakout.model.entities.Ball;
 import breakout.model.entities.Brick;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
-import breakout.model.entities.BrickType.BrickStructure;
+import breakout.model.levels.BasicLevel;
+import breakout.model.entities.BrickStructure;
 import breakout.model.physics.GameObject;
 
 /**
@@ -25,8 +26,8 @@ public abstract class AbstractModel implements Model {
     private static final int PLAYER_LIFE = 4;
 
     // Level
-    private Level currentLvl;
-    private Iterator<Level> lvlIterator;
+    private BasicLevel currentLvl;
+    private Iterator<BasicLevel> lvlIterator;
 
     // Entity
     private Paddle paddle;
@@ -38,8 +39,9 @@ public abstract class AbstractModel implements Model {
     private int score;
     private int playerLife;
 
-    // Game status
+    // Game stats
     private GameStatus gameStatus;
+    private GameObjectFactory gameFactory;
 
     /**
      * An abstract model constructor to initialize the game with the features of
@@ -50,18 +52,20 @@ public abstract class AbstractModel implements Model {
      * @throws IllegalArgumentException
      *             if level list is empty
      */
-    public AbstractModel(final List<Level> lvlList) throws IllegalArgumentException {
+    public AbstractModel(final List<BasicLevel> lvlList) throws IllegalArgumentException {
         if (!lvlList.isEmpty()) {
 
             // Level init
             this.lvlIterator = lvlList.iterator();
             this.currentLvl = this.lvlIterator.next();
+            this.gameFactory = this.makeFactory();
 
             // Entity init
-            this.ballList = new ArrayList<>(Arrays.asList(this.mainBall()));
+            this.ballList = new ArrayList<>(Arrays.asList(this.gameFactory.createBall()));
+            this.paddle = this.gameFactory.createPaddle();
             this.brickList = new ArrayList<>(this.currentLvl.getBricks());
             this.wallList = this.currentLvl.getWalls();
-            this.paddle = this.mainPaddle();
+
 
             // Player init
             this.score = 0;
@@ -87,8 +91,8 @@ public abstract class AbstractModel implements Model {
             if (this.ballList.isEmpty()) {
                 if (!this.gameOver()) {
                     this.playerLife--;
-                    this.ballList.add(this.mainBall());
-                    this.paddle = this.mainPaddle();
+                    this.ballList.add(this.gameFactory.createBall());
+                    this.paddle = this.gameFactory.createPaddle();
                     this.gameStatus = GameStatus.Dead;
                 } else {
                     this.gameStatus = GameStatus.Over;
@@ -116,8 +120,7 @@ public abstract class AbstractModel implements Model {
 
     /**
      * Update the objects in the given list.<br/>
-     * Then removes from that list the objects that has to be removed from the
-     * game after the update according to the given predicate.
+     * Then,after the update, removes from the list the objects according to the given predicate.
      * 
      * @param list
      *            the list to be update
@@ -234,6 +237,13 @@ public abstract class AbstractModel implements Model {
     }
 
     /**
+     * Defines the object to be created.
+     * 
+     * @return a game factory.
+     */
+    protected abstract GameObjectFactory makeFactory();
+
+    /**
      * Check if the game is over because of the player losing all his lives.
      * 
      * @return true if the player has no remaining lives.<br/>
@@ -246,7 +256,7 @@ public abstract class AbstractModel implements Model {
     /**
      * @return the currently played Level.
      */
-    public Level getCurrentLevel() {
+    public BasicLevel getCurrentLevel() {
         return this.currentLvl;
     }
 
@@ -256,12 +266,12 @@ public abstract class AbstractModel implements Model {
      * @param lvl
      *            the level to be played
      */
-    private void setLevel(final Level lvl) {
+    private void setLevel(final BasicLevel lvl) {
         this.currentLvl = lvl;
         this.brickList = new ArrayList<>(this.currentLvl.getBricks());
         this.wallList = new ArrayList<>(lvl.getWalls());
-        this.ballList = new ArrayList<>(Arrays.asList(this.mainBall()));
-        this.paddle = this.mainPaddle();
+        this.ballList = new ArrayList<>(Arrays.asList(this.gameFactory.createBall()));
+        this.paddle = this.gameFactory.createPaddle();
         // TODO other things when updating lvl
     }
 
@@ -347,33 +357,11 @@ public abstract class AbstractModel implements Model {
     }
 
     /**
-     * Set the status of the game to one of the possible status :
-     * {@link GameStatus}.
-     * 
-     * @param newGameStatus
-     *            the new status
-     */
-    public void setGameStatus(final GameStatus newGameStatus) {
-        this.gameStatus = newGameStatus;
-    }
-
-    /**
-     * @return the main ball of the game.
-     */
-    protected abstract Ball mainBall();
-
-    /**
-     * @return the main paddle of the game.
-     */
-    protected abstract Paddle mainPaddle();
-
-    /**
      * Adds a ball to the ball list.
      * 
      * @param ball
      *            the ball to add.
      */
-    // TODO consider removing this
     public void addBall(final Ball ball) {
         this.ballList.add(ball);
     }
@@ -382,14 +370,14 @@ public abstract class AbstractModel implements Model {
      * Pause the game.
      */
     public void pause() {
-        this.setGameStatus(GameStatus.Pause);
+        this.gameStatus = GameStatus.Pause;
     }
 
     /**
      * Unpause the game.
      */
-    public void unPause() {
-        this.setGameStatus(GameStatus.Running);
+    public void start() {
+        this.gameStatus = GameStatus.Running;
     }
 
 }

@@ -5,7 +5,7 @@ import javafx.application.Application;
 
 /**
  * 
- *
+ * Main class of the application.
  */
 public final class MainClass {
 
@@ -14,8 +14,9 @@ public final class MainClass {
 
     /**
      * Launch application.
+     * 
      * @param args
-     *          args
+     *            args
      */
     public static void main(final String[] args) {
         Application.launch(MainWindow.class, args);

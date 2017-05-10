@@ -1,9 +1,9 @@
 package breakout.model.entities;
 
 import breakout.model.physics.MyBoundingBox;
+import javafx.geometry.Point2D;
 import breakout.model.physics.GameObject;
 import breakout.model.physics.Vector2D;
-import javafx.geometry.Point2D;
 
 /**
  * An abstract class that defines a particular game object with position,
@@ -28,7 +28,7 @@ public abstract class AbstractGameObject implements GameObject {
      *            a rectangular bounds that describes the area occupied by the
      *            object
      */
-    public AbstractGameObject(final Point2D position, final Vector2D velocity, final MyBoundingBox bounds) {
+    protected AbstractGameObject(final Point2D position, final Vector2D velocity, final MyBoundingBox bounds) {
         this.position = position;
         this.velocity = velocity;
         this.bounds = bounds;

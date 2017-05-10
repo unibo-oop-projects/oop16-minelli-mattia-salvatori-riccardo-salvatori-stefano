@@ -3,8 +3,8 @@ package breakout.model.entities;
 import java.util.List;
 
 import breakout.model.physics.MyBoundingBox;
-import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
+import breakout.model.physics.Vector2D;
 
 /**
  * A simple class to define the paddle used by the player.
@@ -14,27 +14,11 @@ public class Paddle extends AbstractGameObject {
 
     private final double movementSpeed;
 
-    /**
-     * Constructor that create the game object paddle. The paddle is always
-     * perpendicular to the x-axis
-     * 
-     * @param posX
-     *            the x coordinate of the upperleft corner of it's rectangular
-     *            bounds
-     * @param posY
-     *            the y coordinate of the upperleft corner of it's rectangular
-     *            bounds
-     * @param speed
-     *            the speed with which the paddles moves
-     * @param width
-     *            the width of the reactangular bounding box
-     * @param height
-     *            the height of the reactangular bounding box
-     */
+
     public Paddle(final double posX, final double posY, final int speed, final double width, final double height) {
         super(new Point2D(posX, posY), Vector2D.ZERO, new MyBoundingBox(posX, posY, width, height));
         this.movementSpeed = speed;
-    }
+    }//TODO remove this only used in tets;
 
     /**
      * Constructor that create the game object paddle. The paddle is always
@@ -69,9 +53,9 @@ public class Paddle extends AbstractGameObject {
     }
 
     /**
-     * Update the paddle. If the paddle collides with a wall , the paddle is
+     * Update the paddle. If the paddle collides with a wall ,it is
      * replaced in the last known position with no collisions with that wall.
-     * Then the velocity is setted to zero.
+     * Then paddle stops after each update.
      * 
      * @param time
      *            the elapsed time

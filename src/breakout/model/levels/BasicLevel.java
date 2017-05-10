@@ -5,9 +5,11 @@ import breakout.model.entities.Wall;
 import java.util.List;
 
 public interface BasicLevel {
-	
-	List<Brick> getBricks();
-	List<Wall> getWalls();
-	int getSpawnProb();
+
+    List<Brick> getBricks();
+
+    List<Wall> getWalls();
+
+    int getSpawnProb();
 
 }

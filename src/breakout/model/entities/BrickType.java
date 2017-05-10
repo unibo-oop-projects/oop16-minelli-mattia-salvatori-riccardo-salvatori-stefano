@@ -1,5 +1,8 @@
 package breakout.model.entities;
 
+import java.util.EnumSet;
+import java.util.function.Function;
+
 /**
  * Enum for the different types of bricks. It defines life and point value of a
  * particular category of bricks.
@@ -11,12 +14,17 @@ public enum BrickType {
     /**
      * Bricks types for a classic model.
      */
-    ONE_CLASSIC(1, BrickStructure.SIMPLE), THREE_CLASSIC(3, BrickStructure.SIMPLE), FIVE_CLASSIC(5, BrickStructure.SIMPLE), SEVEN_CLASSIC(7, BrickStructure.SIMPLE),
+    ONE_CLASSIC(1, BrickStructure.SIMPLE), 
+    THREE_CLASSIC(3, BrickStructure.SIMPLE), 
+    FIVE_CLASSIC(5, BrickStructure.SIMPLE), 
+    SEVEN_CLASSIC(7, BrickStructure.SIMPLE),
 
     /**
      * Advanced brick type.
      */
-    UNBREAKABLE_ADVANCED(0, BrickStructure.UNBREAKABLE), SIMPLE_ADVANCED(5, BrickStructure.SIMPLE), HARD_ADVANCED(12, BrickStructure.HARD);
+    UNBREAKABLE_ADVANCED(0, BrickStructure.UNBREAKABLE), 
+    SIMPLE_ADVANCED(5, BrickStructure.SIMPLE), 
+    HARD_ADVANCED(12, BrickStructure.HARD);
 
     private int value;
     private BrickStructure structure;
@@ -42,17 +50,17 @@ public enum BrickType {
     }
 
     /**
-     * @return the life of the brick
+     * @return the initial life of the brick
      */
-    public int getLife() {
-        return this.structure.life;
+    public int getStartingLife() {
+        return this.structure.getLife();
     }
 
     /**
-     * @return how much life this brick lose when hit
+     * @return a function to determine how much life this brick loose when hit
      */
-    public int decLife() {
-        return this.structure.decLife;
+    public Function<Integer, Integer> decrementLife() {
+        return this.structure.getDecrementFunction();
     }
 
     /**
@@ -63,41 +71,19 @@ public enum BrickType {
     }
 
     /**
-     * Enum for all the possible brick structure. A brick straucture defines the
-     * life of a brick and the damage recived when hit
+     * @return all the classic bricks of this enum
      */
-    public enum BrickStructure {
+    public static EnumSet<BrickType> getClassicBricks() {
+        return EnumSet.of(BrickType.ONE_CLASSIC, BrickType.THREE_CLASSIC, BrickType.FIVE_CLASSIC,
+                BrickType.SEVEN_CLASSIC);
+    }
 
-        /**
-         * A brick that is destroyed with one hit.
-         */
-        SIMPLE(1, 1),
+    /**
+     * @return all the advanced bricks of this enum
+     */
+    public static EnumSet<BrickType> getAdvancedBricks() {
+        return EnumSet.of(BrickType.SIMPLE_ADVANCED, BrickType.HARD_ADVANCED, BrickType.UNBREAKABLE_ADVANCED);
 
-        /**
-         * A brick that is destroyed with 3 hit.
-         */
-        HARD(3, 1),
-
-        /**
-         * This type is undestroyable by a normal ball hit.
-         */
-        UNBREAKABLE(1, 0);
-
-        private int life;
-        private int decLife;
-
-        /**
-         * Instanciate a brick structure
-         * 
-         * @param life
-         *            the number of hits needed to destroy this type of brick
-         * @param decLife
-         *            how much life this type of brick loses when hit
-         */
-        BrickStructure(final int life, final int decLife) {
-            this.life = life;
-            this.decLife = decLife;
-        }
     }
 
 }

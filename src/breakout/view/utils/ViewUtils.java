@@ -1,68 +1,24 @@
 package breakout.view.utils;
 
-import java.awt.Toolkit;
-
-import javafx.stage.Screen;
-import javafx.stage.Stage;
-
 /**
  * A class for view utilities.<br/>
- * Implements some usefull methods to be used in JavaFX scenes.
+ * Implements some usefull methods to be used in scenes.
  *
  */
 public final class ViewUtils {
     /**
-     * The width of the screen actually in use.
+     * The width of the stage.
      */
-    public static final double SCREEN_WIDTH = Screen.getPrimary().getVisualBounds().getWidth();
+    public static final double STAGE_WIDTH = 1280;
     /**
-     * The height of the screen actually in use.
+     * The height of the stage.
      */
-    public static final double SCREEN_HEIGHT = Screen.getPrimary().getVisualBounds().getHeight();
-    /**
-     * The resolution of the actual screen.
-     */
-    public static final double SCREEN_RESOLUTION = Toolkit.getDefaultToolkit().getScreenResolution();
+    public static final double STAGE_HEIGHT = 768;
 
     /**
      * Private constructor. This is a utlity class.
      */
     private ViewUtils() {
-    }
-
-    /**
-     * Sets the stage to be full screen mode.
-     * 
-     * @param currentStage
-     *            the stage to maximize
-     */
-    public static void setStageFullScreen(final Stage currentStage) {
-        currentStage.setWidth(SCREEN_WIDTH);
-        currentStage.setHeight(SCREEN_HEIGHT);
-        currentStage.setMaximized(true);
-
-    }
-
-    /**
-     * Scale the given value according to the screen width.
-     * 
-     * @param value
-     *            to scale
-     * @return the new value scaled to the user screen size
-     */
-    public static double widthScaledToScreen(final double value) {
-        return value * SCREEN_WIDTH;
-    }
-
-    /**
-     * Scale the given value according to the screen height.
-     * 
-     * @param value
-     *            to scale
-     * @return the new value scaled to the user screen size
-     */
-    public static double heightScaledToScreen(final double value) {
-        return value * SCREEN_HEIGHT;
     }
 
     /**
@@ -78,6 +34,6 @@ public final class ViewUtils {
      * @return the path to the resource.
      */
     public static String getPath(final String resName) {
-        return ClassLoader.getSystemClassLoader().getResource(resName).toExternalForm();
+        return ViewUtils.class.getResource(resName).toExternalForm();
     }
 }

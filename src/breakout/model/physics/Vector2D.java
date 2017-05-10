@@ -9,11 +9,15 @@ import javafx.geometry.Point2D;
  */
 public final class Vector2D {
 
+
     /**
      * A constant to create a null vector.
      */
     public static final Vector2D ZERO = new Vector2D(0, 0);
 
+    /**
+     * The two coordinates in a 2d space.
+     */
     private Point2D vector;
 
     /**

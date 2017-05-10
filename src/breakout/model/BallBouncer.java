@@ -1,10 +1,8 @@
 package breakout.model;
 
-import java.util.Random;
-
 import breakout.model.entities.Ball;
 import breakout.model.entities.Brick;
-import breakout.model.entities.BrickType.BrickStructure;
+import breakout.model.entities.BrickStructure;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
 import breakout.model.physics.BounceHandler;
@@ -54,7 +52,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
     }),
 
     /**
-     * The ball bounces randomly when hits walls , bricks or paddle.
+     * The ball bounces randomly when hits walls or bricks.
      */
     RANDOM_BOUNCE((ball, object) -> {
         if (object instanceof Paddle) {
@@ -97,7 +95,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
         private static final int CLASSIC_SEPARATION = 4;
         private static final int CLASSIC_MAX_ANGLE = -150;
         private static final int CLASSIC_ANGLE = CLASSIC_MAX_ANGLE / CLASSIC_SEPARATION;
-        private static final double VIRTUAL_POINT_Y_OFFSET = 30;
+        private static final double VIRTUAL_POINT_Y_OFFSET = 10;
 
         /**
          * Private constructor
@@ -157,13 +155,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
         }
 
         public static void randomBounce(final Ball ball, final GameObject obj) {
-            final int rand = new Random().nextInt(100);
-            if (Math.abs(ball.getBounds().overlapX(obj.getBounds())) < Math
-                    .abs(ball.getBounds().overlapY(obj.getBounds()))) {
-                ball.setVelocity(-(ball.getVelocity().getX() + rand), ball.getVelocity().getY());
-            } else {
-                ball.setVelocity(ball.getVelocity().getX(), -(ball.getVelocity().getY() + rand));
-            }
+            // TODO Implemets random bounce;
         }
 
     }

@@ -5,6 +5,7 @@ import java.util.List;
 
 import breakout.view.utils.SwitchBox;
 import breakout.view.utils.ViewUtils;
+import breakout.view.graphics.Fonts;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -24,10 +25,9 @@ import javafx.util.Pair;
  */
 public class ScoreScene extends Scene {
     private static final String ARROW_STYLE = "arrow";
-    private static final Image LEFT_ARROW = new Image(ViewUtils.getPath("Images/Green_Arrow_LEFT.png"));
-    private static final Image RIGHT_ARROW = new Image(ViewUtils.getPath("Images/Green_Arrow_RIGHT.png"));
-    private static final Font TEXT_FONT = Font.loadFont(ViewUtils.getPath("Fonts/airstrikeacad.ttf"),
-            ViewUtils.widthScaledToScreen(0.0719));
+    private static final Image LEFT_ARROW = new Image(ViewUtils.getPath("/Images/Green_Arrow_LEFT.png"));
+    private static final Image RIGHT_ARROW = new Image(ViewUtils.getPath("/Images/Green_Arrow_RIGHT.png"));
+    private static final Font TEXT_FONT = Fonts.ADVANCED_FONT.get(90);
 
     private final List<Text> mode = Arrays.asList(new Text("Advanced"), new Text("Classic"));
     private final SwitchBox<Text> modeChooser = new SwitchBox<>(LEFT_ARROW, mode, RIGHT_ARROW);

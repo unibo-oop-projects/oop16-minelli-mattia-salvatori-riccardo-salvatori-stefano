@@ -6,9 +6,9 @@ import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import breakout.controller.AdvancedGameLoop;
-import breakout.controller.ClassicGameLoop;
+import breakout.view.graphics.GraphicStyle;
 import javafx.application.Platform;
+import javafx.scene.CacheHint;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
@@ -17,7 +17,6 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
@@ -40,33 +39,33 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
     /**
      * A constructor for a generic GameScene.
      * 
+     * @param style
+     *            the style of the scene
      * @param mainStage
      *            The stage form where the scene is called
      */
-    protected AbstractGameScene(final Stage mainStage) {
+    protected AbstractGameScene(final Stage mainStage, final GraphicStyle style) {
         super(new StackPane(), mainStage.getWidth(), mainStage.getHeight());
         this.mainStage = mainStage;
         this.mainPane.setTop(statsContainer);
         this.mainPane.setPrefSize(this.mainStage.getWidth(), this.mainStage.getHeight());
-        this.centerText.setFont(this.getFont());
-        this.centerText.setId(this.getTextStyle());
+        this.statsContainer.setMaxWidth(this.mainStage.getWidth());
+        this.centerText.setFont(style.getFont(this.centerTextSize()));
+        this.centerText.setStyle(style.getTextStyle());
         this.centerText.setVisible(false);
-        this.canvas.setHeight(this.mainStage.getHeight() - this.statsContainer.getHeight());
+        this.canvas.setHeight(this.mainStage.getHeight());
         this.canvas.setWidth(this.mainStage.getWidth());
+        this.canvas.setCache(true);
+        this.canvas.setCacheHint(CacheHint.SPEED);
         this.mainPane.setCenter(this.centerPane);
-        this.mainPane.setId(this.getSceneStyle());
         this.setRoot(mainPane);
+        this.mainPane.setStyle(style.mainPaneStyle());
         this.getStylesheets().add(CSS);
 
         // Inputs
         this.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ESCAPE) || event.getCode().equals(KeyCode.P)) {
-                if (AdvancedGameLoop.getCurrentGameLoop().isRunning() || ClassicGameLoop.getCurrentGameLoop().isRunning()) {
-                    this.pause();
-                } else {
-                    this.unPause();
-                }
-
+                this.pause();
             } else if (!this.inputs.contains(event.getCode())) {
                 this.inputs.add(event.getCode());
             }
@@ -128,11 +127,6 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
     }
 
     /**
-     * {@inheritDoc}
-     */
-    public abstract void pause();
-
-    /**
      * @return The top box that contains score,life and level values
      */
     protected GridPane getStatsContainer() {
@@ -147,18 +141,15 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
     }
 
     /**
-     * @return the font to be used for texts
+     * 
+     * @return return the size of the text that is visible when
+     *         {@link #showText(String, long)} is called
      */
-    protected abstract Font getFont();
+    protected abstract double centerTextSize();
 
     /**
-     * @return the style of texts as a string representing a css-id
+     * {@inheritDoc}
      */
-    protected abstract String getTextStyle();
-
-    /**
-     * @return the style of the panel as a string representing a css-id
-     */
-    protected abstract String getSceneStyle();
+    public abstract void pause();
 
 }
