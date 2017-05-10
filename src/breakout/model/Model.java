@@ -91,7 +91,7 @@ public interface Model {
      *            the level to be played
      * @return a classic model
      */
-    static ClassicMode classicGame(final BasicLevel level) {
+    static ClassicMode createClassicGame(final BasicLevel level) {
         return new ClassicMode(level);
     }
 
@@ -101,9 +101,8 @@ public interface Model {
      *            the levels list to be played
      * @return an advanced model
      */
-    static AdvancedMode advanceGame(final List<BasicLevel> levelList) {
+    static AdvancedMode createAdvancedGame(final List<BasicLevel> levelList) {
         return new AdvancedMode(levelList);
     }
-
 
 }

@@ -12,6 +12,39 @@ public class BrickImpl extends AbstractGameObject implements Brick {
     private int remainingLife;
     private final BrickType brickType;
 
+    /*
+     * (non-Javadoc)
+     * 
+     * @see java.lang.Object#hashCode()
+     */
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = super.hashCode();
+        result = prime * result + ((brickType == null) ? 0 : brickType.hashCode());
+        result = prime * result + remainingLife;
+        return result;
+    }
+
+    /**
+     * Override equals. Two bricks can be equal even if they have different
+     * remaining life.
+     */
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof BrickImpl)) {
+            return false;
+        }
+        final BrickImpl other = (BrickImpl) obj;
+        if (!this.getPosition().equals(other.getPosition())) {
+            return false;
+        }
+        return brickType == other.brickType;
+    }
+
     /**
      * Brick constructor.
      * 

@@ -104,7 +104,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
         }
 
         /**
-         * Each point generates a different angle.<br/>
+         * Each collsion point generates a different ball angle.<br/>
          * This function determines the bounce angle by creating a virtual point
          * under the paddle and then calculating the slope of the line that
          * links it with the collision point.

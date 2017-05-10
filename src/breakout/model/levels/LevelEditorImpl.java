@@ -1,16 +1,15 @@
 package breakout.model.levels;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import breakout.model.entities.Wall;
-import javafx.geometry.Point2D;
+import breakout.model.AdvancedFactory;
 import breakout.model.entities.Brick;
-import breakout.model.entities.BrickImpl;
 import breakout.model.entities.BrickType;
-import breakout.model.entities.BrickStructure;
 import breakout.view.graphics.Colors;
 import javafx.scene.image.Image;
 import javafx.util.Pair;
@@ -26,64 +25,125 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      */
     private static final long serialVersionUID = -4909904128628244456L;
 
-    private static final double BRICK_WIDTH = 63.5;
-    private static final double BRICK_HEIGHT = 25.5;
-
     private String name;
     private int spawn;
-    private Image background;
-    private Map<Brick, Colors> listaBrick = new HashMap<>();
+    private String pathToImage;
+    private transient Image image;
+    private final Map<Pair<Integer, Integer>, Pair<BrickType, Colors>> listaBrick = new HashMap<>();
+    private final transient Map<Wall, Colors> walls = new HashMap<>();
 
-    public LevelEditorImpl() {
-
-    }
-
-    public void setList(final Map<Pair<Integer, Integer>, Pair<BrickStructure, Colors>> listaBrick) {
+    /**
+     * Clear the current level and creates a new one with the list in inpu.
+     * 
+     * @param listaBrick
+     *            the level you want to set
+     */
+    public void setList(final Map<Pair<Integer, Integer>, Pair<BrickType, Colors>> listaBrick) {
+        this.listaBrick.clear();
         listaBrick.forEach((k, v) -> {
             this.addBrick(k, v.getKey(), v.getValue());
         });
     }
 
-    public void addBrick(final Pair<Integer, Integer> position, final BrickStructure b, final Colors c) {
-        final Brick brick = new BrickImpl(BrickType.SIMPLE_ADVANCED,
-                new Point2D(BRICK_WIDTH * position.getKey(), BRICK_HEIGHT * position.getValue()), BRICK_WIDTH,
-                BRICK_HEIGHT);
-        this.listaBrick.put(brick, c);
+    /**
+     * Add a brick in the level.
+     * 
+     * @param position
+     *            the position in the grid
+     * @param b
+     *            the brick type
+     * @param c
+     *            the color
+     */
+    public void addBrick(final Pair<Integer, Integer> position, final BrickType b, final Colors c) {
+        this.listaBrick.put(position, new Pair<>(b, c));
     }
 
-    public void removeBrick(final Pair<Integer, Integer> position, final BrickStructure b, final Colors c) {
-        final Brick brick = new BrickImpl(BrickType.SIMPLE_ADVANCED,
-                new Point2D(BRICK_WIDTH * position.getKey(), BRICK_HEIGHT * position.getValue()), BRICK_WIDTH,
-                BRICK_HEIGHT);
-        this.listaBrick.remove(brick);
-    }
-
-    public void setSpawn(int p) {
+    /**
+     * Set spawn probability of the level.
+     * 
+     * @param p
+     *            the probability of a powerup spawning from a brick
+     */
+    public void setSpawn(final int p) {
         this.spawn = p;
     }
 
-    public void setBackground(Image p) {
-        this.background = p;
+    /**
+     * Set the background image of the level.
+     * 
+     * @param image
+     *            the background image
+     * @param pathToImage
+     *            the path to the image
+     */
+    public void setBackground(final Image image, final String pathToImage) {
+        this.image = image;
+        this.pathToImage = pathToImage;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public List<Pair<Brick, Colors>> getBricksWithColors() {
-        return this.listaBrick.keySet().stream().map(q -> new Pair<>(q, listaBrick.get(q)))
+        final List<Pair<Brick, Colors>> toReturn = new ArrayList<>();
+        this.listaBrick.forEach((position, brick) -> toReturn
+                .add(new Pair<>(AdvancedFactory.get().createBrick(brick.getKey(), position), brick.getValue())));
+        return toReturn;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public List<Brick> getBricks() {
+        final List<Brick> toReturn = new ArrayList<>();
+        this.listaBrick.forEach(
+                (position, brick) -> toReturn.add(AdvancedFactory.get().createBrick(brick.getKey(), position)));
+        return toReturn;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public List<Wall> getWalls() {
+        return new ArrayList<>(this.walls.keySet().stream().collect(Collectors.toList()));
+    }
+
+    /**
+     * Add a wall to the level.
+     * 
+     * @param wall
+     *            the wall to add
+     * @param color
+     *            the color of the wall
+     */
+    public void addWall(final Wall wall, final Colors color) {
+        this.walls.put(wall, color);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public List<Pair<Wall, Colors>> getWallsWithColors() {
+        return this.walls.keySet()
+                .stream()
+                .map(wall -> new Pair<>(wall, this.walls.get(wall)))
                 .collect(Collectors.toList());
     }
 
-    public List<Brick> getBricks() {
-        return this.listaBrick.keySet().stream().collect(Collectors.toList());
+    /**
+     * {@inheritDoc}
+     */
+    public String pathToBackgroundImage() {
+        return this.pathToImage;
     }
 
-    public List<Wall> getWalls() {
-        return null;
-    }
-
-    public List<Pair<Wall, Colors>> getWallsWithColors() {
-        return null;
-
-    }
-
+    /**
+     * Set the name of the level.
+     * 
+     * @param name
+     *            the name
+     */
     public void setName(final String name) {
         this.name = name;
 
@@ -100,7 +160,8 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
     }
 
     @Override
-    public Image getBackground() {
-        return this.background;
+    public Image getBackgroundImage() {
+        return this.image;
     }
+
 }

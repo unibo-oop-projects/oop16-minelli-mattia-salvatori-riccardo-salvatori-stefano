@@ -138,9 +138,10 @@ public final class AdvancedFactory implements GameObjectFactory {
 
     /**
      * @param type
-     * 
+     *            the type of brick
      * @param position
-     * @return
+     *            a pair (column, row) in the level grid
+     * @return the brick
      */
     public Brick createBrick(final BrickType type, final Pair<Integer, Integer> position) {
         return new BrickImpl(

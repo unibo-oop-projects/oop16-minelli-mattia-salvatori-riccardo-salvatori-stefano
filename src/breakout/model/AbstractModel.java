@@ -272,7 +272,7 @@ public abstract class AbstractModel implements Model {
         this.wallList = new ArrayList<>(lvl.getWalls());
         this.ballList = new ArrayList<>(Arrays.asList(this.gameFactory.createBall()));
         this.paddle = this.gameFactory.createPaddle();
-        // TODO other things when updating lvl
+        //TODO other things when updating lvl
     }
 
     /**

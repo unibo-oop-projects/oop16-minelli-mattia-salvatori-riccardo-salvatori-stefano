@@ -4,7 +4,6 @@ import breakout.view.MainWindow;
 import javafx.application.Application;
 
 /**
- * 
  * Main class of the application.
  */
 public final class MainClass {

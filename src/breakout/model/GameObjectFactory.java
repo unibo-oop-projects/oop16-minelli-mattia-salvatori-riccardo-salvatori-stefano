@@ -26,9 +26,13 @@ public interface GameObjectFactory {
      * @return a wall.
      */
     Wall createWall();
-    
+
     /**
      * @return a brick of the given type {@link BrickType};
+     * @param type
+     *            the type of brick to create
+     * @param position
+     *            a Pair of integers describing position in the grid of birkcs
      */
     Brick createBrick(final BrickType type, final Pair<Integer, Integer> position);
 
