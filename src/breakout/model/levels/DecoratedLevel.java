@@ -39,5 +39,4 @@ public interface DecoratedLevel extends BasicLevel {
      * @return the path to the background image
      */
     String pathToBackgroundImage();
-
 }

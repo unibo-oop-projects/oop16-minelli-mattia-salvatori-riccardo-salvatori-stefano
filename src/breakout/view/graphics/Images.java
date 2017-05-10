@@ -40,11 +40,16 @@ public enum Images {
     /**
      * Power Ups images.
      */
-    POWER_UPS("/Images/PowerUps/");
+    POWER_UPS("/Images/PowerUps/"),
+
+    /**
+     * Backgrounds.
+     */
+    BACKGROUNDS("/Images/Backgrounds/");
 
     private static final EnumSet<Images> DAMAGEABLE = EnumSet.of(HARD_BRICKS);
     private static final EnumSet<Images> STANDARD = EnumSet.of(SIMPLE_BRICKS, UNBREAKABLE_BRICKS, PADDLES, BALLS);
-
+    private static final EnumSet<Images> BACKGROUND = EnumSet.of(BACKGROUNDS);
     private final String pathToImage;
 
     Images(final String pathToImage) {
@@ -52,7 +57,19 @@ public enum Images {
     }
 
     /**
-     * 
+     * @param color
+     *            The color of the image
+     * @return the image of the object
+     */
+    public Image getImage(final String name) {
+        if (BACKGROUND.contains(this)) {
+            return new Image(ViewUtils.getPath(this.pathToImage + name + ".jpg"));
+        } else {
+            throw new IllegalStateException("The image you want is not a standard image");
+        }
+    }
+
+    /**
      * @param color
      *            The color of the image
      * @return the image of the object
