@@ -57,15 +57,28 @@ public enum Images {
     }
 
     /**
-     * @param color
-     *            The color of the image
+     * @param background
+     *            the background
      * @return the image of the object
      */
-    public Image getImage(final String name) {
+    public Image getBackgroundImage(final Backgrounds background) {
+        if (BACKGROUND.contains(this)) {
+            return new Image(ViewUtils.getPath(this.pathToImage + background.getName() + ".jpg"));
+        } else {
+            throw new IllegalStateException("The image you want is not a background image");
+        }
+    }
+
+    /**
+     * @param name
+     *            the background
+     * @return the image of the object
+     */
+    public Image getBackgroundImage(final String name) {
         if (BACKGROUND.contains(this)) {
             return new Image(ViewUtils.getPath(this.pathToImage + name + ".jpg"));
         } else {
-            throw new IllegalStateException("The image you want is not a standard image");
+            throw new IllegalStateException("The image you want is not a background image");
         }
     }
 

@@ -75,14 +75,9 @@ public interface GameScene {
     void pause();
 
     /**
-     * This method determines what to do when the game is unpaused.
+     * This method determines what to do when the game is resumed.
      */
     void unPause();
-
-    /**
-     * Set the controller of the scene.
-     */
-    void setController(/* final Controller c */);
 
     /**
      * @return the list of inputs from the user

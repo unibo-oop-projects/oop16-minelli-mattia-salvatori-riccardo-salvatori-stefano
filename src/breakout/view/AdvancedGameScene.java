@@ -7,7 +7,6 @@ import java.util.Iterator;
 import java.util.Random;
 
 import breakout.controller.AdvancedGameLoop;
-import breakout.model.AdvancedMode;
 import breakout.model.entities.BrickType;
 import breakout.model.entities.Wall;
 import breakout.model.levels.LevelEditorImpl;
@@ -91,14 +90,12 @@ public final class AdvancedGameScene extends AbstractGameScene {
             if (AdvancedGameLoop.getCurrentGameLoop().isRunning()) {
                 this.pause();
             }
-            this.mainStage.setAlwaysOnTop(false);
             final MenuDialog dialog = new MenuDialog(this.mainStage);
             if (dialog.showAndWait().get().getButtonData() == ButtonData.OK_DONE) {
                 mainStage.setScene(new MainMenu(mainStage));
             } else {
                 this.unPause();
             }
-            mainStage.setAlwaysOnTop(true);
         });
         this.getStatsContainer().setPrefWidth(mainStage.getWidth());
         this.getStatsContainer().add(score, 0, 0);
@@ -121,11 +118,10 @@ public final class AdvancedGameScene extends AbstractGameScene {
         this.getStatsContainer().setStyle(style.statsContainerStyle());
         this.createLevel1();
         this.createLevel2();
-        final AdvancedMode model = new AdvancedMode(Arrays.asList(this.classicLevel2, this.classicLevel));
+        //final AdvancedMode model = new AdvancedMode(Arrays.asList(this.classicLevel2, this.classicLevel));
         final AdvancedGameLoop gameloop = new AdvancedGameLoop(
-                model,
                 this,
-                Arrays.asList(this.classicLevel2, this.classicLevel));
+                Arrays.asList(this.classicLevel, this.classicLevel));
         gameloop.start();
     }
 
@@ -196,7 +192,6 @@ public final class AdvancedGameScene extends AbstractGameScene {
     public void gameFinished() {
         AdvancedGameLoop.getCurrentGameLoop().stop();
         final EndGameDialog endGame = new EndGameDialog(this.score.getText());
-        this.mainStage.setAlwaysOnTop(false);
         endGame.showAndWait().ifPresent(name -> {
             if (!name.equals("")) {
                 // TODO passare nome al controller
@@ -207,7 +202,6 @@ public final class AdvancedGameScene extends AbstractGameScene {
                 this.gameFinished();
             }
         });
-        this.mainStage.setAlwaysOnTop(true);
         this.mainStage.setScene(new MainMenu(this.mainStage));
     }
 
@@ -226,7 +220,7 @@ public final class AdvancedGameScene extends AbstractGameScene {
         this.classicLevel.addWall(new Wall(-1, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
         this.classicLevel.addWall(new Wall(this.getWidth(), 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
         this.classicLevel.addWall(new Wall(WALL_WIDTH, 0, this.getWidth() - WALL_WIDTH, 1), Colors.CLASSICGREY);
-        this.classicLevel.setBackground(new Image(ViewUtils.getPath("/Images/universe.jpg")), "/Images/universe.jpg");
+        this.classicLevel.setBackground("future");
         this.classicLevel.setName("Level1");
 
     }
@@ -271,7 +265,7 @@ public final class AdvancedGameScene extends AbstractGameScene {
         this.classicLevel2.addWall(new Wall(-1, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
         this.classicLevel2.addWall(new Wall(this.getWidth(), 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
         this.classicLevel2.addWall(new Wall(WALL_WIDTH, 0, this.getWidth() - WALL_WIDTH, 1), Colors.CLASSICGREY);
-        this.classicLevel2.setBackground(new Image(ViewUtils.getPath("/Images/universe.jpg")), "/Images/universe.jpg");
+        this.classicLevel2.setBackground("galaxy");
         this.classicLevel2.setName("Level2");
 
     }

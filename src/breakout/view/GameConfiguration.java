@@ -34,23 +34,18 @@ import javafx.stage.Stage;
  * <li/>The first one is for changing colors of the ball and the paddle<br/>
  * <li/>The second one is for choosing levels
  */
-public final class ChooseScene extends Scene {
+public final class GameConfiguration extends Scene {
 
     private static final double PLAY_BUTTON_WIDTH = 200;
     private static final double PLAY_BUTTON_HEIGHT = 85;
-    private static final Shape PARALLELOGRAM_SHAPE = new Polygon(
-            35,
-            0.0,
-            PLAY_BUTTON_WIDTH + 35,
-            0.0,
-            PLAY_BUTTON_WIDTH,
-            PLAY_BUTTON_HEIGHT,
-            0.0,
-            PLAY_BUTTON_HEIGHT);
+    private static final Shape PLAY_BUTTON_SHAPE = new Polygon(35, 0.0, PLAY_BUTTON_WIDTH + 35, 0.0, PLAY_BUTTON_WIDTH,
+            PLAY_BUTTON_HEIGHT, 0.0, PLAY_BUTTON_HEIGHT);
     private static final double LINE_SCREEN_OFFSET = 30;
     private static final double PLAY_BUTTON_Y = 630;
     private static final double PLAY_BUTTON_X = 700;
+    private static final double TITLE_SPACING = 15;
     private static final double TEXT_SIZE = 70;
+    private static final double LINE_LENGTH = 213;
 
     private final Text playerLabel = new Text("Player");
     private final Line playerLineLeft = new Line();
@@ -64,24 +59,24 @@ public final class ChooseScene extends Scene {
 
     private final PlayerPane editPlayer = new PlayerPane(0, 0);
     private final LevelsPane editLevel = new LevelsPane(0, 0);
-    private final CustomButton play = new CustomButton(PARALLELOGRAM_SHAPE, "Play");
+    private final CustomButton play = new CustomButton(PLAY_BUTTON_SHAPE, "Play");
     private final AnchorPane mainPane = new AnchorPane(player, levels, editPlayer, editLevel, play);
 
     /**
      * @param style
      *            the style of the scene
      * @param mainStage
-     *            The stage form where the scene is called
+     *            The stage from where the scene is called
      */
-    public ChooseScene(final Stage mainStage, final GraphicStyle style) {
+    public GameConfiguration(final Stage mainStage, final GraphicStyle style) {
         super(new StackPane(), mainStage.getWidth(), mainStage.getHeight());
         this.mainPane.setStyle(style.mainPaneStyle());
         this.playerLabel.setStyle(style.getTextStyle());
         this.playerLabel.setFont(style.getFont(TEXT_SIZE));
-        this.player.setSpacing(15);
+        this.player.setSpacing(TITLE_SPACING);
         this.levels.relocate(0, mainStage.getHeight() / 4);
         this.editLevel.relocate(0, mainStage.getHeight() / 4);
-        this.levels.setSpacing(15);
+        this.levels.setSpacing(TITLE_SPACING);
         this.levelLabel.setStyle(style.getTextStyle());
         this.levelLabel.setFont(style.getFont(TEXT_SIZE));
 
@@ -91,23 +86,25 @@ public final class ChooseScene extends Scene {
         this.play.relocate(PLAY_BUTTON_X, PLAY_BUTTON_Y);
         this.play.setStyleOnMousePressed("-fx-effect:innershadow( gaussian  , white , 25 , 0.1 , 0 , 0 );");
         this.play.setOnMouseClicked(event -> {
-            mainStage.setScene(new AdvancedGameScene(mainStage, new AdvancedStyle()));
+            if (!this.editLevel.getCustomList().isEmpty()) {
+                mainStage.setScene(new AdvancedGameScene(mainStage, new AdvancedStyle()));
+            }
         });
 
         final double translateLine = this.playerLabel.getBoundsInParent().getHeight() / 2;
         this.playerLineLeft.setId("black_white_gradient");
-        this.playerLineLeft.setEndX(-mainStage.getWidth() / 6);
+        this.playerLineLeft.setEndX(-LINE_LENGTH);
         this.playerLineLeft.setTranslateY(translateLine);
         this.playerLineRight.setId("white_black_gradient");
         this.playerLineRight.setStartX(this.playerLabel.getBoundsInParent().getMaxX());
-        this.playerLineRight.setEndX(mainStage.getWidth() - LINE_SCREEN_OFFSET - mainStage.getWidth() / 6);
+        this.playerLineRight.setEndX(mainStage.getWidth() - LINE_SCREEN_OFFSET - LINE_LENGTH);
         this.playerLineRight.setTranslateY(translateLine);
         this.levelLineLeft.setId("black_white_gradient");
-        this.levelLineLeft.setEndX(-mainStage.getWidth() / 6);
+        this.levelLineLeft.setEndX(-LINE_LENGTH);
         this.levelLineLeft.setTranslateY(translateLine);
         this.levelLineRight.setId("white_black_gradient");
         this.levelLineRight.setStartX(this.levelLabel.getBoundsInParent().getMaxX());
-        this.levelLineRight.setEndX(mainStage.getWidth() - LINE_SCREEN_OFFSET - mainStage.getWidth() / 6);
+        this.levelLineRight.setEndX(mainStage.getWidth() - LINE_SCREEN_OFFSET - LINE_LENGTH);
         this.levelLineRight.setTranslateY(translateLine);
         this.setRoot(this.mainPane);
         this.getStylesheets().add("stylesheet.css");
@@ -136,21 +133,17 @@ public final class ChooseScene extends Scene {
         private static final double PADDLE_CHOOSER_Y = 123;
         private static final double PADDLE_PREVIEW_SIZE = 220;
 
-        private final List<ImageView> balls = Colors.ADVANCED_SIMPLE.stream()
-                .map(c -> new ImageView(Images.BALLS.getImage(c)))
-                .peek(imageView -> {
+        private final List<ImageView> balls = Colors.ADVANCED_SIMPLE.stream().map(
+                c -> new ImageView(Images.BALLS.getImage(c))).peek(imageView -> {
                     imageView.setFitHeight(BALL_PREVIEW_SIZE);
                     imageView.setFitWidth(BALL_PREVIEW_SIZE);
-                })
-                .collect(Collectors.toList());
+                }).collect(Collectors.toList());
         private final SwitchBox<ImageView> ballChooser = new SwitchBox<>(LEFT_ARROW, balls, RIGHT_ARROW);
-        private final List<ImageView> paddles = Colors.ADVANCED_SIMPLE.stream()
-                .map(c -> new ImageView(Images.PADDLES.getImage(c)))
-                .peek(imageView -> {
+        private final List<ImageView> paddles = Colors.ADVANCED_SIMPLE.stream().map(
+                c -> new ImageView(Images.PADDLES.getImage(c))).peek(imageView -> {
                     imageView.setFitHeight(BALL_PREVIEW_SIZE);
                     imageView.setFitWidth(PADDLE_PREVIEW_SIZE);
-                })
-                .collect(Collectors.toList());
+                }).collect(Collectors.toList());
         private final SwitchBox<ImageView> paddleChooser = new SwitchBox<>(LEFT_ARROW, paddles, RIGHT_ARROW);
 
         /**
@@ -227,6 +220,11 @@ public final class ChooseScene extends Scene {
                 this.levelList.getItems().add(h);
             }
 
+        }
+
+        public List<String> getCustomList() {
+            return this.customList.getItems().stream().map(
+                    hbox -> ((Text) hbox.getChildren().get(1)).getText()).collect(Collectors.toList());
         }
     }
 }

@@ -18,8 +18,7 @@ public class MainWindow extends Application {
     public void start(final Stage primaryStage) {
         primaryStage.setWidth(ViewUtils.STAGE_WIDTH);
         primaryStage.setHeight(ViewUtils.STAGE_HEIGHT);
-        primaryStage.setAlwaysOnTop(true);
-        // primaryStage.setResizable(false);
+        primaryStage.setResizable(false);
         primaryStage.setTitle("BreakOut");
         primaryStage.getIcons().add(new Image(ViewUtils.getPath("/Images/Icon.jpg")));
         primaryStage.setScene(new MainMenu(primaryStage));

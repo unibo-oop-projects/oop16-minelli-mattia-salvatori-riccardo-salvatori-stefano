@@ -66,7 +66,7 @@ public class MainMenu extends Scene {
         this.advanced.setFont(BUTTON_FONT);
         this.advanced.setAlignment(Pos.CENTER_LEFT);
         this.advanced.setOnMouseClicked(e -> {
-            mainStage.setScene(new ChooseScene(mainStage, new AdvancedStyle()));
+            mainStage.setScene(new GameConfiguration(mainStage, new AdvancedStyle()));
         });
         this.advanced.setOnMouseEntered(event -> {
             this.panel.setId("menu_image_advanced");
@@ -85,7 +85,7 @@ public class MainMenu extends Scene {
         this.score.setFont(BUTTON_FONT);
         this.score.setAlignment(Pos.CENTER_LEFT);
         this.score.setOnMouseClicked(e -> {
-            mainStage.setScene(new ScoreScene(mainStage));
+            mainStage.setScene(new ScoreScene(mainStage, new AdvancedStyle()));
         });
         this.score.setOnMouseEntered(event -> {
             this.panel.setId("menu_image_score");

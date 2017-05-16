@@ -94,7 +94,9 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
      */
     public void draw(final Image image, final double positionX, final double positionY, final double width,
             final double height) {
-        this.getCanvas().getGraphicsContext2D().drawImage(image, positionX, positionY, width, height);
+        this.getCanvas()
+            .getGraphicsContext2D()
+            .drawImage(image, positionX, positionY, width, height);
     }
 
     /**
@@ -103,8 +105,11 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
     public void showText(final String text, final long time) {
         final Timer timer = new Timer();
         this.centerText.setText(text);
-        this.centerText.relocate(this.mainStage.getWidth() / 2 - this.centerText.getLayoutBounds().getWidth() / 2,
-                this.mainStage.getHeight() / 2 - this.centerText.getLayoutBounds().getHeight());
+        this.centerText.relocate(this.mainStage.getWidth() / 2 - this.centerText.getLayoutBounds()
+                                                                                .getWidth()
+                / 2,
+                this.mainStage.getHeight() / 2 - this.centerText.getLayoutBounds()
+                                                                .getHeight());
         this.centerText.setVisible(true);
         timer.schedule(new TimerTask() {
             /**
@@ -152,4 +157,8 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
      */
     public abstract void pause();
 
+    /**
+     * {@inheritDoc}
+     */
+    public abstract void unPause();
 }
