@@ -9,7 +9,6 @@ import javafx.geometry.Point2D;
  */
 public final class Vector2D {
 
-
     /**
      * A constant to create a null vector.
      */
@@ -110,7 +109,8 @@ public final class Vector2D {
      */
 
     public void setAngle(final double angle) {
-        this.vector = new Point2D(this.getMagnitude() * Math.cos(Math.toRadians(angle)),
+        this.vector = new Point2D(
+                this.getMagnitude() * Math.cos(Math.toRadians(angle)),
                 this.getMagnitude() * Math.sin(Math.toRadians(angle)));
     }
 

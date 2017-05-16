@@ -1,7 +1,8 @@
 package breakout.model.entities;
 
-import java.util.Optional;
-
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import breakout.model.BallBouncer;
 import breakout.model.physics.BounceHandler;
 import breakout.model.physics.GameObject;
@@ -14,7 +15,8 @@ import breakout.model.physics.Vector2D;
  */
 public class Ball extends AbstractGameObject {
 
-    private Optional<GameObject> lastCollidedWith = Optional.empty();
+    //For better moving management
+    private List<GameObject> lastCollidedWith = new ArrayList<>();
     private BounceHandler<Ball> bouncer = BallBouncer.CLASSIC_BOUNCE;
 
     public Ball(final double x, final double y, final double speed, final double angle, final double radius) {
@@ -36,22 +38,32 @@ public class Ball extends AbstractGameObject {
     }
 
     /**
-     * The function to be called when the ball hits any object.
-     * Compute the collision and update ball's position and velocity.
+     * The function to be called when the ball hits any object. Compute the
+     * collision and update ball's position and velocity. If there's more then
+     * one object in the input list, the bounce is computetd with the one that
+     * has the greatest intersecting area with the ball
      * 
      * @param collided
-     *            the object on which the ball is bouncing
+     *            the list of the objects colliding with the ball.
      */
-    public void bounce(final GameObject collided) {
-        if (!this.lastCollidedWith.equals(Optional.of(collided)) || !this.lastCollidedWith.isPresent()) {
-            this.bouncer.computeBounce(this, collided);
-            this.lastCollidedWith = Optional.of(collided);
+    public void bounce(final List<? extends GameObject> collided) {
+        if (Collections.disjoint(this.lastCollidedWith, collided)) {
+            // Choose the object to bounce on
+            final GameObject toBounceOn = collided.stream()
+                                                  .max((c1, c2) -> Double.compare(
+                                                          c1.getBounds().intersectingArea(this.getBounds()),
+                                                          c2.getBounds().intersectingArea(this.getBounds())))
+                                                  .get();
+            this.bouncer.computeBounce(this, toBounceOn);
+            this.lastCollidedWith = new ArrayList<>(collided);
         }
     }
 
     /**
      * Tells if the ball is on fire.
-     * @return true if this ball's boune type is {@link BallBouncer.FIRE_BOUNCE}.<br/>
+     * 
+     * @return true if this ball's boune type is
+     *         {@link BallBouncer.FIRE_BOUNCE}.<br/>
      *         false otherwise
      */
     public boolean isOnFire() {

@@ -1,5 +1,7 @@
 package breakout.model;
 
+import javafx.geometry.Point2D;
+import javafx.util.Pair;
 import breakout.model.entities.Ball;
 import breakout.model.entities.Brick;
 import breakout.model.entities.BrickImpl;
@@ -9,8 +11,6 @@ import breakout.model.entities.PowerUp;
 import breakout.model.entities.PowerUpEffect;
 import breakout.model.entities.Projectile;
 import breakout.model.entities.Wall;
-import javafx.geometry.Point2D;
-import javafx.util.Pair;
 import breakout.model.physics.Vector2D;
 
 /**
@@ -23,11 +23,11 @@ public final class AdvancedFactory implements GameObjectFactory {
         /**
          * Advanced ball constants.
          */
-        BALL_RADIUS(10), BALL_SPEED(650), BALL_STARTING_ANGLE(90), BALL_POSITION_X(635), BALL_POSITION_Y(384),
+        BALL_RADIUS(10), BALL_SPEED(350), BALL_STARTING_ANGLE(-90), BALL_POSITION_X(635), BALL_POSITION_Y(384),
         /**
          * Advanced paddle constants.
          */
-        PADDLE_SPEED(1300), PADDLE_WIDTH(200), PADDLE_HEIGHT(18), PADDLE_POSITION_X(475), PADDLE_POSITION_Y(600),
+        PADDLE_SPEED(2000), PADDLE_WIDTH(200), PADDLE_HEIGHT(18), PADDLE_POSITION_X(545), PADDLE_POSITION_Y(600),
         /**
          * Projectile constants.
          */
@@ -58,6 +58,7 @@ public final class AdvancedFactory implements GameObjectFactory {
         }
     }
 
+
     /**
      * Singleton.
      */
@@ -82,7 +83,7 @@ public final class AdvancedFactory implements GameObjectFactory {
     public Ball createBall() {
         final Ball ball = new Ball(
                 new Point2D(AdvancedConstant.BALL_POSITION_X.value(), AdvancedConstant.BALL_POSITION_Y.value()),
-                Vector2D.valueOfPolar(AdvancedConstant.BALL_SPEED.value(), 90),
+                Vector2D.valueOfPolar(AdvancedConstant.BALL_SPEED.value(), AdvancedConstant.BALL_STARTING_ANGLE.value()),
                 AdvancedConstant.BALL_RADIUS.value());
         ball.setBounce(BallBouncer.ADVANCED_BOUNCE);
         return ball;

@@ -1,13 +1,13 @@
 package breakout.model;
 
+import javafx.geometry.Point2D;
+import javafx.util.Pair;
 import breakout.model.entities.Ball;
 import breakout.model.entities.Brick;
 import breakout.model.entities.BrickImpl;
 import breakout.model.entities.BrickType;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
-import javafx.geometry.Point2D;
-import javafx.util.Pair;
 import breakout.model.physics.Vector2D;
 
 /**

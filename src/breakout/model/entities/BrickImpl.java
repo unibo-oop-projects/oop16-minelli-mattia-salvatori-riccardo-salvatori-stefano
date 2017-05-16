@@ -20,9 +20,9 @@ public class BrickImpl extends AbstractGameObject implements Brick {
     @Override
     public int hashCode() {
         final int prime = 31;
-        int result = super.hashCode();
+        int result = 1;
         result = prime * result + ((brickType == null) ? 0 : brickType.hashCode());
-        result = prime * result + remainingLife;
+        result = prime * result + this.getPosition().hashCode();
         return result;
     }
 
@@ -39,10 +39,7 @@ public class BrickImpl extends AbstractGameObject implements Brick {
             return false;
         }
         final BrickImpl other = (BrickImpl) obj;
-        if (!this.getPosition().equals(other.getPosition())) {
-            return false;
-        }
-        return brickType == other.brickType;
+        return brickType.equals(other.brickType) && this.getPosition().equals(other.getPosition());
     }
 
     /**

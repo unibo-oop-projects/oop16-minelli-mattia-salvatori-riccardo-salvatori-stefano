@@ -3,7 +3,7 @@ import javafx.geometry.Point2D;
 
 /**
  * A class that defines an AABB bounding box.<br/>
- * It adds some methods to {@link javafx.geometry.BoundingBox}
+ * adding some methods to {@link javafx.geometry.BoundingBox}
  *
  */
 public class MyBoundingBox extends javafx.geometry.BoundingBox {
@@ -36,9 +36,25 @@ public class MyBoundingBox extends javafx.geometry.BoundingBox {
 
     /**
      * @param collided
+     *            the colliding object
+     * @return the area of the intersection
+     */
+    public double intersectingArea(final MyBoundingBox collided) {
+        return this.overlapX(collided) * this.overlapY(collided);
+    }
+
+    /**
+     * @return the area of the bounding box
+     */
+    public double area() {
+        return this.getWidth() * this.getHeight();
+    }
+
+    /**
+     * @param collided
      *            the object colliding with this bounding box
      * @return a double rappresenting the width of the rectangle formed by the
-     *         intersections of the two colliding boundingbox
+     *         intersections of the two colliding bounding box
      */
     public double overlapX(final MyBoundingBox collided) {
         if (collided.contains(upRight) || collided.contains(bottomRight)) {
@@ -52,7 +68,7 @@ public class MyBoundingBox extends javafx.geometry.BoundingBox {
      * @param collided
      *            the object colliding with this bounding box
      * @return a double rappresenting the height of the rectangle formed by the
-     *         intersections of the two colliding boundingbox
+     *         intersections of the two colliding bounding box
      */
     public double overlapY(final MyBoundingBox collided) {
         if (collided.contains(upRight) || collided.contains(upLeft)) {

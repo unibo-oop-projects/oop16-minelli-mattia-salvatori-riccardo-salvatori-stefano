@@ -84,7 +84,6 @@ public enum BallBouncer implements BounceHandler<Ball> {
      */
     public void computeBounce(final Ball ball, final GameObject which) {
         this.bouncer.computeBounce(ball, which);
-
     }
 
     /**
@@ -117,7 +116,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
             final double virtualPointY = paddle.getBounds().getMaxY() + VIRTUAL_POINT_Y_OFFSET;
 
             final double angle = Math.atan((virtualPointY - collisionPointY) / (virtualPointX - collisionPointX));
-            ball.getVelocity().setAngle(Math.toDegrees(angle - (collisionPointX < virtualPointX ? Math.PI : 0)));
+            ball.getVelocity().setAngle(Math.toDegrees(angle - (collisionPointX <= virtualPointX ? Math.PI : 0)));
         }
 
         /**
@@ -146,8 +145,8 @@ public enum BallBouncer implements BounceHandler<Ball> {
          *            the collided object
          */
         public static void standardBounce(final Ball ball, final GameObject obj) {
-            if (Math.abs(ball.getBounds().overlapX(obj.getBounds())) < Math
-                    .abs(ball.getBounds().overlapY(obj.getBounds()))) {
+            if (Math.abs(ball.getBounds().overlapX(obj.getBounds())) < Math.abs(
+                    ball.getBounds().overlapY(obj.getBounds()))) {
                 ball.setVelocity(-ball.getVelocity().getX(), ball.getVelocity().getY());
             } else {
                 ball.setVelocity(ball.getVelocity().getX(), -ball.getVelocity().getY());

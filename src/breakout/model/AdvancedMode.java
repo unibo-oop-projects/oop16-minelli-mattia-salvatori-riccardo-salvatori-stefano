@@ -5,12 +5,14 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+
 import breakout.model.entities.Brick;
 import breakout.model.entities.PowerUp;
 import breakout.model.entities.PowerUpEffect;
 import breakout.model.entities.Projectile;
 import breakout.model.entities.Wall;
 import breakout.model.levels.BasicLevel;
+import breakout.model.physics.GameObject;
 
 /**
  * Advance game.
@@ -60,22 +62,24 @@ public class AdvancedMode extends AbstractModel {
     }
 
     @Override
-    public void checkCollisions() {
-        super.checkCollisions();
+    public List<GameObject> checkCollisions() {
+        final List<GameObject> collisions = super.checkCollisions();
         // Paddle taking power ups
         this.powerUpList.stream().filter(powerUp -> powerUp.collidedWith(this.getPaddle())).findAny()
-                .ifPresent(powerUp -> {
-                    if (!this.activePowerUp.contains(powerUp.getEffectType())) {
-                        this.activePowerUp.add(powerUp.getEffectType());
-                        powerUp.applyTo(this);
-                    }
-                    this.powerUpList.remove(powerUp);
-                });
+                        .ifPresent(powerUp -> {
+                            if (!this.activePowerUp.contains(powerUp.getEffectType())) {
+                                this.activePowerUp.add(powerUp.getEffectType());
+                                powerUp.applyTo(this);
+                            }
+                            collisions.add(powerUp);
+                            this.powerUpList.remove(powerUp);
+                        });
 
         // Check bullets hitting bricks
         final List<Projectile> bullets = new ArrayList<>(this.getBullets());
         bullets.forEach(projectile -> {
             this.getBricks().stream().filter(brick -> projectile.collidedWith(brick)).findAny().ifPresent(brick -> {
+                collisions.add(projectile);
                 this.bullets.remove(projectile);
                 brick.hit();
                 this.gameUpdateOnBrickCollision(brick);
@@ -84,17 +88,7 @@ public class AdvancedMode extends AbstractModel {
                 }
             });
         });
-    }
-
-    @Override
-    protected void gameUpdateOnBrickCollision(final Brick brick) {
-        if (brick.isDead()) {
-            // Randomly generate a power up after a brick destruction
-            final Optional<PowerUp> randPowerUP = this.generator.generateFrom(brick.getPosition());
-            if (randPowerUP.isPresent()) {
-                this.powerUpList.add(randPowerUP.get());
-            }
-        }
+        return collisions;
     }
 
     /**
@@ -131,14 +125,27 @@ public class AdvancedMode extends AbstractModel {
     public List<Projectile> getBullets() {
         return Collections.unmodifiableList(this.bullets);
     }
+
     /**
      * Remove a powerUp from the list.
      * 
      * @param powerUpType
      *            The type of powerup to remove
      */
+
     public void removePowerUp(final PowerUpEffect powerUpType) {
         this.activePowerUp.remove(powerUpType);
+    }
+
+    @Override
+    protected void gameUpdateOnBrickCollision(final Brick brick) {
+        if (brick.isDead()) {
+            // Randomly generate a power up after a brick destruction
+            final Optional<PowerUp> randPowerUP = this.generator.generateFrom(brick.getPosition());
+            if (randPowerUP.isPresent()) {
+                this.powerUpList.add(randPowerUP.get());
+            }
+        }
     }
 
     @Override
@@ -150,7 +157,6 @@ public class AdvancedMode extends AbstractModel {
     protected void gameUpdateOnWallCollision(final Wall wall) {
 
     }
-
 
     @Override
     protected GameObjectFactory makeFactory() {

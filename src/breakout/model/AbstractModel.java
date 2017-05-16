@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -23,7 +24,7 @@ import breakout.model.physics.GameObject;
  */
 public abstract class AbstractModel implements Model {
 
-    private static final int PLAYER_LIFE = 4;
+    private static final int PLAYER_LIFE = 3;
 
     // Level
     private BasicLevel currentLvl;
@@ -52,7 +53,7 @@ public abstract class AbstractModel implements Model {
      * @throws IllegalArgumentException
      *             if level list is empty
      */
-    public AbstractModel(final List<BasicLevel> lvlList) throws IllegalArgumentException {
+    protected AbstractModel(final List<BasicLevel> lvlList) throws IllegalArgumentException {
         if (!lvlList.isEmpty()) {
 
             // Level init
@@ -65,7 +66,6 @@ public abstract class AbstractModel implements Model {
             this.paddle = this.gameFactory.createPaddle();
             this.brickList = new ArrayList<>(this.currentLvl.getBricks());
             this.wallList = this.currentLvl.getWalls();
-
 
             // Player init
             this.score = 0;
@@ -114,13 +114,14 @@ public abstract class AbstractModel implements Model {
 
     private List<Brick> getBreakableBricks() {
         return this.brickList.stream()
-                .filter(brick -> !brick.getType().getStructure().equals(BrickStructure.UNBREAKABLE))
-                .collect(Collectors.toList());
+                             .filter(brick -> !brick.getType().getStructure().equals(BrickStructure.UNBREAKABLE))
+                             .collect(Collectors.toList());
     }
 
     /**
      * Update the objects in the given list.<br/>
-     * Then,after the update, removes from the list the objects according to the given predicate.
+     * Then,after the update, removes from the list the objects according to the
+     * given predicate.
      * 
      * @param list
      *            the list to be update
@@ -131,71 +132,92 @@ public abstract class AbstractModel implements Model {
      * @param <T>
      *            the type of the given objects
      */
-    // TODO consider removing this
     protected <T extends GameObject> void updateAndRemove(final List<T> list, final double time,
             final Predicate<T> toRemove) {
-        list.stream().forEach(o -> o.update(time));
+        list.stream().forEach(obj -> obj.update(time));
         list.removeIf(toRemove);
     }
 
     /**
      * {@inheritDoc}.
      */
-    public void checkCollisions() {
+    public List<GameObject> checkCollisions() {
+        final List<GameObject> collisions = new ArrayList<>();
+
         // check all the ball collisions
         this.ballList.stream().forEach(ball -> {
-            this.brickCollision(ball);
-            this.paddleCollision(ball);
-            this.wallCollision(ball);
+            collisions.addAll(this.brickCollision(ball));
+            collisions.addAll(this.paddleCollision(ball));
+            collisions.addAll(this.wallCollision(ball));
         });
+
+        return collisions;
     }
 
     /**
      * Check if a ball hits any of the remaining bricks. If a brick has been hit
-     * it updates the game and calls the abstract function
+     * it updates the game and calls the abstract method
      * {@link #gameUpdateOnBrickCollision()}.
      * 
      * @param ball
      *            the ball to check
      */
-    private void brickCollision(final Ball ball) {
-        this.brickList.stream().filter(brick -> ball.collidedWith(brick)).findFirst().ifPresent(brick -> {
-            brick.hit();
-            ball.bounce(brick);
-            this.gameUpdateOnBrickCollision(brick);
-            if (brick.isDead()) {
-                this.score += brick.getBrickValue() * this.ballList.size();
-            }
+    private List<Brick> brickCollision(final Ball ball) {
+        final List<Brick> collidedBricks = new ArrayList<>();
+        this.brickList.stream().filter(brick -> ball.collidedWith(brick)).forEach(brick -> {
+            collidedBricks.add(brick);
         });
+
+        if (!collidedBricks.isEmpty()) {
+            ball.bounce(collidedBricks);
+
+            //The ball can hit just one brick at a time
+            final Brick toHit = collidedBricks.get(0);
+            toHit.hit();
+            this.gameUpdateOnBrickCollision(toHit);
+            if (toHit.isDead()) {
+                this.score += toHit.getBrickValue() * this.ballList.size();
+            }
+        }
+        return collidedBricks;
     }
 
     /**
      * Check if a ball hits the paddle. If a collision happens it updates the
-     * game and calls the abstract function
+     * game and calls the abstract method
      * {@link #gameUpdateOnPaddleCollision()}.
      * 
      * @param ball
      *            the ball to check
      */
-    private void paddleCollision(final Ball ball) {
+    private List<Paddle> paddleCollision(final Ball ball) {
+        final List<Paddle> collidedPaddles = new ArrayList<>();
+
         if (ball.collidedWith(this.paddle)) {
-            ball.bounce(this.paddle);
+            collidedPaddles.add(this.paddle);
+            ball.bounce(collidedPaddles);
             this.gameUpdateOnPaddleCollision();
         }
+        return collidedPaddles;
     }
 
     /**
      * Check if a ball hits a wall. If a collision happens it updates the game
-     * and calls the abstract function {@link #gameUpdateOnWallCollision()}.
+     * and calls the abstract method {@link #gameUpdateOnWallCollision()}.
      * 
      * @param ball
      *            the ball to be check
      */
-    private void wallCollision(final Ball ball) {
-        this.wallList.stream().filter(w -> w.collidedWith(ball)).findFirst().ifPresent(w -> {
-            ball.bounce(w);
+    private List<Wall> wallCollision(final Ball ball) {
+        final List<Wall> collidedWalls = new ArrayList<>();
+        this.wallList.stream().filter(w -> w.collidedWith(ball)).forEach(w -> {
+            collidedWalls.add(w);
             this.gameUpdateOnWallCollision(w);
         });
+        if (!collidedWalls.isEmpty()) {
+            ball.bounce(collidedWalls);
+        }
+        return collidedWalls;
     }
 
     /**
@@ -223,6 +245,13 @@ public abstract class AbstractModel implements Model {
     protected abstract void gameUpdateOnWallCollision(final Wall wall);
 
     /**
+     * Defines the object to be created.
+     * 
+     * @return a game factory.
+     */
+    protected abstract GameObjectFactory makeFactory();
+
+    /**
      * Check if an object is fallen.<br/>
      * <b>note</b>: A "fallen" object is an object that is under the player's
      * paddle.
@@ -235,13 +264,6 @@ public abstract class AbstractModel implements Model {
     protected boolean checkFall(final GameObject obj) {
         return (obj.getPosition().getY() > this.paddle.getPosition().getY() + this.paddle.getHeight());
     }
-
-    /**
-     * Defines the object to be created.
-     * 
-     * @return a game factory.
-     */
-    protected abstract GameObjectFactory makeFactory();
 
     /**
      * Check if the game is over because of the player losing all his lives.
@@ -272,7 +294,7 @@ public abstract class AbstractModel implements Model {
         this.wallList = new ArrayList<>(lvl.getWalls());
         this.ballList = new ArrayList<>(Arrays.asList(this.gameFactory.createBall()));
         this.paddle = this.gameFactory.createPaddle();
-        //TODO other things when updating lvl
+        // TODO other things when updating lvl
     }
 
     /**

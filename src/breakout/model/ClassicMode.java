@@ -58,7 +58,7 @@ public class ClassicMode extends AbstractModel {
             this.sevenPointHit = true;
         }
     }
-
+   
     // TODO modify this; change the way to get the upper wall
     @Override
     protected void gameUpdateOnWallCollision(final Wall wall) {

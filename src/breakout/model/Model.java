@@ -7,6 +7,7 @@ import breakout.model.entities.Brick;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
 import breakout.model.levels.BasicLevel;
+import breakout.model.physics.GameObject;
 
 /**
  * The interface for a generic model. It defines the main methods to build the
@@ -83,8 +84,10 @@ public interface Model {
     /**
      * A function that check the collisions between the objects during the game.
      * 
+     * @return the list of collisions
+     * 
      */
-    void checkCollisions();
+    List<GameObject> checkCollisions();
 
     /**
      * @param level

@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import breakout.model.entities.Wall;
 import breakout.model.AdvancedFactory;
@@ -28,6 +30,7 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
 
     private String name;
     private int spawn;
+    private transient Image backgroundImage = null;
     private String imageName;
     private final Map<Pair<Integer, Integer>, Pair<BrickType, Colors>> listaBrick = new HashMap<>();
     private final transient Map<Wall, Colors> walls = new HashMap<>();
@@ -166,7 +169,10 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
 
     @Override
     public Image getBackgroundImage() {
-        return Images.BACKGROUNDS.getImage(this.imageName);
+        if (Objects.isNull(this.backgroundImage)) {
+            this.backgroundImage = Images.BACKGROUNDS.getBackgroundImage(this.imageName);
+        }
+        return this.backgroundImage;
     }
 
 }

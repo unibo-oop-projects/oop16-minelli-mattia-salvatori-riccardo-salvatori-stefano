@@ -6,7 +6,7 @@ import breakout.model.physics.GameObject;
 import breakout.model.physics.Vector2D;
 
 /**
- * An abstract class that defines a particular game object with position,
+ * An abstract class that defines generic game objects with position,
  * velocity and bounds in a 2D game space.
  * 
  */
@@ -23,7 +23,7 @@ public abstract class AbstractGameObject implements GameObject {
      * @param position
      *            a position specified by Cartesian coordinates (x , y)
      * @param velocity
-     *            a vector specified by his x and y component
+     *            a vector specified by a vector (x , y)
      * @param bounds
      *            a rectangular bounds that describes the area occupied by the
      *            object

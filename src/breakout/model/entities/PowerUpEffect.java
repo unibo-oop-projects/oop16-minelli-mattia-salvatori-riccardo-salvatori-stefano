@@ -4,10 +4,10 @@ import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import breakout.model.AdvancedFactory;
 import breakout.model.AdvancedMode;
 import breakout.model.BallBouncer;
 import breakout.model.GameStatus;
-import breakout.model.AdvancedFactory;
 
 //FIXME Powerup timer do not stop when the game is paused
 /**
@@ -15,7 +15,7 @@ import breakout.model.AdvancedFactory;
  */
 public enum PowerUpEffect implements PowerUpFunction {
 
-    // FIXME bug when applying long bar then short bar fast or viceversa
+
    /**
     * Makes the paddle longer.
     */
@@ -89,7 +89,8 @@ public enum PowerUpEffect implements PowerUpFunction {
                         m.bulletSpawn();
                     }
                 } else if (m.getGameStatus().equals(GameStatus.Dead)) {
-                    repetitions = 10;
+                    this.cancel();
+                    //repetitions = 10;
                 }
             }
         }, 0, 500);
