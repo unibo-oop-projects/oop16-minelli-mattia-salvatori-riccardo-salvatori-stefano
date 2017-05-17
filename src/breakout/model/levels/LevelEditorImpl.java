@@ -5,13 +5,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import breakout.model.entities.Wall;
 import breakout.model.AdvancedFactory;
 import breakout.model.entities.Brick;
 import breakout.model.entities.BrickType;
+import breakout.view.graphics.Backgrounds;
 import breakout.view.graphics.Colors;
 import javafx.scene.image.Image;
 import javafx.util.Pair;
@@ -29,17 +28,20 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
     private static final long serialVersionUID = -4909904128628244456L;
 
     private String name;
+    private transient Image image = null;
     private int spawn;
-    private transient Image backgroundImage = null;
-    private String imageName;
-    private final Map<Pair<Integer, Integer>, Pair<BrickType, Colors>> listaBrick = new HashMap<>();
-    private final transient Map<Wall, Colors> walls = new HashMap<>();
+    private Backgrounds imageName;
+    private Grid<Pair<BrickType, Colors>> listaBrick = new Grid<>(12, 20);
+    private transient Map<Wall, Colors> walls = new HashMap<>();
 
-    /**
-     * 
-     * @return the level grid
-     */
-    public Map<Pair<Integer, Integer>, Pair<BrickType, Colors>> getGrid() {
+    public LevelEditorImpl() {
+        this.walls = new HashMap<>();
+        this.addWall(new Wall(-1, 0, 1, 768), Colors.CLASSICGREY);
+        this.addWall(new Wall(1270, 0, 1, 768), Colors.CLASSICGREY);
+        this.addWall(new Wall(1, 0, 1270 - 2, 1), Colors.CLASSICGREY);
+    }
+
+    public Grid<Pair<BrickType, Colors>> getGrid() {
         return this.listaBrick;
     }
 
@@ -49,11 +51,8 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      * @param listaBrick
      *            the level you want to set
      */
-    public void setList(final Map<Pair<Integer, Integer>, Pair<BrickType, Colors>> listaBrick) {
-        this.listaBrick.clear();
-        listaBrick.forEach((k, v) -> {
-            this.addBrick(k, v.getKey(), v.getValue());
-        });
+    public void setList(final Grid<Pair<BrickType, Colors>> listaBrick) {
+        this.listaBrick = listaBrick;
     }
 
     /**
@@ -67,7 +66,7 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      *            the color
      */
     public void addBrick(final Pair<Integer, Integer> position, final BrickType b, final Colors c) {
-        this.listaBrick.put(position, new Pair<>(b, c));
+        this.listaBrick.add(position.getKey(), position.getValue(), new Pair<>(b, c));
     }
 
     /**
@@ -81,12 +80,12 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
     }
 
     /**
-     * Set the path of the background image in the level.
+     * Set the background of the level.
      * 
      * @param image
-     *            the path to background image
+     *            the background of the level
      */
-    public void setBackground(final String image) {
+    public void setBackground(final Backgrounds image) {
         this.imageName = image;
     }
 
@@ -95,7 +94,7 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      */
     public List<Pair<Brick, Colors>> getBricksWithColors() {
         final List<Pair<Brick, Colors>> toReturn = new ArrayList<>();
-        this.listaBrick.forEach((position, brick) -> toReturn
+        this.listaBrick.getPresent().forEach((position, brick) -> toReturn
                 .add(new Pair<>(AdvancedFactory.get().createBrick(brick.getKey(), position), brick.getValue())));
         return toReturn;
     }
@@ -105,7 +104,7 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      */
     public List<Brick> getBricks() {
         final List<Brick> toReturn = new ArrayList<>();
-        this.listaBrick.forEach(
+        this.listaBrick.getPresent().forEach(
                 (position, brick) -> toReturn.add(AdvancedFactory.get().createBrick(brick.getKey(), position)));
         return toReturn;
     }
@@ -114,6 +113,12 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      * {@inheritDoc}
      */
     public List<Wall> getWalls() {
+        if (this.walls == null) {
+            this.walls = new HashMap<>();
+            this.addWall(new Wall(-1, 0, 1, 768), Colors.CLASSICGREY);
+            this.addWall(new Wall(1270, 0, 1, 768), Colors.CLASSICGREY);
+            this.addWall(new Wall(1, 0, 1269, 1), Colors.CLASSICGREY);
+        }
         return new ArrayList<>(this.walls.keySet().stream().collect(Collectors.toList()));
     }
 
@@ -133,16 +138,14 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      * {@inheritDoc}
      */
     public List<Pair<Wall, Colors>> getWallsWithColors() {
-        return this.walls.keySet()
-                .stream()
-                .map(wall -> new Pair<>(wall, this.walls.get(wall)))
+        return this.walls.keySet().stream().map(wall -> new Pair<>(wall, this.walls.get(wall)))
                 .collect(Collectors.toList());
     }
 
     /**
      * {@inheritDoc}
      */
-    public String pathToBackgroundImage() {
+    public Backgrounds getBackground() {
         return this.imageName;
     }
 
@@ -169,10 +172,10 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
 
     @Override
     public Image getBackgroundImage() {
-        if (Objects.isNull(this.backgroundImage)) {
-            this.backgroundImage = Images.BACKGROUNDS.getBackgroundImage(this.imageName);
+        if (this.image == null) {
+            this.image = Images.BACKGROUNDS.getBackgroundImage(this.imageName);
         }
-        return this.backgroundImage;
+        return this.image;
     }
 
 }

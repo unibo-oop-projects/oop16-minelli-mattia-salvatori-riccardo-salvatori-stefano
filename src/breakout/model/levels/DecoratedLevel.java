@@ -4,6 +4,7 @@ import java.util.List;
 
 import breakout.model.entities.Brick;
 import breakout.model.entities.Wall;
+import breakout.view.graphics.Backgrounds;
 import breakout.view.graphics.Colors;
 import javafx.scene.image.Image;
 import javafx.util.Pair;
@@ -36,7 +37,8 @@ public interface DecoratedLevel extends BasicLevel {
     Image getBackgroundImage();
 
     /**
-     * @return the path to the background image
+     * @return the background of the level
      */
-    String pathToBackgroundImage();
+    Backgrounds getBackground();
+
 }
