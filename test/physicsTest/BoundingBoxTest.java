@@ -1,4 +1,6 @@
-package physicsTest;
+
+ package physicsTest;
+ 
 
 import static org.junit.Assert.assertSame;
 
@@ -7,9 +9,6 @@ import junit.framework.AssertionFailedError;
 
 public class BoundingBoxTest {
     
-    /**
-     * JUnit Test for general entities.
-     */
     public void boundingBoxTest() {
         MyBoundingBox b1 = new MyBoundingBox(0, 9, 7, 1);
         MyBoundingBox b2 = new MyBoundingBox(5, 0, 3, 10);

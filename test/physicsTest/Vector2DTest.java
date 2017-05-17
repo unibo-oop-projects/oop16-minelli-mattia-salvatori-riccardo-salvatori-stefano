@@ -1,6 +1,4 @@
-/**
- * 
- */
+
 package physicsTest;
 
 import junit.framework.*;
@@ -14,7 +12,7 @@ import breakout.model.physics.Vector2D;
 
 public class Vector2DTest {
 
-    final static double EPS = 0.00000001;//Epsilon for double testing precision
+    final static double EPS = 0.00000001;// Epsilon for double testing precision
 
     @Test
     public void test() {
@@ -32,7 +30,7 @@ public class Vector2DTest {
         v1.setMagnitude(0);
         assertEquals(v1.getX(), 0, EPS);
         assertEquals(v1.getY(), 0, EPS);
-        
+
         Vector2D v3 = Vector2D.valueOfPolar(Math.sqrt(2), 45);
         v3.setAngle(-v2.getAngle());
         System.out.println(v2);
