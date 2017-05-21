@@ -36,7 +36,7 @@ public final class ClassicGameScene extends AbstractGameScene {
     private static final double BRICK_HEIGHT = 25.5;
 
     // TODO ELIMINARE
-    private static final int BRICK_PER_ROW = 20;
+    private static final int BRICK_PER_ROW = 19;
     private static final int ROWS = 6;
     private static final int BRICK_WALL_OFFSET = 128;
 
@@ -105,7 +105,7 @@ public final class ClassicGameScene extends AbstractGameScene {
                     color = Colors.CLASSICGREEN;
                     type = BrickType.ONE_CLASSIC;
                     break;
-                case 5:
+                case (ROWS - 1):
                     color = Colors.CLASSICBLUE;
                     type = BrickType.ONE_CLASSIC;
                     break;
@@ -113,12 +113,10 @@ public final class ClassicGameScene extends AbstractGameScene {
                     color = Colors.CLASSICBLUE;
                     type = BrickType.ONE_CLASSIC;
                 }
-                new BrickImpl(
-                        type,
-                        new Point2D(j * BRICK_WIDTH + WALL_WIDTH, i * BRICK_HEIGHT + BRICK_WALL_OFFSET),
-                        BRICK_WIDTH,
-                        BRICK_HEIGHT);
-                classicLevel.addBrick(new Pair<>(j, i), type, color);
+                new BrickImpl(type,
+                        new Point2D((j + 1) * BRICK_WIDTH + WALL_WIDTH, (i + 3) * BRICK_HEIGHT + BRICK_WALL_OFFSET),
+                        BRICK_WIDTH, BRICK_HEIGHT);
+                classicLevel.addBrick(new Pair<>(i + 3, j + 1), type, color);
             }
         }
         classicLevel.addWall(new Wall(0, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);

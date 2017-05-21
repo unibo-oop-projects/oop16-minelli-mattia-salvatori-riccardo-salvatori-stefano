@@ -17,12 +17,13 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 /**
- * A dialog that shows up when the user click on the menu button during advanced
- * mode.
+ * A dialog that shows up when the user click on the menu button.
  */
 public class MenuDialog {
 
     private static final Font TEXT_FONT = Fonts.ADVANCED_FONT.get(30);
+    private static final double WIDTH_RATIO = 0.5;
+    private static final double HEIGHT_RATIO = 0.2;
 
     private final Alert alert;
 
@@ -31,16 +32,14 @@ public class MenuDialog {
      *            The stage where the dia log is called
      */
     public MenuDialog(final Stage mainStage) {
-        this.alert = new Alert(
-                AlertType.NONE,
+        this.alert = new Alert(AlertType.NONE,
                 "If you press Exit you will go back to main menu. \n"
                         + "Are you sure you want to lose your progress?\n",
-                new ButtonType("Exit", ButtonData.OK_DONE),
-                new ButtonType("Cancel", ButtonData.CANCEL_CLOSE));
+                new ButtonType("Exit", ButtonData.OK_DONE), new ButtonType("Cancel", ButtonData.CANCEL_CLOSE));
         this.alert.setHeaderText(null);
         this.alert.setGraphic(null);
-        this.alert.getDialogPane().setPrefWidth(mainStage.getWidth() / 2);
-        this.alert.getDialogPane().setPrefHeight(mainStage.getWidth() / 5);
+        this.alert.getDialogPane().setPrefWidth(mainStage.getWidth() * WIDTH_RATIO);
+        this.alert.getDialogPane().setPrefHeight(mainStage.getWidth() * HEIGHT_RATIO);
         this.alert.initStyle(StageStyle.UNDECORATED);
         this.alert.getDialogPane().getStylesheets().clear();
         this.alert.getDialogPane().getStylesheets().add("stylesheet.css");

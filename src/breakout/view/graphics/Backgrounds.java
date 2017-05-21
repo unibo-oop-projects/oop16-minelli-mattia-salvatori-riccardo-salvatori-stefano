@@ -2,7 +2,6 @@ package breakout.view.graphics;
 
 /**
  * Enum for available backgrounds.
- *
  */
 public enum Backgrounds {
 

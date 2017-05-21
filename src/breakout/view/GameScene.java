@@ -2,7 +2,6 @@ package breakout.view;
 
 import java.util.List;
 
-import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 
@@ -11,11 +10,6 @@ import javafx.scene.input.KeyCode;
  * implements.
  */
 public interface GameScene {
-
-    /**
-     * @return the Canvas of the current game screen
-     */
-    Canvas getCanvas();
 
     /**
      * Draw an image in the screen.

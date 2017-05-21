@@ -12,9 +12,9 @@ import breakout.model.entities.Brick;
 import breakout.model.entities.BrickType;
 import breakout.view.graphics.Backgrounds;
 import breakout.view.graphics.Colors;
+import breakout.view.graphics.Images;
 import javafx.scene.image.Image;
 import javafx.util.Pair;
-import breakout.view.graphics.Images;
 
 /**
  * Implementation of a decorated level.
@@ -28,7 +28,7 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
     private static final long serialVersionUID = -4909904128628244456L;
 
     private String name;
-    private transient Image image = null;
+    private transient Image image;
     private int spawn;
     private Backgrounds imageName;
     private Grid<Pair<BrickType, Colors>> listaBrick = new Grid<>(12, 20);
@@ -94,8 +94,8 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      */
     public List<Pair<Brick, Colors>> getBricksWithColors() {
         final List<Pair<Brick, Colors>> toReturn = new ArrayList<>();
-        this.listaBrick.getPresent().forEach((position, brick) -> toReturn
-                .add(new Pair<>(AdvancedFactory.get().createBrick(brick.getKey(), position), brick.getValue())));
+        this.listaBrick.getPresent().forEach((position, brick) -> toReturn.add(
+                new Pair<>(AdvancedFactory.get().createBrick(brick.getKey(), position), brick.getValue())));
         return toReturn;
     }
 
@@ -139,7 +139,7 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
      */
     public List<Pair<Wall, Colors>> getWallsWithColors() {
         return this.walls.keySet().stream().map(wall -> new Pair<>(wall, this.walls.get(wall)))
-                .collect(Collectors.toList());
+                         .collect(Collectors.toList());
     }
 
     /**
@@ -173,7 +173,7 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
     @Override
     public Image getBackgroundImage() {
         if (this.image == null) {
-            this.image = Images.BACKGROUNDS.getBackgroundImage(this.imageName);
+            this.image = Images.getImages().getBackgroundImage(this.imageName);
         }
         return this.image;
     }

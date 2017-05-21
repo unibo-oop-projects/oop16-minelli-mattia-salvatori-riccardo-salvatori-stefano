@@ -1,7 +1,7 @@
 
-package physicsTest;
+package test.physics;
 
-import junit.framework.*;
+
 
 import static org.junit.Assert.*;
 
@@ -10,15 +10,22 @@ import org.junit.Test;
 
 import breakout.model.physics.Vector2D;
 
+/**
+ * Vector2D test.
+ *
+ */
 public class Vector2DTest {
 
-    final static double EPS = 0.00000001;// Epsilon for double testing precision
+    private static final double EPS = 0.00000001; // Epsilon for double testing precision
 
+    /**
+     * Test.
+     */
     @Test
     public void test() {
-        Vector2D zero = Vector2D.ZERO;
-        Vector2D v1 = Vector2D.valueOfCartesian(1, 1);
-        Vector2D v2 = Vector2D.valueOfPolar(Math.sqrt(2), 45);
+        final Vector2D zero = Vector2D.ZERO;
+        final Vector2D v1 = Vector2D.valueOfCartesian(1, 1);
+        final Vector2D v2 = Vector2D.valueOfPolar(Math.sqrt(2), 45);
 
         assertSame(zero, Vector2D.valueOfCartesian(0, 0));
         assertSame(zero, Vector2D.valueOfPolar(0, 0));
@@ -31,7 +38,7 @@ public class Vector2DTest {
         assertEquals(v1.getX(), 0, EPS);
         assertEquals(v1.getY(), 0, EPS);
 
-        Vector2D v3 = Vector2D.valueOfPolar(Math.sqrt(2), 45);
+        final Vector2D v3 = Vector2D.valueOfPolar(Math.sqrt(2), 45);
         v3.setAngle(-v2.getAngle());
         System.out.println(v2);
         System.out.println(v3);

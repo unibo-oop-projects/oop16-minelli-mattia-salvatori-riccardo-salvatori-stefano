@@ -2,15 +2,8 @@ package breakout.view;
 
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Iterator;
-import java.util.Random;
-
-import breakout.controller.AdvancedGameLoop;
-import breakout.model.entities.BrickType;
-import breakout.model.entities.Wall;
-import breakout.model.levels.LevelEditorImpl;
-import breakout.view.graphics.Colors;
+import breakout.controller.Controller;
 import breakout.view.graphics.GraphicStyle;
 import breakout.view.utils.CustomButton;
 import breakout.view.utils.ViewUtils;
@@ -25,7 +18,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.StrokeType;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import javafx.util.Pair;
 
 /**
  * The main Scene for the advance mode game.
@@ -34,12 +26,8 @@ public final class AdvancedGameScene extends AbstractGameScene {
 
     private static final double FONT_SIZE = 90;
     private static final double LIFE_SIZE = 25;
-    private static final Image LIFE = new Image(
-            ViewUtils.getPath("/Images/Balls/Ball_RED.png"),
-            LIFE_SIZE,
-            LIFE_SIZE,
-            false,
-            false);
+    private static final Image LIFE = new Image(ViewUtils.getPath("/Images/Balls/Ball_RED.png"), LIFE_SIZE, LIFE_SIZE,
+            false, false);
     private static final double POWERUP_SIZE = 18;
 
     private static final double MENU_BUTTON_SIZE = 46;
@@ -48,10 +36,6 @@ public final class AdvancedGameScene extends AbstractGameScene {
     private static final double LEVEL_COLUMN_WIDTH = 0;
     private static final double MENU_COLUMN_WIDTH = 40;
     private static final int PAUSE_TEXT_TIME = 1500;
-
-    // TODO non devono essere qui
-    private static final double WALL_WIDTH = 1;
-    private static final double WALL_HEIGHT = 700;
 
     private static final int LIFE_PER_ROW = 8;
     private static final int MAX_LIFE_ROWS = 2;
@@ -64,9 +48,6 @@ public final class AdvancedGameScene extends AbstractGameScene {
     private final Text levelName = new Text();
     private final Rectangle c = new Rectangle(MENU_BUTTON_SIZE, MENU_BUTTON_SIZE);
     private final CustomButton backMenu = new CustomButton(c, "");
-    // MEMO non vanno qui, sono solo per test
-    private final LevelEditorImpl classicLevel = new LevelEditorImpl();
-    private final LevelEditorImpl classicLevel2 = new LevelEditorImpl();
 
     /**
      * @param style
@@ -87,7 +68,7 @@ public final class AdvancedGameScene extends AbstractGameScene {
                 new Image(ViewUtils.getPath("/Images/Menu_Button.png"), c.getWidth(), c.getHeight(), true, true));
         this.backMenu.setShapeStroke(StrokeType.OUTSIDE, 2, Color.WHITE);
         this.backMenu.setOnMouseClicked(e -> {
-            if (AdvancedGameLoop.getCurrentGameLoop().isRunning()) {
+            if (Controller.get().gameIsRunning()) {
                 this.pause();
             }
             final MenuDialog dialog = new MenuDialog(this.mainStage);
@@ -116,13 +97,9 @@ public final class AdvancedGameScene extends AbstractGameScene {
         backMenuWidth.setHalignment(HPos.RIGHT);
         this.getStatsContainer().getColumnConstraints().addAll(scoreWidth, lifeWidth, levelWidth, backMenuWidth);
         this.getStatsContainer().setStyle(style.statsContainerStyle());
-        this.createLevel1();
-        this.createLevel2();
-        //final AdvancedMode model = new AdvancedMode(Arrays.asList(this.classicLevel2, this.classicLevel));
-        final AdvancedGameLoop gameloop = new AdvancedGameLoop(
-                this,
-                Arrays.asList(this.classicLevel, this.classicLevel));
-        gameloop.start();
+        // final AdvancedMode model = new
+        // AdvancedMode(Arrays.asList(this.classicLevel2, this.classicLevel));
+        Controller.get().startAdvancedGame(this);
     }
 
     /**
@@ -170,9 +147,9 @@ public final class AdvancedGameScene extends AbstractGameScene {
      * {@inheritDoc}
      */
     public void pause() {
-        if (AdvancedGameLoop.getCurrentGameLoop().isRunning()) {
+        if (Controller.get().gameIsRunning()) {
             this.showText("PAUSE", PAUSE_TEXT_TIME);
-            AdvancedGameLoop.getCurrentGameLoop().stop();
+            Controller.get().pause();
         } else {
             this.unPause();
         }
@@ -183,14 +160,14 @@ public final class AdvancedGameScene extends AbstractGameScene {
      */
     public void unPause() {
         this.showText("RESUMED", PAUSE_TEXT_TIME / 2);
-        AdvancedGameLoop.getCurrentGameLoop().start();
+        Controller.get().resume();
     }
 
     /**
      * Creates a new dialog box where the player can save his score.
      */
     public void gameFinished() {
-        AdvancedGameLoop.getCurrentGameLoop().stop();
+        Controller.get().pause();
         final EndGameDialog endGame = new EndGameDialog(this.score.getText());
         endGame.showAndWait().ifPresent(name -> {
             if (!name.equals("")) {
@@ -203,71 +180,6 @@ public final class AdvancedGameScene extends AbstractGameScene {
             }
         });
         this.mainStage.setScene(new MainMenu(this.mainStage));
-    }
-
-    // TODO eliminare quando sarà finito l'editor
-    private void createLevel1() {
-        // Crea un primo livello con colori random
-        for (int i = 0; i < 6; i++) {
-            Colors color = null;
-            for (int j = 0; j < 20; j++) {
-                color = (Colors) Colors.ADVANCED_HARD.toArray()[new Random().nextInt(Colors.ADVANCED_HARD.size())];
-                final Integer random = new Random().nextInt(5);
-                this.classicLevel.addBrick(new Pair<>(j, i),
-                        (random != 1) ? BrickType.SIMPLE_ADVANCED : BrickType.HARD_ADVANCED, color);
-            }
-        }
-        this.classicLevel.addWall(new Wall(-1, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
-        this.classicLevel.addWall(new Wall(this.getWidth(), 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
-        this.classicLevel.addWall(new Wall(WALL_WIDTH, 0, this.getWidth() - WALL_WIDTH, 1), Colors.CLASSICGREY);
-        this.classicLevel.setBackground("future");
-        this.classicLevel.setName("Level1");
-
-    }
-
-    // TODO eliminare quando sarà finito l'editor
-    private void createLevel2() {
-        // Crea un secondo livello con un colore per riga e qualche blocco
-        // indistruttibile
-        for (int i = 0; i < 6; i++) {
-            Colors color = null;
-            for (int j = 0; j < 20; j++) {
-                switch (i) {
-                case 0:
-                    color = Colors.BLACK;
-                    break;
-                case 1:
-                    color = Colors.BLUE;
-                    break;
-                case 2:
-                    color = Colors.GREEN;
-                    break;
-                case 3:
-                    color = Colors.OLIVEGREEN;
-                    break;
-                case 4:
-                    color = Colors.LIGHTYELLOW;
-                    break;
-                case 5:
-                    color = Colors.DARKBLUE;
-                    break;
-                default:
-                    color = Colors.PINK;
-                    break;
-                }
-                final Integer random = new Random().nextInt(5);
-                this.classicLevel2.addBrick(new Pair<>(j, i),
-                        (random != 1) ? BrickType.SIMPLE_ADVANCED : BrickType.UNBREAKABLE_ADVANCED,
-                        (random != 1) ? color : Colors.SILVER);
-            }
-        }
-
-        this.classicLevel2.addWall(new Wall(-1, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
-        this.classicLevel2.addWall(new Wall(this.getWidth(), 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
-        this.classicLevel2.addWall(new Wall(WALL_WIDTH, 0, this.getWidth() - WALL_WIDTH, 1), Colors.CLASSICGREY);
-        this.classicLevel2.setBackground("galaxy");
-        this.classicLevel2.setName("Level2");
-
     }
 
     private void generateInvisibleLives() {

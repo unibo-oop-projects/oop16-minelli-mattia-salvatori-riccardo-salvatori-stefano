@@ -10,7 +10,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 
 /**
- * A node that allows you to choose objects with arrows.
+ * A node that allows you to choose objects with arrows with a cyclic behaviour.
+ * Arrows are two images that pass in the constructor.
  * 
  * @param <T>
  *            the class of the node to switch
@@ -100,38 +101,33 @@ public final class SwitchBox<T extends Node> extends Group {
     }
 
     /**
-     * Switch the current item with the next one in the list. (This method
-     * should be called only to override setOnMousePressed of
-     * {@link #rightArrow})
-     * 
-     * @return true if the list has another item to show, false otherwise
+     * Switch the current item with the next one in the list. If there isn't it
+     * starts from the beginning. (This method is used by default when the
+     * {@link #rightArrow} is pressed so it should be called only to override
+     * setOnMousePressed of {@link #rightArrow})
      */
-    public boolean showNextItem() {
-        final int nextIndex = this.toSwitch.indexOf(current) + 1;
-        if (nextIndex < this.toSwitch.size()) {
-            this.box.getChildren().replaceAll(n -> n.equals(current) ? this.toSwitch.get(nextIndex) : n);
-            current = this.toSwitch.get(nextIndex);
-            return true;
-        } else {
-            return false;
-        }
+    public void showNextItem() {
+        final int nextIndex = this.toSwitch.indexOf(current) + 1 < this.toSwitch.size()
+                ? this.toSwitch.indexOf(current) + 1
+                : 0;
+        this.box.getChildren().replaceAll(n -> n.equals(current) ? this.toSwitch.get(nextIndex) : n);
+        current = this.toSwitch.get(nextIndex);
+
     }
 
     /**
-     * Switch the current value with the next one. (This method should be called
-     * only to override setOnMousePressed of {@link #leftArrow})
-     * 
-     * @return true if the list has a previous item to show, false otherwise
+     * Switch the current item with the previous one in the list. If there isn't
+     * it goes to the last one.. (This method is used by default when the
+     * {@link #leftArrow} is pressed so it should be called only to override
+     * setOnMousePressed of {@link #lefttArrow})
      */
-    public boolean showPreviousItem() {
-        final int nextIndex = this.toSwitch.indexOf(current) - 1;
-        if (nextIndex >= 0) {
-            this.box.getChildren().replaceAll(n -> n.equals(current) ? this.toSwitch.get(nextIndex) : n);
-            current = this.toSwitch.get(nextIndex);
-            return true;
-        } else {
-            return false;
-        }
+    public void showPreviousItem() {
+        final int nextIndex = this.toSwitch.indexOf(current) - 1 >= 0
+                ? this.toSwitch.indexOf(current) - 1
+                : this.toSwitch.size() - 1;
+        this.box.getChildren().replaceAll(n -> n.equals(current) ? this.toSwitch.get(nextIndex) : n);
+        current = this.toSwitch.get(nextIndex);
+
     }
 
 }

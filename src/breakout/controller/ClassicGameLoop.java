@@ -1,19 +1,18 @@
 package breakout.controller;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
+import java.util.HashMap;
+import java.util.Map;
 import breakout.model.ClassicMode;
-import breakout.model.GameStatus;
+import breakout.model.Model;
 import breakout.model.entities.Brick;
-import breakout.view.GameScene;
+import breakout.model.levels.DecoratedLevel;
+import breakout.view.ClassicGameScene;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.Images;
-import breakout.view.utils.ViewUtils;
+import breakout.view.graphics.Images.ColoredEntities;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.scene.image.Image;
-import javafx.util.Pair;
 
 /**
  * 
@@ -24,49 +23,50 @@ public class ClassicGameLoop extends AnimationTimer {
     private static ClassicGameLoop gameloop;
     private static final float TIME_STEP = 0.01667f;
 
-    private final GameScene gameScene;
+    private final ClassicGameScene gameScene;
     private final ClassicMode model;
     private float lastTime;
     private float accumulatedTime;
     private boolean running = true;
-    private final List<Pair<Brick, Image>> bricks;
-    private final Image ball = Images.BALL.getImage(Colors.CLASSICRED);
-    private final Image paddle = Images.PADDLE.getImage(Colors.CLASSICRED);
-    private final Image wall = Images.SIMPLE_BRICK.getImage(Colors.CLASSICGREY);
+    private final Map<Brick, Image> bricks = new HashMap<>();
+    private final Image ball = Images.getImages().getColoredImage(ColoredEntities.BALLS, Colors.CLASSICRED);
+    private final Image paddle = Images.getImages().getColoredImage(ColoredEntities.PADDLES, Colors.CLASSICRED);
+    private final Image wall = Images.getImages().getColoredImage(ColoredEntities.SIMPLE_BRICKS, Colors.CLASSICGREY);
 
     /**
-     * Classic Game Loop.
-     * @param model
-     *          the model of the game
+     * 
      * @param gameScene
-     *          scene of the view
+     *            the scene where the loop has to run
+     * @param level
+     *            the level
      */
-    public ClassicGameLoop(final ClassicMode model, final GameScene gameScene) {
+    public ClassicGameLoop(final ClassicGameScene gameScene, final DecoratedLevel level) {
         super();
-        this.model = model;
+        this.model = Model.createClassicGame(level);
         this.lastTime = 0;
         this.gameScene = gameScene;
         gameloop = this;
-        this.bricks = model.getCurrentLevel().getBricksWithColors()
-                                             .stream()
-                                             .map(p -> new Pair<>(p.getKey(), Images.SIMPLE_BRICK.getImage(p.getValue())))
-                                             .collect(Collectors.toList());
+        level.getBricksWithColors().forEach(pair -> {
+            final Brick brick = pair.getKey();
+            final Colors color = pair.getValue();
+            bricks.put(brick, Images.getImages().getColoredImage(ColoredEntities.SIMPLE_BRICKS, color));
+        });
     }
 
     /**
      * @param now
-     *          current time
+     *            current time
      */
     public void handle(final long now) {
         if (!this.gameScene.getInputs().isEmpty()) {
             switch (this.gameScene.getInputs().get(0)) {
             case RIGHT:
                 this.model.getPaddle().moveRight();
-                this.model.setGameStatus(GameStatus.Running);
+                this.model.start();
                 break;
             case LEFT:
                 this.model.getPaddle().moveLeft();
-                this.model.setGameStatus(GameStatus.Running);
+                this.model.start();
                 break;
             case ESCAPE:
                 if (this.running) {
@@ -97,42 +97,23 @@ public class ClassicGameLoop extends AnimationTimer {
 
         final Thread render = new Thread() {
             public void run() {
-                gameScene.getCanvas().getGraphicsContext2D().clearRect(0, 0,
-                        gameScene.getCanvas().getScene().getWidth(), gameScene.getCanvas().getScene().getHeight());
+                gameScene.clearCanvas(null);
 
-                gameScene.getCanvas().getGraphicsContext2D().setFill(Colors.CLASSICRED.get());
-                gameScene.getCanvas().getGraphicsContext2D().fillRect(ViewUtils.widthScaledToScreen(0.9514),
-                        ViewUtils.heightScaledToScreen(0.835), ViewUtils.widthScaledToScreen(0.0486),
-                        ViewUtils.heightScaledToScreen(0.0333));
-                gameScene.getCanvas().getGraphicsContext2D().setFill(Colors.CLASSICLIGHTBLUE.get());
-                gameScene.getCanvas().getGraphicsContext2D().fillRect(0, ViewUtils.heightScaledToScreen(0.835),
-                        ViewUtils.widthScaledToScreen(0.0486), ViewUtils.heightScaledToScreen(0.0333));
-                model.getBricks()
-                        .forEach(b -> gameScene.getCanvas().getGraphicsContext2D().drawImage(
-                                bricks.stream().filter(p -> p.getKey().equals(b)).map(p -> p.getValue()).findAny()
-                                        .get(),
-                                b.getPosition().getX(), b.getPosition().getY(), b.getBounds().getWidth(),
-                                b.getBounds().getHeight()));
-                model.getBalls()
-                        .forEach(b -> gameScene.getCanvas().getGraphicsContext2D().drawImage(ball,
-                                b.getPosition().getX(), b.getPosition().getY(), b.getBounds().getWidth(),
-                                b.getBounds().getHeight()));
-                gameScene.getCanvas().getGraphicsContext2D().drawImage(paddle, model.getPaddle().getPosition().getX(),
-                        model.getPaddle().getPosition().getY(), model.getPaddle().getBounds().getWidth(),
-                        model.getPaddle().getBounds().getHeight());
-                model.getWalls()
-                        .forEach(w -> gameScene.getCanvas().getGraphicsContext2D().drawImage(wall,
-                                w.getPosition().getX(), w.getPosition().getY(), w.getBounds().getWidth(),
-                                w.getBounds().getHeight()));
+                // Draw all bricks still present in the level
+                model.getBricks().forEach(b -> {
+                    if (bricks.containsKey(b)) {
+                        final Image toDraw = bricks.get(b);
+                        gameScene.draw(toDraw, b.getPosition().getX(), b.getPosition().getY(), b.getBounds().getWidth(),
+                                b.getBounds().getHeight());
+                    }
+                });
+                model.getBalls().forEach(b -> gameScene.draw(ball, b.getPosition().getX(), b.getPosition().getY(),
+                        b.getBounds().getWidth(), b.getBounds().getHeight()));
+                gameScene.draw(paddle, model.getPaddle().getPosition().getX(), model.getPaddle().getPosition().getY(),
+                        model.getPaddle().getBounds().getWidth(), model.getPaddle().getBounds().getHeight());
+                model.getWalls().forEach(w -> gameScene.draw(wall, w.getPosition().getX(), w.getPosition().getY(),
+                        w.getBounds().getWidth(), w.getBounds().getHeight()));
 
-                // gameScene.draw(model.getBalls());
-
-                // gameScene.draw(model.getBricks());
-                /*
-                 * gameScene.draw(model.getWalls());
-                 * 
-                 * gameScene.draw(Arrays.asList(model.getBar()));
-                 */
                 gameScene.updateScore(model.getScore());
                 gameScene.updateLife(model.getLife());
                 gameScene.updateLevel("1");
@@ -143,8 +124,7 @@ public class ClassicGameLoop extends AnimationTimer {
 
     /**
      * 
-     * @return
-     *          true if the loop is running
+     * @return true if the loop is running
      */
     public boolean isRunning() {
         return this.running;
@@ -166,10 +146,9 @@ public class ClassicGameLoop extends AnimationTimer {
 
     /**
      * 
-     * @return
-     *          This gameloop
+     * @return This gameloop
      */
-    public static ClassicGameLoop getCurrentGameLoop(){
+    public static ClassicGameLoop getCurrentGameLoop() {
         return gameloop;
     }
 

@@ -15,7 +15,7 @@ import java.util.List;
 import breakout.model.levels.DecoratedLevel;
 import breakout.model.levels.LevelEditorImpl;
 
-public class LevelManager {
+public final class LevelManager {
 
     private static final String LEVELS_DIR = System.getProperty("user.home") + File.separator + ".breakout";
     private final File dir = new File(LEVELS_DIR);

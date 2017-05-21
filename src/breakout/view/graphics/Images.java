@@ -1,127 +1,186 @@
 package breakout.view.graphics;
 
+import java.util.Arrays;
 import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 import breakout.model.entities.PowerUpEffect;
 import breakout.view.utils.ViewUtils;
 import javafx.scene.image.Image;
 
 /**
- * Enum for game objects images in the game.
+ * A container for game images. This class imports all images when is loaded.
  *
  */
-public enum Images {
+public final class Images {
+    private static Images singleton;
+    private static final String STANDARD_IMAGE_EXTENSION = ".png";
+    private static final String BACKGROUND_IMAGE_EXTENSION = ".jpg";
+    private static final String BACKGROUNDS_PATH = "/Images/Backgrounds/";
+    private static final String POWERUP_PATH = "/Images/PowerUps/";
+
+    private final Map<Backgrounds, Image> backgroundsImages = new HashMap<>();
+    private final Map<PowerUpEffect, Image> powerUpsImages = new HashMap<>();
+    private final Map<ColoredEntities, Map<Colors, List<Image>>> coloredImages = new HashMap<>();
 
     /**
-     * Simple Bricks images.
+     * Enum of entities that can have different colors.
      */
-    SIMPLE_BRICKS("/Images/Bricks/Simple/Brick"),
+    public enum ColoredEntities {
 
-    /**
-     * Hard Bricks images.
-     */
-    HARD_BRICKS("/Images/Bricks/Hard/Hard"),
+        /**
+         * Simple Bricks images.
+         */
+        SIMPLE_BRICKS("/Images/Bricks/Simple/Brick", STANDARD_IMAGE_EXTENSION),
 
-    /**
-     * Unbreakable Bricks images.
-     */
-    UNBREAKABLE_BRICKS("/Images/Bricks/Unbreakable/Unbreakable"),
+        /**
+         * Hard Bricks images.
+         */
+        HARD_BRICKS("/Images/Bricks/Hard/Hard", STANDARD_IMAGE_EXTENSION),
 
-    /**
-     * Paddles images.
-     */
-    PADDLES("/Images/Paddles/Paddle"),
+        /**
+         * Unbreakable Bricks images.
+         */
+        UNBREAKABLE_BRICKS("/Images/Bricks/Unbreakable/Unbreakable", STANDARD_IMAGE_EXTENSION),
 
-    /**
-     * Balls images.
-     */
-    BALLS("/Images/Balls/Ball"),
+        /**
+         * Paddles images.
+         */
+        PADDLES("/Images/Paddles/Paddle", STANDARD_IMAGE_EXTENSION),
 
-    /**
-     * Power Ups images.
-     */
-    POWER_UPS("/Images/PowerUps/"),
+        /**
+         * Balls images.
+         */
+        BALLS("/Images/Balls/Ball", STANDARD_IMAGE_EXTENSION);
 
-    /**
-     * Backgrounds.
-     */
-    BACKGROUNDS("/Images/Backgrounds/");
+        /**
+         * Set of colored enetities that can be damaged.
+         */
+        private static final EnumSet<ColoredEntities> DAMAGEABLE = EnumSet.of(HARD_BRICKS);
+        private final String path;
+        private final String imageExtension;
 
-    private static final EnumSet<Images> DAMAGEABLE = EnumSet.of(HARD_BRICKS);
-    private static final EnumSet<Images> STANDARD = EnumSet.of(SIMPLE_BRICKS, UNBREAKABLE_BRICKS, PADDLES, BALLS);
-    private static final EnumSet<Images> BACKGROUND = EnumSet.of(BACKGROUNDS);
-    private final String pathToImage;
+        ColoredEntities(final String path, final String imageFormat) {
+            this.path = path;
+            this.imageExtension = imageFormat;
+        }
 
-    Images(final String pathToImage) {
-        this.pathToImage = pathToImage;
+        /**
+         * @return the path to the folder where the images are stored
+         */
+        private String getPath() {
+            return this.path;
+        }
+
+        /**
+         * 
+         * @return the format of the image
+         */
+        private String getExtension() {
+            return this.imageExtension;
+        }
+
+    }
+
+    private Images() {
+        // Load all background Images
+        Arrays.asList(Backgrounds.values()).forEach(background -> backgroundsImages.put(background,
+                new Image(ViewUtils.getPath(BACKGROUNDS_PATH + background.getName() + BACKGROUND_IMAGE_EXTENSION))));
+
+        // Load all powerUp Images
+        Arrays.asList(PowerUpEffect.values()).forEach(powerUp -> powerUpsImages.put(powerUp,
+                new Image(ViewUtils.getPath(POWERUP_PATH + powerUp.name() + STANDARD_IMAGE_EXTENSION))));
     }
 
     /**
+     * @param entity
+     *            the entity you want the image
+     * @param color
+     *            the color of the image
+     * @return the image of the entity with the given color
+     */
+    public Image getColoredImage(final ColoredEntities entity, final Colors color) {
+        if (this.coloredImages.containsKey(entity) && this.coloredImages.get(entity).containsKey(color)) {
+            return this.coloredImages.get(entity).get(color).get(0);
+        } else {
+            this.loadImages(entity, color);
+        }
+        return coloredImages.get(entity).get(color).get(0);
+
+    }
+
+    /**
+     * @param entity
+     *            the entity you want the image
+     * @param color
+     *            the color of the image
+     * @param damage
+     *            the damage you want to applay to the image
+     * @return the image of the entity with the given color
+     */
+    public Image getColoredImageWithDamage(final ColoredEntities entity, final Colors color, final int damage) {
+        if (this.coloredImages.containsKey(entity) && this.coloredImages.get(entity).containsKey(color)) {
+            return this.coloredImages.get(entity).get(color).get(damage);
+        } else {
+            this.loadImages(entity, color);
+        }
+        return coloredImages.get(entity).get(color).get(damage);
+
+    }
+
+    /**
+     * 
      * @param background
-     *            the background
-     * @return the image of the object
+     *            the background you want the image
+     * @return the image of the background in input
      */
     public Image getBackgroundImage(final Backgrounds background) {
-        if (BACKGROUND.contains(this)) {
-            return new Image(ViewUtils.getPath(this.pathToImage + background.getName() + ".jpg"));
-        } else {
-            throw new IllegalStateException("The image you want is not a background image");
-        }
-    }
-
-    /**
-     * @param name
-     *            the background
-     * @return the image of the object
-     */
-    public Image getBackgroundImage(final String name) {
-        if (BACKGROUND.contains(this)) {
-            return new Image(ViewUtils.getPath(this.pathToImage + name + ".jpg"));
-        } else {
-            throw new IllegalStateException("The image you want is not a background image");
-        }
-    }
-
-    /**
-     * @param color
-     *            The color of the image
-     * @return the image of the object
-     */
-    public Image getImage(final Colors color) {
-        if (STANDARD.contains(this)) {
-            return new Image(ViewUtils.getPath(this.pathToImage + "_" + color.name() + ".png"));
-        } else {
-            throw new IllegalStateException("The image you want is not a standard image");
-        }
+        return backgroundsImages.get(background);
     }
 
     /**
      * 
      * @param powerUp
-     *            The power up you want the image.
-     * @return The image of the power up
+     *            the powerUp you want the image
+     * @return the image of the powerUp in input
      */
-    public Image getImage(final PowerUpEffect powerUp) {
-        if (this.equals(POWER_UPS)) {
-            return new Image(ViewUtils.getPath(this.pathToImage + powerUp.name() + ".png"));
-        } else {
-            throw new IllegalStateException("The image you want is not a powerUp");
-        }
+    public Image getPowerUpImage(final PowerUpEffect powerUp) {
+        return powerUpsImages.get(powerUp);
     }
 
     /**
-     * @param color
-     *            The color of the image
-     * @param damage
-     *            A number that rapresent the damage to "apply" to the image
-     * @return The image of the object
+     * @return the instance of the singleton
      */
-    public Image getDamagedImage(final Colors color, final int damage) {
-        if (DAMAGEABLE.contains(this)) {
-            return new Image(ViewUtils.getPath(this.pathToImage + damage + "_" + color.name() + ".png"));
-        } else {
-            throw new IllegalStateException("The image isn't damageable");
+    public static Images getImages() {
+        if (Objects.isNull(singleton)) {
+            singleton = new Images();
         }
+        return singleton;
+    }
+
+    private void loadImages(final ColoredEntities entity, final Colors color) {
+        final Map<Colors, List<Image>> colorsImageMap = new HashMap<>();
+        // It can be that the entity is damageable.
+        // By default this method returns the image with 0 damage but loads
+        // also the other damaged images.
+        if (ColoredEntities.DAMAGEABLE.contains(entity)) {
+            final Image loadImage0 = new Image(
+                    ViewUtils.getPath(entity.getPath() + "0_" + color.name() + entity.getExtension()));
+            final Image loadImage1 = new Image(
+                    ViewUtils.getPath(entity.getPath() + "1_" + color.name() + entity.getExtension()));
+            final Image loadImage2 = new Image(
+                    ViewUtils.getPath(entity.getPath() + "2_" + color.name() + entity.getExtension()));
+            colorsImageMap.put(color, Arrays.asList(loadImage0, loadImage1, loadImage2));
+        } else {
+            final Image loadImage = new Image(
+                    ViewUtils.getPath(entity.getPath() + "_" + color.name() + entity.getExtension()));
+            colorsImageMap.put(color, Arrays.asList(loadImage));
+        }
+        this.coloredImages.put(entity, colorsImageMap);
+
     }
 
 }

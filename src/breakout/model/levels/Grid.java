@@ -19,7 +19,7 @@ public class Grid<T> implements Serializable {
      * 
      */
     private static final long serialVersionUID = -7150042223631910087L;
-    private final Map<Pair<Integer, Integer>, T> grid = new HashMap<>();
+    private final Map<Pair<Integer, Integer>, T> gridMap = new HashMap<>();
     private final int rows;
     private final int columns;
 
@@ -36,7 +36,7 @@ public class Grid<T> implements Serializable {
         this.columns = columns;
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
-                this.grid.put(new Pair<>(i, j), null);
+                this.gridMap.put(new Pair<>(i, j), null);
             }
         }
 
@@ -54,18 +54,21 @@ public class Grid<T> implements Serializable {
      */
     public void add(final int row, final int column, final T element) {
         if (row > this.rows || column > this.columns) {
+            System.out.println(this.rows + " " + row);
+            System.out.println(this.columns  + " " + column);
+            System.out.println(element);
             throw new IllegalArgumentException();
         } else {
-            this.grid.put(new Pair<>(row, column), element);
+            this.gridMap.put(new Pair<>(row, column), element);
         }
     }
 
     public void removeAt(final int row, final int column) {
-        this.grid.remove(new Pair<>(row, column));
+        this.gridMap.remove(new Pair<>(row, column));
     }
 
     public T getElement(final int row, final int column) {
-        return this.grid.get(new Pair<>(row, column));
+        return this.gridMap.get(new Pair<>(row, column));
     }
 
     /**
@@ -75,17 +78,17 @@ public class Grid<T> implements Serializable {
      */
     public Map<Pair<Integer, Integer>, T> getPresent() {
         final Map<Pair<Integer, Integer>, T> toReturn = new HashMap<>();
-        this.grid.keySet().stream().filter(p -> this.grid.get(p) != null)
-                .forEach(p -> toReturn.put(p, this.grid.get(p)));
+        this.gridMap.keySet().stream().filter(p -> this.gridMap.get(p) != null)
+                .forEach(p -> toReturn.put(p, this.gridMap.get(p)));
         return Collections.unmodifiableMap(toReturn);
     }
 
     public void clear() {
-        this.grid.clear();
+        this.gridMap.clear();
     }
 
     public boolean isEmpty() {
-        return this.grid.isEmpty();
+        return this.gridMap.isEmpty();
     }
 
 }

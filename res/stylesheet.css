@@ -34,7 +34,7 @@
 }
 
 #menu_image_advanced {
-	-fx-background-image: url("Images/universe.jpg");
+	-fx-background-image: url("Images/Backgrounds/earth.jpg");
     -fx-background-size: stretch;
 }
 #menu_image_level {

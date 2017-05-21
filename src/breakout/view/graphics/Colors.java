@@ -49,9 +49,6 @@ public enum Colors {
     /** Classic Grey. */
     CLASSICGREY(Color.rgb(142, 142, 142)),
 
-    /** Classic Lightblue. */
-    CLASSICLIGHTBLUE(Color.rgb(66, 158, 130)),
-
     // Advanced Game
     /** Black. */
     BLACK(Color.rgb(50, 60, 57)),
@@ -90,7 +87,7 @@ public enum Colors {
      * EnumSet of Colors available for bricks in classic mode.
      */
     public static final EnumSet<Colors> CLASSIC = EnumSet.of(CLASSICRED, CLASSICORANGE, CLASSICBROWN, CLASSICYELLOW,
-            CLASSICGREEN, CLASSICBLUE, CLASSICGREY, CLASSICLIGHTBLUE);
+            CLASSICGREEN, CLASSICBLUE, CLASSICGREY);
     /**
      * EnumSet of Colors available for simple bricks,paddles and balls in
      * advanced mode.

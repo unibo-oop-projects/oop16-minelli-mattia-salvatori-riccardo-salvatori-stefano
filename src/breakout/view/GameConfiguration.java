@@ -3,14 +3,17 @@ package breakout.view;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import breakout.view.graphics.Images;
+import breakout.controller.Controller;
+import breakout.controller.levels.LevelManager;
 import breakout.view.graphics.AdvancedStyle;
 import breakout.view.graphics.Colors;
-import breakout.view.graphics.Images;
 import breakout.view.utils.SwitchBox;
 import breakout.view.utils.CustomButton;
 import breakout.view.utils.ViewUtils;
 import breakout.view.graphics.Fonts;
 import breakout.view.graphics.GraphicStyle;
+import breakout.view.graphics.Images.ColoredEntities;
 import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
@@ -27,6 +30,7 @@ import javafx.scene.shape.StrokeType;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.util.Pair;
 
 /**
  * This scene is shown to the user right before the game starts.<br/>
@@ -38,13 +42,13 @@ public final class GameConfiguration extends Scene {
 
     private static final double PLAY_BUTTON_WIDTH = 200;
     private static final double PLAY_BUTTON_HEIGHT = 85;
-    private static final Shape PLAY_BUTTON_SHAPE = new Polygon(35, 0.0, PLAY_BUTTON_WIDTH + 35, 0.0, PLAY_BUTTON_WIDTH,
+    private static final Shape BUTTON_SHAPE = new Polygon(35, 0.0, PLAY_BUTTON_WIDTH + 35, 0.0, PLAY_BUTTON_WIDTH,
             PLAY_BUTTON_HEIGHT, 0.0, PLAY_BUTTON_HEIGHT);
     private static final double LINE_SCREEN_OFFSET = 30;
     private static final double PLAY_BUTTON_Y = 630;
     private static final double PLAY_BUTTON_X = 700;
-    private static final double TITLE_SPACING = 15;
     private static final double TEXT_SIZE = 70;
+    private static final double TEXT_BOX_SPACING = 15;
     private static final double LINE_LENGTH = 213;
 
     private final Text playerLabel = new Text("Player");
@@ -59,24 +63,24 @@ public final class GameConfiguration extends Scene {
 
     private final PlayerPane editPlayer = new PlayerPane(0, 0);
     private final LevelsPane editLevel = new LevelsPane(0, 0);
-    private final CustomButton play = new CustomButton(PLAY_BUTTON_SHAPE, "Play");
+    private final CustomButton play = new CustomButton(BUTTON_SHAPE, "Play");
     private final AnchorPane mainPane = new AnchorPane(player, levels, editPlayer, editLevel, play);
 
     /**
      * @param style
      *            the style of the scene
      * @param mainStage
-     *            The stage from where the scene is called
+     *            The stage form where the scene is called
      */
     public GameConfiguration(final Stage mainStage, final GraphicStyle style) {
         super(new StackPane(), mainStage.getWidth(), mainStage.getHeight());
         this.mainPane.setStyle(style.mainPaneStyle());
         this.playerLabel.setStyle(style.getTextStyle());
         this.playerLabel.setFont(style.getFont(TEXT_SIZE));
-        this.player.setSpacing(TITLE_SPACING);
+        this.player.setSpacing(TEXT_BOX_SPACING);
         this.levels.relocate(0, mainStage.getHeight() / 4);
         this.editLevel.relocate(0, mainStage.getHeight() / 4);
-        this.levels.setSpacing(TITLE_SPACING);
+        this.levels.setSpacing(TEXT_BOX_SPACING);
         this.levelLabel.setStyle(style.getTextStyle());
         this.levelLabel.setFont(style.getFont(TEXT_SIZE));
 
@@ -86,9 +90,9 @@ public final class GameConfiguration extends Scene {
         this.play.relocate(PLAY_BUTTON_X, PLAY_BUTTON_Y);
         this.play.setStyleOnMousePressed("-fx-effect:innershadow( gaussian  , white , 25 , 0.1 , 0 , 0 );");
         this.play.setOnMouseClicked(event -> {
-            if (!this.editLevel.getCustomList().isEmpty()) {
-                mainStage.setScene(new AdvancedGameScene(mainStage, new AdvancedStyle()));
-            }
+            Controller.get().addLevelsToPlay(this.editLevel.getCustomList());
+            Controller.get().setPlayer(this.editPlayer.getPlayer().getKey(), this.editPlayer.getPlayer().getValue());
+            mainStage.setScene(new AdvancedGameScene(mainStage, new AdvancedStyle()));
         });
 
         final double translateLine = this.playerLabel.getBoundsInParent().getHeight() / 2;
@@ -111,12 +115,6 @@ public final class GameConfiguration extends Scene {
     }
 
     /**
-     * {@inheritDoc}
-     */
-    public void setController() {
-    }
-
-    /**
      * A custom pane that allow the user to change colors of his ball and
      * paddle.
      */
@@ -134,13 +132,13 @@ public final class GameConfiguration extends Scene {
         private static final double PADDLE_PREVIEW_SIZE = 220;
 
         private final List<ImageView> balls = Colors.ADVANCED_SIMPLE.stream().map(
-                c -> new ImageView(Images.BALLS.getImage(c))).peek(imageView -> {
+                c -> new ImageView(Images.getImages().getColoredImage(ColoredEntities.BALLS, c))).peek(imageView -> {
                     imageView.setFitHeight(BALL_PREVIEW_SIZE);
                     imageView.setFitWidth(BALL_PREVIEW_SIZE);
                 }).collect(Collectors.toList());
         private final SwitchBox<ImageView> ballChooser = new SwitchBox<>(LEFT_ARROW, balls, RIGHT_ARROW);
         private final List<ImageView> paddles = Colors.ADVANCED_SIMPLE.stream().map(
-                c -> new ImageView(Images.PADDLES.getImage(c))).peek(imageView -> {
+                c -> new ImageView(Images.getImages().getColoredImage(ColoredEntities.PADDLES, c))).peek(imageView -> {
                     imageView.setFitHeight(BALL_PREVIEW_SIZE);
                     imageView.setFitWidth(PADDLE_PREVIEW_SIZE);
                 }).collect(Collectors.toList());
@@ -162,6 +160,10 @@ public final class GameConfiguration extends Scene {
             this.paddleChooser.getLeftArrow().setId(ARROW_STYLE);
             this.paddleChooser.getRightArrow().setId(ARROW_STYLE);
         }
+
+        public Pair<Image, Image> getPlayer() {
+            return new Pair<>(this.ballChooser.getCurrent().getImage(), this.paddleChooser.getCurrent().getImage());
+        }
     }
 
     /**
@@ -177,8 +179,6 @@ public final class GameConfiguration extends Scene {
         private static final double CUSTOM_LIST_X = 660;
         private static final double LEVELS_PREVIEW_HEIGHT = 85;
         private static final double LEVELS_PREVIEW_WIDTH = LIST_WIDTH / 2.5;
-        // TODO eliminare
-        private static final int IMAGE_NUMBER = 6;
 
         private final ListView<HBox> levelList = new ListView<>();
         private final ListView<HBox> customList = new ListView<>();
@@ -195,12 +195,12 @@ public final class GameConfiguration extends Scene {
             this.levelList.setFocusTraversable(false);
             this.customList.setFocusTraversable(false);
 
-            // TODO La lista si prende dal controller
-            for (int i = 0; i < IMAGE_NUMBER; i++) {
-                final ImageView preview = new ImageView(new Image(ViewUtils.getPath("/Images/Levels/Level_SPACE.png")));
+            final LevelManager levels = new LevelManager();
+            levels.getAvailableLevels().forEach(level -> {
+                final ImageView preview = new ImageView(level.getBackgroundImage());
                 preview.setFitWidth(LEVELS_PREVIEW_WIDTH);
                 preview.setFitHeight(LEVELS_PREVIEW_HEIGHT);
-                final Text name = new Text("Name " + i);
+                final Text name = new Text(level.getName());
                 final HBox h = new HBox(preview, name);
                 name.setFont(LIST_FONT);
                 name.setFill(Color.WHITE);
@@ -218,13 +218,14 @@ public final class GameConfiguration extends Scene {
                     }
                 });
                 this.levelList.getItems().add(h);
-            }
+
+            });
 
         }
 
         public List<String> getCustomList() {
-            return this.customList.getItems().stream().map(
-                    hbox -> ((Text) hbox.getChildren().get(1)).getText()).collect(Collectors.toList());
+            return this.customList.getItems().stream().map(hbox -> ((Text) hbox.getChildren().get(1)).getText())
+                                  .collect(Collectors.toList());
         }
     }
 }

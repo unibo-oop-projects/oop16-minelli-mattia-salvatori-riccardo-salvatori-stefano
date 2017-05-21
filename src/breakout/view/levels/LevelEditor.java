@@ -9,6 +9,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import breakout.controller.levels.LevelManager;
+import breakout.model.entities.BrickStructure;
 import breakout.model.entities.BrickType;
 import breakout.model.levels.Grid;
 import breakout.model.levels.LevelBuilder;
@@ -46,9 +47,10 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Pair;
-import breakout.view.graphics.Images;
 import breakout.view.graphics.Fonts;
 import breakout.view.graphics.GraphicStyle;
+import breakout.view.graphics.Images;
+import breakout.view.graphics.Images.ColoredEntities;
 
 /**
  *
@@ -82,7 +84,7 @@ public class LevelEditor extends Scene {
     private final Text breakout = new Text("LEVEL EDITOR");
 
     /* Parte Sinistra */
-    private final TitledChoiceBox<BrickType> bricks = new TitledChoiceBox<>("Brick Type", new ChoiceBox<>(),
+    private final TitledChoiceBox<BrickStructure> bricks = new TitledChoiceBox<>("Brick Type", new ChoiceBox<>(),
             CHOICE_BOX_WIDTH, CHOICE_BOX_HEIGHT);
     private final TitledChoiceBox<Colors> colors = new TitledChoiceBox<>("Colors ", new ChoiceBox<>(), CHOICE_BOX_WIDTH,
             CHOICE_BOX_HEIGHT);
@@ -155,16 +157,16 @@ public class LevelEditor extends Scene {
             }
         });
 
-        this.bricks.getChoiceBox().getItems().addAll(BrickType.getAdvancedBricks());
+        this.bricks.getChoiceBox().getItems().addAll(Arrays.asList(BrickStructure.values()));
         this.bricks.getChoiceBox().setOnAction(e -> {
             this.colors.getChoiceBox().getItems().clear();
-            if (this.bricks.getChoiceBox().getValue().equals(BrickType.UNBREAKABLE_ADVANCED)) {
+            if (this.bricks.getChoiceBox().getValue().equals(BrickStructure.UNBREAKABLE)) {
                 this.colors.getChoiceBox().setValue(Colors.SILVER);
                 this.colors.getChoiceBox().getItems().addAll(Colors.ADVANCED_UNBREAKABLE);
-            } else if (this.bricks.getChoiceBox().getValue().equals(BrickType.SIMPLE_ADVANCED)) {
+            } else if (this.bricks.getChoiceBox().getValue().equals(BrickStructure.SIMPLE)) {
                 this.colors.getChoiceBox().setValue(Colors.BLACK);
                 this.colors.getChoiceBox().getItems().addAll(Colors.ADVANCED_SIMPLE);
-            } else if (this.bricks.getChoiceBox().getValue().equals(BrickType.HARD_ADVANCED)) {
+            } else if (this.bricks.getChoiceBox().getValue().equals(BrickStructure.HARD)) {
                 this.colors.getChoiceBox().setValue(Colors.BLACK);
                 this.colors.getChoiceBox().getItems().addAll(Colors.ADVANCED_HARD);
             }
@@ -174,7 +176,7 @@ public class LevelEditor extends Scene {
         this.background.getChoiceBox().setValue(Backgrounds.EARTH);
         this.background.getChoiceBox().setOnAction(e -> {
             this.centralBox.setBackground(new Background(new BackgroundImage(
-                    Images.BACKGROUNDS.getBackgroundImage(this.background.getChoiceBox().getValue()),
+                    Images.getImages().getBackgroundImage(this.background.getChoiceBox().getValue()),
                     BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
                     BackgroundSize.DEFAULT)));
         });
@@ -191,7 +193,6 @@ public class LevelEditor extends Scene {
         });
         this.exit.setOnMouseClicked(e -> {
             if (!listaBrick.isEmpty() && !checkSave) {
-
                 final Alert alert = new Alert(AlertType.NONE, "All unsaved data will be lost, are you sure?",
                         new ButtonType("Ok", ButtonData.OK_DONE), new ButtonType("Return", ButtonData.CANCEL_CLOSE));
                 if (alert.showAndWait().get().getButtonData() == ButtonData.OK_DONE) {
@@ -206,13 +207,11 @@ public class LevelEditor extends Scene {
 
         this.reset.setOnMouseClicked(e -> {
             if (!listaBrick.isEmpty() && !checkSave) {
-
                 final Alert alert = new Alert(AlertType.NONE, "All unsaved data will be lost, are you sure?",
                         new ButtonType("Ok", ButtonData.OK_DONE), new ButtonType("Return", ButtonData.CANCEL_CLOSE));
                 if (alert.showAndWait().get().getButtonData() == ButtonData.OK_DONE) {
                     refresh();
                 }
-
                 alert.close();
             } else {
                 this.listaBrick.clear();
@@ -225,14 +224,14 @@ public class LevelEditor extends Scene {
 
         this.save.setOnMouseClicked(e -> {
             try {
-
                 final LevelEditorImpl level = new LevelBuilder().list(listaBrick)
-                        .name(this.levelName.getTextField().getText())
-                        .background(this.background.getChoiceBox().getValue())
-                        .spawnProb(Integer.parseInt(this.spawnProb.getTextField().getText())).build();
+                                                                .name(this.levelName.getTextField().getText())
+                                                                .background(this.background.getChoiceBox().getValue())
+                                                                .spawnProb(Integer.parseInt(
+                                                                        this.spawnProb.getTextField().getText()))
+                                                                .build();
                 this.checkSave = true;
                 l.saveLevel(level);
-
                 final Alert alert = new Alert(AlertType.NONE,
                         "Level " + this.levelName.getTextField().getText() + " is saved",
                         new ButtonType("Ok", ButtonData.OK_DONE));
@@ -241,7 +240,6 @@ public class LevelEditor extends Scene {
                     alert.close();
                 });
             } catch (Exception exception) {
-
                 final Alert alert = new Alert(AlertType.NONE, "Invalid Argument",
                         new ButtonType("Ok", ButtonData.OK_DONE));
                 alert.showAndWait().ifPresent(button -> {
@@ -253,7 +251,7 @@ public class LevelEditor extends Scene {
 
         this.load.setOnMouseClicked(e -> {
             final List<String> levelNames = l.getAvailableLevels().stream().map(level -> level.getName())
-                    .collect(Collectors.toList());
+                                             .collect(Collectors.toList());
 
             if (!levelNames.isEmpty()) {
                 final ChoiceDialog<String> loadlLevel = new ChoiceDialog<>(levelNames.get(0), levelNames);
@@ -264,14 +262,15 @@ public class LevelEditor extends Scene {
                         final LevelEditorImpl level = (LevelEditorImpl) l.loadLevel(fileName.get());
                         refresh();
                         this.listaBrick = level.getGrid();
+
                         this.listaBrick.getPresent().forEach((k, v) -> {
                             selezionecolore(
                                     (ImageView) this.elenco2.getElement(k.getKey(), k.getValue()).getChildren().get(0),
-                                    v.getKey(), v.getValue());
+                                    v.getKey().getStructure(), v.getValue());
                         });
                         this.background.getChoiceBox().setValue(level.getBackground());
                         this.centralBox.setBackground(new Background(new BackgroundImage(
-                                Images.BACKGROUNDS.getBackgroundImage(this.background.getChoiceBox().getValue()),
+                                Images.getImages().getBackgroundImage(this.background.getChoiceBox().getValue()),
                                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
                                 BackgroundSize.DEFAULT)));
                         this.levelName.getTextField().setText(level.getName());
@@ -290,8 +289,7 @@ public class LevelEditor extends Scene {
 
         this.delete.setOnMouseClicked(e -> {
             final List<String> levelNames = l.getAvailableLevels().stream().map(level -> level.getName())
-                    .collect(Collectors.toList());
-
+                                             .collect(Collectors.toList());
             if (!levelNames.isEmpty()) {
                 final ChoiceDialog<String> loadlLevel = new ChoiceDialog<>(levelNames.get(0), levelNames);
                 loadlLevel.setGraphic(null);
@@ -318,7 +316,7 @@ public class LevelEditor extends Scene {
     private void setCenterBox() {
 
         this.centralBox.setStyle(
-                "-fx-background-image: url(\"Images/universe.jpg\");-fx-background-size: stretch;-fx-border-color:white");
+                "-fx-background-image: url(\"Images/Backgrounds/earth.jpg\");-fx-background-size: stretch;-fx-border-color:white");
         this.centralBox.setTop(griglia);
         this.griglia.setPrefSize(this.mainStage.getWidth() - LEFT_BOX_WIDTH - RIGHT_BOX_WIDTH,
                 this.mainStage.getHeight() - this.breakout.getBoundsInLocal().getHeight() - BOTTOM_PANE_HEIGHT);
@@ -339,7 +337,8 @@ public class LevelEditor extends Scene {
                         this.checkSave = false;
                         selezionecolore(b, this.bricks.getChoiceBox().getValue(),
                                 this.colors.getChoiceBox().getValue());
-                        final Pair<BrickType, Colors> pair = new Pair<>(bricks.getChoiceBox().getValue(),
+                        final Pair<BrickType, Colors> pair = new Pair<>(
+                                this.toBrickType(this.bricks.getChoiceBox().getValue()),
                                 colors.getChoiceBox().getValue());
                         if (colors.getChoiceBox().getValue() != null) {
                             listaBrick.add(elenco.get(imagePane).getKey(), elenco.get(imagePane).getValue(), pair);
@@ -357,7 +356,8 @@ public class LevelEditor extends Scene {
                         this.checkSave = false;
                         selezionecolore(b, this.bricks.getChoiceBox().getValue(),
                                 this.colors.getChoiceBox().getValue());
-                        final Pair<BrickType, Colors> pair = new Pair<>(bricks.getChoiceBox().getValue(),
+                        final Pair<BrickType, Colors> pair = new Pair<>(
+                                this.toBrickType(this.bricks.getChoiceBox().getValue()),
                                 colors.getChoiceBox().getValue());
                         if (colors.getChoiceBox().getValue() != null) {
                             listaBrick.add(elenco.get(imagePane).getKey(), elenco.get(imagePane).getValue(), pair);
@@ -380,14 +380,33 @@ public class LevelEditor extends Scene {
     }
 
     /* Cambia i bottoni con le immagini relative ai brick */
-    private void selezionecolore(final ImageView b, final BrickType brick, final Colors color) {
-        if (brick == BrickType.SIMPLE_ADVANCED) {
-            b.setImage(Images.SIMPLE_BRICKS.getImage(color));
-        } else if (brick == BrickType.HARD_ADVANCED) {
-            b.setImage(Images.HARD_BRICKS.getDamagedImage(color, 0));
-        } else if (brick == BrickType.UNBREAKABLE_ADVANCED) {
-            b.setImage(Images.UNBREAKABLE_BRICKS.getImage(color));
+    private void selezionecolore(final ImageView b, final BrickStructure brick, final Colors color) {
+        if (brick == BrickStructure.SIMPLE) {
+            b.setImage(Images.getImages().getColoredImage(ColoredEntities.SIMPLE_BRICKS, color));
+        } else if (brick == BrickStructure.HARD) {
+            b.setImage(Images.getImages().getColoredImage(ColoredEntities.HARD_BRICKS, color));
+        } else if (brick == BrickStructure.UNBREAKABLE) {
+            b.setImage(Images.getImages().getColoredImage(ColoredEntities.UNBREAKABLE_BRICKS, color));
         }
+    }
+
+    /* passa da brickstructure a bricktype */
+    private BrickType toBrickType(final BrickStructure structure) {
+        BrickType brickType = null;
+        switch (structure) {
+        case SIMPLE:
+            brickType = BrickType.SIMPLE_ADVANCED;
+            break;
+        case HARD:
+            brickType = BrickType.HARD_ADVANCED;
+            break;
+        case UNBREAKABLE:
+            brickType = BrickType.UNBREAKABLE_ADVANCED;
+            break;
+        default:
+            break;
+        }
+        return brickType;
     }
 
     private void refresh() {

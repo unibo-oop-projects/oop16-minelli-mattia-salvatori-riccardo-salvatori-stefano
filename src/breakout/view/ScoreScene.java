@@ -69,13 +69,20 @@ public class ScoreScene extends Scene {
         this.changeScoreGrid(advancedScore);
         this.modeChooser.getLeftArrow().setId("arrow");
         this.modeChooser.getLeftArrow().setOnMousePressed(e -> {
-            if (this.modeChooser.showPreviousItem()) {
+            this.modeChooser.showPreviousItem();
+            if (this.modeChooser.getCurrent().equals(this.mode.get(0))) {
                 this.changeScoreGrid(this.advancedScore);
+            } else {
+                this.changeScoreGrid(this.classicScore);
             }
+
         });
         this.modeChooser.getRightArrow().setId("arrow");
         this.modeChooser.getRightArrow().setOnMousePressed(e -> {
-            if (this.modeChooser.showNextItem()) {
+            this.modeChooser.showNextItem();
+            if (this.modeChooser.getCurrent().equals(this.mode.get(0))) {
+                this.changeScoreGrid(this.advancedScore);
+            } else {
                 this.changeScoreGrid(this.classicScore);
             }
         });

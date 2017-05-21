@@ -3,6 +3,7 @@ package breakout.view;
 import breakout.view.graphics.AdvancedStyle;
 import breakout.view.graphics.ClassicStyle;
 import breakout.view.graphics.Fonts;
+import breakout.view.levels.LevelEditor;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -76,6 +77,9 @@ public class MainMenu extends Scene {
         this.levels.setId(BUTTON_STYLE);
         this.levels.setFont(BUTTON_FONT);
         this.levels.setAlignment(Pos.CENTER_LEFT);
+        this.levels.setOnMouseClicked(e -> {
+            mainStage.setScene(new LevelEditor(mainStage, new AdvancedStyle()));
+        });
         this.levels.setOnMouseEntered(event -> {
             this.panel.setId("menu_image_level");
         });

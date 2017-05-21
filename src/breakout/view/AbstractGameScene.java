@@ -83,10 +83,14 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
     }
 
     /**
-     * {@inheritDoc}
+     * Clear the canvas and draw set the backgroundimage.
+     * 
+     * @param image
+     *            the background of the canvas
      */
-    public Canvas getCanvas() {
-        return this.canvas;
+    public void clearCanvas(final Image image) {
+        this.canvas.getGraphicsContext2D().clearRect(0, 0, this.canvas.getWidth(), this.canvas.getHeight());
+        this.canvas.getGraphicsContext2D().drawImage(image, 0, 0, this.canvas.getWidth(), this.canvas.getHeight());
     }
 
     /**
@@ -94,22 +98,18 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
      */
     public void draw(final Image image, final double positionX, final double positionY, final double width,
             final double height) {
-        this.getCanvas()
-            .getGraphicsContext2D()
-            .drawImage(image, positionX, positionY, width, height);
+        this.canvas.getGraphicsContext2D().drawImage(image, positionX, positionY, width, height);
     }
 
     /**
      * {@inheritDoc}
      */
+
     public void showText(final String text, final long time) {
         final Timer timer = new Timer();
         this.centerText.setText(text);
-        this.centerText.relocate(this.mainStage.getWidth() / 2 - this.centerText.getLayoutBounds()
-                                                                                .getWidth()
-                / 2,
-                this.mainStage.getHeight() / 2 - this.centerText.getLayoutBounds()
-                                                                .getHeight());
+        this.centerText.relocate(this.mainStage.getWidth() / 2 - this.centerText.getLayoutBounds().getWidth() / 2,
+                this.mainStage.getHeight() / 2 - this.centerText.getLayoutBounds().getHeight());
         this.centerText.setVisible(true);
         timer.schedule(new TimerTask() {
             /**

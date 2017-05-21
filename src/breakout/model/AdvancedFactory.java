@@ -141,15 +141,15 @@ public final class AdvancedFactory implements GameObjectFactory {
      * @param type
      *            the type of brick
      * @param position
-     *            a pair (column, row) in the level grid
+     *            a pair (row, column) in the level grid
      * @return the brick
      */
     public Brick createBrick(final BrickType type, final Pair<Integer, Integer> position) {
         return new BrickImpl(
                 type,
                 new Point2D(
-                        position.getKey() * AdvancedConstant.BRICK_WIDTH.value(),
-                        position.getValue() * AdvancedConstant.BRICK_HEIGHT.value()),
+                        position.getValue() * AdvancedConstant.BRICK_WIDTH.value(),
+                        position.getKey() * AdvancedConstant.BRICK_HEIGHT.value()),
                 AdvancedConstant.BRICK_WIDTH.value(),
                 AdvancedConstant.BRICK_HEIGHT.value());
     }
