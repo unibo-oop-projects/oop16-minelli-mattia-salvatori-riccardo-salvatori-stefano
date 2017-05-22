@@ -6,17 +6,3 @@ Features:
 *  Partita in modalità avanzata (con elementi di gioco aggiuntivi, più simili alle versioni recenti) 
 *  Possibilità di salvare i propri punteggi ed inserirli in una classifica locale
 *  Editor per la creazione di livelli personalizzati
-
-Features Opzionali:
-
- Possibilità da parte dell'utente di modificare elementi grafici (colori, textures, suoni ecc...)
-
-Challenge:
-
-Utilizzo della programmazione concorrente per rendere efficiente l'interazione degli elementi di gioco
-Utilizzo efficace di librerie già esistenti per giochi 2D in Java
-
-Suddivisione del lavoro:
-Model:  Riccardo Salvatori.
-Controller:  Oleg Konchenkov .
-View:   Stefano Salvatori , Mattia Minelli.
