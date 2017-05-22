@@ -6,3 +6,6 @@ Features:
 *  Partita in modalità avanzata (con elementi di gioco aggiuntivi, più simili alle versioni recenti) 
 *  Possibilità di salvare i propri punteggi ed inserirli in una classifica locale
 *  Editor per la creazione di livelli personalizzati
+
+Sviluppato da:
+Riccardo Salvatori, Stefano Salvatori e Mattia Minelli.
