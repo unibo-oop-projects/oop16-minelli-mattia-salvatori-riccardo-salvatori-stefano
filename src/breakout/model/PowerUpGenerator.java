@@ -14,7 +14,7 @@ import javafx.geometry.Point2D;
  * Class that handle power up spawns during the advanced game.
  *
  */
-public class PowerUpGenerator {
+class PowerUpGenerator {
 
     private final List<PowerUpEffect> types;
     private final int probability;
@@ -25,13 +25,11 @@ public class PowerUpGenerator {
      * @param probability
      *            the probability for a power up to spawn.
      */
-    public PowerUpGenerator(final int probability) {
-        if (probability < 0 || probability > 100) {
-            throw new IllegalArgumentException();
-        }
+    PowerUpGenerator(final int probability) {
         this.types = new ArrayList<>(Arrays.asList(PowerUpEffect.values()));
         this.probability = probability;
     }
+
     /**
      * Randomly generates a power up in the given position from all the
      * possible. power up from {@link PowerUpEffect}

@@ -3,12 +3,13 @@ package breakout.model.entities;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
 import breakout.model.BallBouncer;
 import breakout.model.physics.BounceHandler;
 import breakout.model.physics.GameObject;
 import breakout.model.physics.MyBoundingBox;
-import javafx.geometry.Point2D;
 import breakout.model.physics.Vector2D;
+import javafx.geometry.Point2D;
 
 /**
  * Defines the game object of the ball.

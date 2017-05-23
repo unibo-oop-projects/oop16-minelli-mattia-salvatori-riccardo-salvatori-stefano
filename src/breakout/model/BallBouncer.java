@@ -87,14 +87,15 @@ public enum BallBouncer implements BounceHandler<Ball> {
     }
 
     /**
-     * Defines some functions used in the enum
+     * Defines some functions used in the enum.
+     * Specifies how to ball's velocity vector change after a bounce is performed.
      */
     private static final class BounceFactory { // MEMO modify name
 
         private static final int CLASSIC_SEPARATION = 4;
         private static final int CLASSIC_MAX_ANGLE = -150;
         private static final int CLASSIC_ANGLE = CLASSIC_MAX_ANGLE / CLASSIC_SEPARATION;
-        private static final double VIRTUAL_POINT_Y_OFFSET = 10;
+        private static final double VIRTUAL_POINT_Y_OFFSET = 15;
 
         /**
          * Private constructor

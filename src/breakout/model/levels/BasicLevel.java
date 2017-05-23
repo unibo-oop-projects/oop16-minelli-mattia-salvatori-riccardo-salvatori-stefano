@@ -1,8 +1,9 @@
 package breakout.model.levels;
 
+import java.util.List;
+
 import breakout.model.entities.Brick;
 import breakout.model.entities.Wall;
-import java.util.List;
 
 public interface BasicLevel {
 

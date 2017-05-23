@@ -6,10 +6,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-import breakout.model.entities.Wall;
+
 import breakout.model.AdvancedFactory;
 import breakout.model.entities.Brick;
 import breakout.model.entities.BrickType;
+import breakout.model.entities.Wall;
+import breakout.model.entities.Wall.WallPos;
 import breakout.view.graphics.Backgrounds;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.Images;
@@ -20,7 +22,7 @@ import javafx.util.Pair;
  * Implementation of a decorated level.
  *
  */
-public class LevelEditorImpl implements DecoratedLevel, Serializable {
+public final class LevelEditorImpl implements DecoratedLevel, Serializable {
 
     /**
      * 
@@ -34,11 +36,14 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
     private Grid<Pair<BrickType, Colors>> listaBrick = new Grid<>(12, 20);
     private transient Map<Wall, Colors> walls = new HashMap<>();
 
+    /**
+     * javadoc.
+     */
     public LevelEditorImpl() {
         this.walls = new HashMap<>();
-        this.addWall(new Wall(-1, 0, 1, 768), Colors.CLASSICGREY);
-        this.addWall(new Wall(1270, 0, 1, 768), Colors.CLASSICGREY);
-        this.addWall(new Wall(1, 0, 1270 - 2, 1), Colors.CLASSICGREY);
+        this.addWall(AdvancedFactory.get().createWall(WallPos.UP), Colors.CLASSICGREY);
+        this.addWall(AdvancedFactory.get().createWall(WallPos.LEFT), Colors.CLASSICGREY);
+        this.addWall(AdvancedFactory.get().createWall(WallPos.RIGHT), Colors.CLASSICGREY);
     }
 
     public Grid<Pair<BrickType, Colors>> getGrid() {
@@ -115,9 +120,9 @@ public class LevelEditorImpl implements DecoratedLevel, Serializable {
     public List<Wall> getWalls() {
         if (this.walls == null) {
             this.walls = new HashMap<>();
-            this.addWall(new Wall(-1, 0, 1, 768), Colors.CLASSICGREY);
-            this.addWall(new Wall(1270, 0, 1, 768), Colors.CLASSICGREY);
-            this.addWall(new Wall(1, 0, 1269, 1), Colors.CLASSICGREY);
+            this.addWall(AdvancedFactory.get().createWall(WallPos.UP), Colors.CLASSICGREY);
+            this.addWall(AdvancedFactory.get().createWall(WallPos.LEFT), Colors.CLASSICGREY);
+            this.addWall(AdvancedFactory.get().createWall(WallPos.RIGHT), Colors.CLASSICGREY);
         }
         return new ArrayList<>(this.walls.keySet().stream().collect(Collectors.toList()));
     }

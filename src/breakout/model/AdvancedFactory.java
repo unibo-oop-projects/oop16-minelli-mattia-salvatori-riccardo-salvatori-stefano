@@ -1,7 +1,7 @@
 package breakout.model;
 
-import javafx.geometry.Point2D;
-import javafx.util.Pair;
+import java.util.Objects;
+
 import breakout.model.entities.Ball;
 import breakout.model.entities.Brick;
 import breakout.model.entities.BrickImpl;
@@ -11,7 +11,11 @@ import breakout.model.entities.PowerUp;
 import breakout.model.entities.PowerUpEffect;
 import breakout.model.entities.Projectile;
 import breakout.model.entities.Wall;
+import breakout.model.entities.Wall.WallPos;
 import breakout.model.physics.Vector2D;
+import breakout.view.utils.ViewUtils;
+import javafx.geometry.Point2D;
+import javafx.util.Pair;
 
 /**
  * Creates advanced game objects.
@@ -19,15 +23,18 @@ import breakout.model.physics.Vector2D;
  */
 public final class AdvancedFactory implements GameObjectFactory {
 
+    private static final double SCREEN_WIDTH = ViewUtils.STAGE_WIDTH;
+    private static final double SCREEN_HEIGHT = ViewUtils.STAGE_HEIGHT;
+
     private enum AdvancedConstant {
         /**
          * Advanced ball constants.
          */
-        BALL_RADIUS(10), BALL_SPEED(350), BALL_STARTING_ANGLE(-90), BALL_POSITION_X(635), BALL_POSITION_Y(384),
+        BALL_RADIUS(10), BALL_SPEED(550), BALL_START_ANGLE(90), BALL_POS_X(635), BALL_POS_Y(384),
         /**
          * Advanced paddle constants.
          */
-        PADDLE_SPEED(2000), PADDLE_WIDTH(200), PADDLE_HEIGHT(18), PADDLE_POSITION_X(545), PADDLE_POSITION_Y(600),
+        PADDLE_SPEED(1450), PADDLE_WIDTH(200), PADDLE_HEIGHT(18), PADDLE_POS_X(545), PADDLE_POS_Y(600),
         /**
          * Projectile constants.
          */
@@ -58,11 +65,10 @@ public final class AdvancedFactory implements GameObjectFactory {
         }
     }
 
-
     /**
      * Singleton.
      */
-    private static final AdvancedFactory ADVANCED_FACTORY = new AdvancedFactory();
+    private static AdvancedFactory advancedFactoryInstance = new AdvancedFactory();
 
     /**
      * Private constructor.
@@ -74,7 +80,10 @@ public final class AdvancedFactory implements GameObjectFactory {
      * @return an advanced factory;
      */
     public static AdvancedFactory get() {
-        return ADVANCED_FACTORY;
+        if (Objects.isNull(advancedFactoryInstance)) {
+            advancedFactoryInstance = new AdvancedFactory();
+        }
+        return advancedFactoryInstance;
     }
 
     /**
@@ -82,8 +91,8 @@ public final class AdvancedFactory implements GameObjectFactory {
      */
     public Ball createBall() {
         final Ball ball = new Ball(
-                new Point2D(AdvancedConstant.BALL_POSITION_X.value(), AdvancedConstant.BALL_POSITION_Y.value()),
-                Vector2D.valueOfPolar(AdvancedConstant.BALL_SPEED.value(), AdvancedConstant.BALL_STARTING_ANGLE.value()),
+                new Point2D(AdvancedConstant.BALL_POS_X.value(), AdvancedConstant.BALL_POS_Y.value()),
+                Vector2D.valueOfPolar(AdvancedConstant.BALL_SPEED.value(), AdvancedConstant.BALL_START_ANGLE.value()),
                 AdvancedConstant.BALL_RADIUS.value());
         ball.setBounce(BallBouncer.ADVANCED_BOUNCE);
         return ball;
@@ -93,16 +102,23 @@ public final class AdvancedFactory implements GameObjectFactory {
      * {@inheritDoc}.
      */
     public Paddle createPaddle() {
-        return new Paddle(
-                new Point2D(AdvancedConstant.PADDLE_POSITION_X.value(), AdvancedConstant.PADDLE_POSITION_Y.value()),
-                AdvancedConstant.PADDLE_SPEED.value(),
-                AdvancedConstant.PADDLE_WIDTH.value(),
+        return new Paddle(new Point2D(AdvancedConstant.PADDLE_POS_X.value(), AdvancedConstant.PADDLE_POS_Y.value()),
+                AdvancedConstant.PADDLE_SPEED.value(), AdvancedConstant.PADDLE_WIDTH.value(),
                 AdvancedConstant.PADDLE_HEIGHT.value());
     }
 
     @Override
-    public Wall createWall() {
-        return null;
+    public Wall createWall(final WallPos pos) {
+        switch (pos) {
+        case UP:
+            return new Wall(pos, 1, 0, SCREEN_WIDTH, 0);
+        case RIGHT:
+            return new Wall(pos, 0, 0, 0, SCREEN_HEIGHT);
+        case LEFT:
+            return new Wall(pos, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT);
+        default:
+            return null;
+        }
     }
 
     /**
@@ -114,12 +130,8 @@ public final class AdvancedFactory implements GameObjectFactory {
      * @return a power up object
      */
     public PowerUp createPowerUp(final PowerUpEffect puType, final Point2D position) {
-        return new PowerUp(
-                puType,
-                position,
-                AdvancedConstant.POWERUP_SPEED.value(),
-                AdvancedConstant.POWERUP_WIDTH.value(),
-                AdvancedConstant.POWERUP_HEIGHT.value());
+        return new PowerUp(puType, position, AdvancedConstant.POWERUP_SPEED.value(),
+                AdvancedConstant.POWERUP_WIDTH.value(), AdvancedConstant.POWERUP_HEIGHT.value());
     }
 
     /**
@@ -129,12 +141,10 @@ public final class AdvancedFactory implements GameObjectFactory {
      * @return a projectile
      */
     public Projectile createProjectile(final Point2D position) {
-        return new Projectile(
-                position,
+        return new Projectile(position,
                 Vector2D.valueOfPolar(AdvancedConstant.PROJECTILE_SPEED.value(),
                         AdvancedConstant.PROJECTILE_ANGLE.value()),
-                AdvancedConstant.PROJECTILE_WIDTH.value(),
-                AdvancedConstant.PROJECTILE_HEIGHT.value());
+                AdvancedConstant.PROJECTILE_WIDTH.value(), AdvancedConstant.PROJECTILE_HEIGHT.value());
     }
 
     /**
@@ -145,13 +155,10 @@ public final class AdvancedFactory implements GameObjectFactory {
      * @return the brick
      */
     public Brick createBrick(final BrickType type, final Pair<Integer, Integer> position) {
-        return new BrickImpl(
-                type,
-                new Point2D(
-                        position.getValue() * AdvancedConstant.BRICK_WIDTH.value(),
+        return new BrickImpl(type,
+                new Point2D(position.getValue() * AdvancedConstant.BRICK_WIDTH.value(),
                         position.getKey() * AdvancedConstant.BRICK_HEIGHT.value()),
-                AdvancedConstant.BRICK_WIDTH.value(),
-                AdvancedConstant.BRICK_HEIGHT.value());
+                AdvancedConstant.BRICK_WIDTH.value(), AdvancedConstant.BRICK_HEIGHT.value());
     }
 
 }

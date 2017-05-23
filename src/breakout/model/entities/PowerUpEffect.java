@@ -15,10 +15,9 @@ import breakout.model.GameStatus;
  */
 public enum PowerUpEffect implements PowerUpFunction {
 
-
-   /**
-    * Makes the paddle longer.
-    */
+    /**
+     * Makes the paddle longer.
+     */
     LONG_PADDLE(m -> {
         m.getPaddle().setBounds(m.getPaddle().getWidth() * 1.5, m.getPaddle().getHeight());
     }, m -> {
@@ -37,18 +36,15 @@ public enum PowerUpEffect implements PowerUpFunction {
     /**
      * Set the ball on fire.
      */
-    FIREBALL(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.FIRE_BOUNCE)),
-            m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.ADVANCED_BOUNCE)), 5),
+    FIREBALL(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.FIRE_BOUNCE)), m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.ADVANCED_BOUNCE)), 5),
     /**
      * Increse the ball speed.
      */
-    SPEED_UP(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * 1.2)),
-            m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * (1 / 1.2))), 5),
+    SPEED_UP(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * 1.2)), m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * (1 / 1.2))), 5),
     /**
      * Decrese the ball speed.
      */
-    SPEED_DOWN(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * (1 / 1.2))),
-            m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * 1.2)), 5),
+    SPEED_DOWN(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * (1 / 1.2))), m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * 1.2)), 5),
     /**
      * Generate three balls.
      */
@@ -59,9 +55,7 @@ public enum PowerUpEffect implements PowerUpFunction {
             newBall.setSpeed(mainBall.getSpeed());
             newBall.setPosition(mainBall.getPosition().getX(), mainBall.getPosition().getY());
             newBall.getVelocity()
-                    .setAngle(-(mainBall.getVelocity().getAngle() + new Random()
-                                                                            .ints(30, 150) 
-                                                                            .findAny().getAsInt()));
+                   .setAngle(-(mainBall.getVelocity().getAngle() + new Random().ints(30, 150).findAny().getAsInt()));
             m.addBall(newBall);
         }
     }),
@@ -90,10 +84,10 @@ public enum PowerUpEffect implements PowerUpFunction {
                     }
                 } else if (m.getGameStatus().equals(GameStatus.Dead)) {
                     this.cancel();
-                    //repetitions = 10;
+                    // repetitions = 10;
                 }
             }
-        }, 0, 500);
+        }, 0, 500);//FIXME Thread keeps running after application is closed
     }, m -> {
     }, 5);
 

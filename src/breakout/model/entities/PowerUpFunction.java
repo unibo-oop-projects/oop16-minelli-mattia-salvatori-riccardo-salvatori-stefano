@@ -5,7 +5,7 @@ import breakout.model.AdvancedMode;
 /**
  * Functional interface for power up effect.
  */
-public interface PowerUpFunction {
+interface PowerUpFunction {
 
     /**
      * This method determines the effect of the powerup on the game.

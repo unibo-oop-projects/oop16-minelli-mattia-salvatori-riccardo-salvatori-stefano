@@ -1,8 +1,8 @@
 package breakout.model.entities;
 
 import breakout.model.physics.MyBoundingBox;
-import javafx.geometry.Point2D;
 import breakout.model.physics.Vector2D;
+import javafx.geometry.Point2D;
 
 /**
  * A class that describes an uncrossable and undestroyable object with no speed.
@@ -11,9 +11,31 @@ import breakout.model.physics.Vector2D;
 public class Wall extends AbstractGameObject {
 
     /**
+     * 
+     */
+    public enum WallPos {
+        /**
+         * 
+         */
+        UP,
+        /**
+         * 
+         */
+        LEFT,
+        /**
+         * 
+         */
+        RIGHT;
+    }
+
+    private final WallPos pos;
+
+    /**
      * Constructor to create a game object of a Wall. The velocity of this
      * object is always 0.
      * 
+     * @param pos
+     *            position
      * @param x
      *            the x coordinate of the upperleft corner of it's rectangular
      *            bounds
@@ -25,8 +47,9 @@ public class Wall extends AbstractGameObject {
      * @param height
      *            the height of the rectangular box that contains the wall
      */
-    public Wall(final double x, final double y, final double width, final double height) {
+    public Wall(final WallPos pos, final double x, final double y, final double width, final double height) {
         super(new Point2D(x, y), Vector2D.ZERO, new MyBoundingBox(x, y, width, height));
+        this.pos = pos;
     }
 
     @Override
@@ -35,6 +58,18 @@ public class Wall extends AbstractGameObject {
 
     @Override
     public void setSpeed(final double s) {
+    }
+
+    /**
+     * @return the position on the screen of the wall.
+     */
+    public WallPos getWorldPosition() {
+        return this.pos;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + this.pos;
     }
 
 }

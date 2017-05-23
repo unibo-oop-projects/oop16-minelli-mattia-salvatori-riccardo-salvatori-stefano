@@ -1,11 +1,10 @@
 package breakout.model;
 
-import java.util.Arrays;
-import java.util.Optional;
-
+import java.util.List;
 import breakout.model.entities.Brick;
 import breakout.model.entities.BrickType;
 import breakout.model.entities.Wall;
+import breakout.model.entities.Wall.WallPos;
 import breakout.model.levels.BasicLevel;
 
 /**
@@ -28,8 +27,8 @@ public class ClassicMode extends AbstractModel {
      * @param lvl
      *            lvl
      */
-    public ClassicMode(final BasicLevel lvl) {
-        super(Arrays.asList(lvl));
+    public ClassicMode(final List<BasicLevel> lvl) {
+        super(lvl);
         this.hitsCounter = 0;
         this.fivePointHit = false;
         this.sevenPointHit = false;
@@ -39,10 +38,21 @@ public class ClassicMode extends AbstractModel {
     @Override
     public void updateAll(final double time) {
         super.updateAll(time);
-        if (this.getGameStatus().equals(GameStatus.Dead)) {
+        switch (this.getGameStatus()) {
+        case Dead:
             this.hitsCounter = 0;
             this.topWallhit = false;
+            break;
+        case Won:
+            this.hitsCounter = 0;
+            this.fivePointHit = false;
+            this.sevenPointHit = false;
+            this.topWallhit = false;
+        default:
+            break;
+
         }
+
     }
 
     @Override
@@ -59,11 +69,9 @@ public class ClassicMode extends AbstractModel {
         }
     }
 
-    // TODO modify this; change the way to get the upper wall
     @Override
     protected void gameUpdateOnWallCollision(final Wall wall) {
-        final Optional<Wall> top = this.getWalls().stream().max((a, b) -> (int) a.getWidth() - (int) b.getWidth());
-        if (top.get().equals(wall) && !this.topWallhit) {
+        if (wall.getWorldPosition().equals(WallPos.UP) && !this.topWallhit) {
             this.shortPaddle();
             this.topWallhit = true;
         }

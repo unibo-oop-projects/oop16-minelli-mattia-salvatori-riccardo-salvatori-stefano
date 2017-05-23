@@ -1,16 +1,16 @@
 package breakout.model.entities;
 
-import breakout.model.physics.MyBoundingBox;
-import javafx.geometry.Point2D;
 import breakout.model.physics.GameObject;
+import breakout.model.physics.MyBoundingBox;
 import breakout.model.physics.Vector2D;
+import javafx.geometry.Point2D;
 
 /**
- * An abstract class that defines generic game objects with position,
- * velocity and bounds in a 2D game space.
+ * An abstract class that defines generic game objects with position, velocity
+ * and bounds in a 2D game space.
  * 
  */
-public abstract class AbstractGameObject implements GameObject {
+abstract class AbstractGameObject implements GameObject {
 
     private Point2D position;
     private Vector2D velocity;
@@ -28,7 +28,7 @@ public abstract class AbstractGameObject implements GameObject {
      *            a rectangular bounds that describes the area occupied by the
      *            object
      */
-    protected AbstractGameObject(final Point2D position, final Vector2D velocity, final MyBoundingBox bounds) {
+    AbstractGameObject(final Point2D position, final Vector2D velocity, final MyBoundingBox bounds) {
         this.position = position;
         this.velocity = velocity;
         this.bounds = bounds;

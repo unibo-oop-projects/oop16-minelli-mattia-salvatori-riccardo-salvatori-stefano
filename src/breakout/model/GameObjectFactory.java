@@ -5,6 +5,7 @@ import breakout.model.entities.Brick;
 import breakout.model.entities.BrickType;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
+import breakout.model.entities.Wall.WallPos;
 import javafx.util.Pair;
 
 /**
@@ -23,9 +24,11 @@ public interface GameObjectFactory {
     Paddle createPaddle();
 
     /**
+     * @param pos
+     *            the position //MEMO change
      * @return a wall.
      */
-    Wall createWall();
+    Wall createWall(final WallPos pos);
 
     /**
      * @return a brick of the given type {@link BrickType};

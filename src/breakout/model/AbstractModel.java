@@ -10,10 +10,10 @@ import java.util.stream.Collectors;
 
 import breakout.model.entities.Ball;
 import breakout.model.entities.Brick;
+import breakout.model.entities.BrickStructure;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
 import breakout.model.levels.BasicLevel;
-import breakout.model.entities.BrickStructure;
 import breakout.model.physics.GameObject;
 
 /**
@@ -21,7 +21,7 @@ import breakout.model.physics.GameObject;
  * behavior of a generic game.
  *
  */
-public abstract class AbstractModel implements Model {
+abstract class AbstractModel implements Model {
 
     private static final int PLAYER_LIFE = 3;
 
@@ -52,7 +52,7 @@ public abstract class AbstractModel implements Model {
      * @throws IllegalArgumentException
      *             if level list is empty
      */
-    protected AbstractModel(final List<BasicLevel> lvlList) throws IllegalArgumentException {
+       AbstractModel(final List<BasicLevel> lvlList) throws IllegalArgumentException {
         if (!lvlList.isEmpty()) {
 
             // Level init
@@ -60,7 +60,7 @@ public abstract class AbstractModel implements Model {
             this.currentLvl = this.lvlIterator.next();
             this.gameFactory = this.makeFactory();
 
-            // Entity init
+            // Entities init
             this.ballList = new ArrayList<>(Arrays.asList(this.gameFactory.createBall()));
             this.paddle = this.gameFactory.createPaddle();
             this.brickList = new ArrayList<>(this.currentLvl.getBricks());
@@ -70,7 +70,7 @@ public abstract class AbstractModel implements Model {
             this.score = 0;
             this.playerLife = PLAYER_LIFE;
 
-            this.gameStatus = GameStatus.Running;
+            this.gameStatus = GameStatus.Pause;
         } else {
             throw new IllegalArgumentException("You cannot play a game with no level");
 

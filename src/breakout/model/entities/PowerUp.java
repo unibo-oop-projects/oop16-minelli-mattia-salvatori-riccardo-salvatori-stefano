@@ -2,8 +2,8 @@ package breakout.model.entities;
 
 import breakout.model.AdvancedMode;
 import breakout.model.physics.MyBoundingBox;
-import javafx.geometry.Point2D;
 import breakout.model.physics.Vector2D;
+import javafx.geometry.Point2D;
 
 /**
  * Defines a power up game object. A power up is an object that modifies the

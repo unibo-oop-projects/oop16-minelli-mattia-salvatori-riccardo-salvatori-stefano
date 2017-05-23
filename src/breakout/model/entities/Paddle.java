@@ -3,8 +3,8 @@ package breakout.model.entities;
 import java.util.List;
 
 import breakout.model.physics.MyBoundingBox;
-import javafx.geometry.Point2D;
 import breakout.model.physics.Vector2D;
+import javafx.geometry.Point2D;
 
 /**
  * A simple class to define the paddle used by the player.
