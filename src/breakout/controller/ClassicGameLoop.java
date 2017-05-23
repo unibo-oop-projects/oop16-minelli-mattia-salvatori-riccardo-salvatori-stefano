@@ -1,11 +1,18 @@
 package breakout.controller;
 
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+
 import breakout.model.ClassicMode;
+import breakout.model.GameStatus;
 import breakout.model.Model;
 import breakout.model.entities.Brick;
+import breakout.model.entities.Paddle;
+import breakout.model.entities.Wall;
 import breakout.model.levels.DecoratedLevel;
+import breakout.model.physics.GameObject;
 import breakout.view.ClassicGameScene;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.Images;
@@ -18,9 +25,8 @@ import javafx.scene.image.Image;
  * 
  *
  */
-public class ClassicGameLoop extends AnimationTimer {
+public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
 
-    private static ClassicGameLoop gameloop;
     private static final float TIME_STEP = 0.01667f;
 
     private final ClassicGameScene gameScene;
@@ -33,6 +39,9 @@ public class ClassicGameLoop extends AnimationTimer {
     private final Image paddle = Images.getImages().getColoredImage(ColoredEntities.PADDLES, Colors.CLASSICRED);
     private final Image wall = Images.getImages().getColoredImage(ColoredEntities.SIMPLE_BRICKS, Colors.CLASSICGREY);
 
+    // Input
+    private final InputHandler inputHandler;
+
     /**
      * 
      * @param gameScene
@@ -42,15 +51,31 @@ public class ClassicGameLoop extends AnimationTimer {
      */
     public ClassicGameLoop(final ClassicGameScene gameScene, final DecoratedLevel level) {
         super();
-        this.model = Model.createClassicGame(level);
+        this.model = Model.createClassicGame(Arrays.asList(level, level));
         this.lastTime = 0;
         this.gameScene = gameScene;
-        gameloop = this;
         level.getBricksWithColors().forEach(pair -> {
             final Brick brick = pair.getKey();
             final Colors color = pair.getValue();
             bricks.put(brick, Images.getImages().getColoredImage(ColoredEntities.SIMPLE_BRICKS, color));
         });
+
+        // Input
+        this.inputHandler = input -> {
+            switch (input) {
+            case RIGHT:
+                this.model.getPaddle().moveRight();
+                break;
+            case LEFT:
+                this.model.getPaddle().moveLeft();
+                break;
+            case START:
+                this.model.start();
+                break;
+            default:
+                break;
+            }
+        };
     }
 
     /**
@@ -58,29 +83,10 @@ public class ClassicGameLoop extends AnimationTimer {
      *            current time
      */
     public void handle(final long now) {
-        if (!this.gameScene.getInputs().isEmpty()) {
-            switch (this.gameScene.getInputs().get(0)) {
-            case RIGHT:
-                this.model.getPaddle().moveRight();
-                this.model.start();
-                break;
-            case LEFT:
-                this.model.getPaddle().moveLeft();
-                this.model.start();
-                break;
-            case ESCAPE:
-                if (this.running) {
-                    this.gameScene.pause();
-                    this.stop();
-                } else {
-                    this.start();
-                }
-                break;
-            default:
-                break;
-            }
-        }
-        if (this.lastTime == 0) {
+
+        this.inputHandler.resolveAll(this.gameScene.getInputs());
+
+        if (this.lastTime == 0 || model.getGameStatus().equals(GameStatus.Won)) {
             this.lastTime = now;
             return;
         }
@@ -90,11 +96,10 @@ public class ClassicGameLoop extends AnimationTimer {
         accumulatedTime += secondsElapsedCapped;
         this.lastTime = now;
         while (accumulatedTime >= TIME_STEP) {
-            model.checkCollisions();
+            this.playSounds(model.checkCollisions());
             model.updateAll(TIME_STEP);
             accumulatedTime -= TIME_STEP;
         }
-
         final Thread render = new Thread() {
             public void run() {
                 gameScene.clearCanvas(null);
@@ -116,10 +121,31 @@ public class ClassicGameLoop extends AnimationTimer {
 
                 gameScene.updateScore(model.getScore());
                 gameScene.updateLife(model.getLife());
-                gameScene.updateLevel("1");
+                try {
+                    this.join();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
             }
         };
         Platform.runLater(render);
+    }
+
+    /**
+     * Play the sounds for the given collisions
+     * 
+     * @param collisions
+     *            the list of collisions to be handled
+     */
+    private void playSounds(final List<GameObject> collisions) {
+        collisions.forEach(object -> {
+            if (object instanceof Brick) {
+                Controller.get().playSound(Sounds.get().getSound(Sounds.AvailableSounds.CLASSIC_BRICK_HIT));
+            } else if (object instanceof Paddle || object instanceof Wall) {
+                Controller.get().playSound(Sounds.get().getSound(Sounds.AvailableSounds.CLASSIC_PADDLE_HIT));
+            }
+        });
+        collisions.clear();
     }
 
     /**
@@ -142,14 +168,6 @@ public class ClassicGameLoop extends AnimationTimer {
     public void start() {
         this.running = true;
         super.start();
-    }
-
-    /**
-     * 
-     * @return This gameloop
-     */
-    public static ClassicGameLoop getCurrentGameLoop() {
-        return gameloop;
     }
 
 }

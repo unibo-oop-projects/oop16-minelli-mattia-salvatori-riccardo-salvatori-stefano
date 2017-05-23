@@ -9,7 +9,12 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import breakout.model.AdvancedMode;
+import breakout.model.GameStatus;
+import breakout.model.Model;
 import breakout.model.entities.Brick;
+import breakout.model.entities.Paddle;
+import breakout.model.entities.Projectile;
+import breakout.model.entities.Wall;
 import breakout.model.levels.DecoratedLevel;
 import breakout.model.physics.GameObject;
 import breakout.view.AdvancedGameScene;
@@ -20,20 +25,21 @@ import breakout.view.utils.ViewUtils;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.scene.image.Image;
-import breakout.model.Model;
+import javafx.scene.media.AudioClip;
 
 /**
  */
 public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
 
     private static final float TIME_STEP = 0.008334f;
+    private static final int SHOW_SPACE_TIME = 2000;
 
     private final AdvancedGameScene gameScene;
     private final AdvancedMode model;
     private float lastTime;
     private float accumulatedTime;
     private boolean running;
-    //private boolean gameStarted;
+    private boolean gameStarted;
     private final Map<Brick, List<Image>> bricks = new HashMap<>();
     private final Image ball;
     private final Image ballFire = Images.getImages().getColoredImage(ColoredEntities.BALLS, Colors.FIRE);
@@ -41,6 +47,10 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
     private final Image projectile = new Image(ViewUtils.getPath("/Images/PowerUps/Projectile.png"));
     private final Iterator<DecoratedLevel> levels;
     private DecoratedLevel currentLevel;
+
+    // Input
+
+    private final InputHandler inputHandler;
 
     /**
      * 
@@ -57,6 +67,22 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
         this.paddle = Controller.get().getPaddleImage();
         this.currentLevel = this.levels.next();
         this.loadBrickImages();
+
+        this.inputHandler = input -> {
+            switch (input) {
+            case RIGHT:
+                this.model.getPaddle().moveRight();
+                break;
+            case LEFT:
+                this.model.getPaddle().moveLeft();
+                break;
+            case START:
+                this.model.start();
+                break;
+            default:
+                break;
+            }
+        };
     }
 
     /**
@@ -64,29 +90,10 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
      *            current time
      */
     public void handle(final long now) {
-        if (!this.gameScene.getInputs().isEmpty()) {
-            switch (this.gameScene.getInputs().get(0)) {
-            case RIGHT:
-                this.model.getPaddle().moveRight();
-                break;
-            case LEFT:
-                this.model.getPaddle().moveLeft();
-                break;
-            case D:
-                this.model.getPaddle().moveRight();
-                break;
-            case A:
-                this.model.getPaddle().moveLeft();
-                break;
-            case SPACE:
-                this.model.start();
-                break;
-            default:
-                break;
-            }
 
-        }
-        if (this.lastTime == 0) {
+        this.inputHandler.resolveAll(this.gameScene.getInputs());
+
+        if (this.lastTime == 0 || model.getGameStatus().equals(GameStatus.Won)) {
             this.lastTime = now;
             return;
         }
@@ -101,6 +108,20 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
             model.updateAll(TIME_STEP);
             accumulatedTime -= TIME_STEP;
         }
+
+        collisions.forEach(collision -> {
+            if (collision instanceof Brick) {
+                Controller.get().playSound(new AudioClip(ViewUtils.getPath("/Sounds/FX/Classic_bop.wav")));
+            } else if (collision instanceof Paddle) {
+                Controller.get().playSound(new AudioClip(ViewUtils.getPath("/Sounds/FX/Classic_bip.wav")));
+            } else if (collision instanceof Wall) {
+                Controller.get().playSound(new AudioClip(ViewUtils.getPath("/Sounds/FX/Pop.wav")));
+            } else if (collision instanceof Projectile) {
+                Controller.get().playSound(new AudioClip(ViewUtils.getPath("/Sounds/FX/Fuzzsound-bullet.wav")));
+            }
+        });
+        collisions.clear();
+
         if (!this.model.getCurrentLevel().equals(this.currentLevel) && this.levels.hasNext()) {
             this.currentLevel = this.levels.next();
             this.loadBrickImages();
@@ -108,10 +129,13 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
         final Thread render = new Thread() {
             public void run() {
 
+                if (!gameStarted) {
+                    gameScene.showText("Press Space to Start", SHOW_SPACE_TIME);
+                    gameStarted = true;
+                }
+
                 // Clear the canvas and draw the background image of the level
                 gameScene.clearCanvas(currentLevel.getBackgroundImage());
-
-                collisions.clear();
 
                 // Draw all bricks still present in the level
                 model.getBricks().forEach(b -> {
@@ -151,11 +175,12 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
                 gameScene.updateScore(model.getScore());
                 gameScene.updateLife(model.getLife());
                 gameScene.updateLevel(currentLevel.getName());
-                /*if (!gameStarted) {
-                    gameScene.showText("Press Space to Start", 2000);
-                    gameStarted = true;
 
-                }*/
+                try {
+                    this.join();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
             }
         };
         Platform.runLater(render);
@@ -171,7 +196,6 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
     @Override
     public synchronized void stop() {
         if (this.running) {
-            this.model.pause();
             this.running = false;
             this.lastTime = 0;
             this.accumulatedTime = 0;
@@ -181,12 +205,11 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
 
     @Override
     public void start() {
-        this.model.start();
         this.running = true;
         super.start();
     }
 
-    /*
+    /**
      * Load the brick images according to the level that has to be played
      */
     private void loadBrickImages() {
