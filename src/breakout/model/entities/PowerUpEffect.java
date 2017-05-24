@@ -75,19 +75,20 @@ public enum PowerUpEffect implements PowerUpFunction {
 
             @Override
             public void run() {
-                if (m.getGameStatus().equals(GameStatus.Running)) {
+                final GameStatus modelStatus = m.getGameStatus();
+                if (modelStatus.equals(GameStatus.Running)) {
                     repetitions++;
                     if ((repetitions > 10)) {
                         t.cancel();
                     } else {
                         m.bulletSpawn();
                     }
-                } else if (m.getGameStatus().equals(GameStatus.Dead)) {
+                } else if (modelStatus.equals(GameStatus.Dead) || modelStatus.equals(GameStatus.Over)) {
                     this.cancel();
                     // repetitions = 10;
                 }
             }
-        }, 0, 500); //FIXME Thread keeps running after application is closed
+        }, 0, 500); // FIXME Thread keeps running after application is closed
     }, m -> {
     }, 5);
 

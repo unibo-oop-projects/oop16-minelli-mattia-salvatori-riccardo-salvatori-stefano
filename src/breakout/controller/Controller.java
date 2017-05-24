@@ -6,15 +6,13 @@ import java.util.List;
 
 import breakout.controller.levels.LevelManager;
 import breakout.model.ClassicFactory;
-import breakout.model.entities.BrickImpl;
 import breakout.model.entities.BrickType;
 import breakout.model.entities.Wall.WallPos;
 import breakout.model.levels.DecoratedLevel;
-import breakout.model.levels.LevelEditorImpl;
+import breakout.model.levels.LevelImpl;
 import breakout.view.AdvancedGameScene;
 import breakout.view.ClassicGameScene;
 import breakout.view.graphics.Colors;
-import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.scene.media.AudioClip;
 import javafx.util.Pair;
@@ -23,11 +21,8 @@ import javafx.util.Pair;
  * 
  */
 public final class Controller {
-    private static final int BRICK_PER_ROW = 1;
+    private static final int BRICK_PER_ROW = 19;
     private static final int ROWS = 6;
-    private static final double WALL_WIDTH = 61;
-    private static final double BRICK_WIDTH = 60;
-    private static final double BRICK_HEIGHT = 25.5;
 
     private static final Controller SINGLETON = new Controller();
 
@@ -41,7 +36,6 @@ public final class Controller {
         this.levelManager = new LevelManager();
 
     }
-
 
     /**
      * Getter for the singleton.
@@ -85,12 +79,12 @@ public final class Controller {
      */
 
     public void startClassicGame(final ClassicGameScene scene) {
-        final LevelEditorImpl classicLevel = new LevelEditorImpl();
+        final LevelImpl classicLevel = new LevelImpl();
         for (int i = 0; i < ROWS; i++) {
             Colors color = null;
             BrickType type = null;
-            for (int j = 0; j < BRICK_PER_ROW; j++) {
-                switch(i) {
+            for (int j = 1; j <= BRICK_PER_ROW; j++) {
+                switch (i) {
                 case 0:
                     color = Colors.CLASSICRED;
                     type = BrickType.SEVEN_CLASSIC;
@@ -119,9 +113,7 @@ public final class Controller {
                     color = Colors.CLASSICBLUE;
                     type = BrickType.ONE_CLASSIC;
                 }
-                new BrickImpl(type, new Point2D((j + 1) * BRICK_WIDTH + WALL_WIDTH, (i + 3) * BRICK_HEIGHT + 128),
-                        BRICK_WIDTH, BRICK_HEIGHT);
-                classicLevel.addBrick(new Pair<>(i + 3, j + 1), type, color);
+                classicLevel.addBrick(new Pair<>(i + 3, j), type, color);
             }
         }
         classicLevel.addWall(ClassicFactory.get().createWall(WallPos.UP), Colors.CLASSICGREY);
@@ -203,6 +195,5 @@ public final class Controller {
     public void playSound(final AudioClip sound) {
         sound.play();
     }
-
 
 }

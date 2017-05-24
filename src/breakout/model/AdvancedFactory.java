@@ -46,7 +46,7 @@ public final class AdvancedFactory implements GameObjectFactory {
         /**
          * Advanced brick constants.
          */
-        BRICK_WIDTH(63.5), BRICK_HEIGHT(25.5);
+        BRICK_WIDTH(61), BRICK_HEIGHT(25.5);
 
         private double value;
 

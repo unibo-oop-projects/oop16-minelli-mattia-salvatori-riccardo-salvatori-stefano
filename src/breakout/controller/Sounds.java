@@ -9,7 +9,7 @@ import breakout.view.utils.ViewUtils;
 import javafx.scene.media.AudioClip;
 
 /**
- * Class for sounds.
+ * Class that play sounds of the game.
  *
  */
 public final class Sounds {
@@ -23,11 +23,32 @@ public final class Sounds {
         /**
          * 
          */
-        CLASSIC_PADDLE_HIT("/Sounds/FX/Classic_bip.wav"),
+        PADDLE_HIT("/Sounds/FX/Classic_bip.wav"),
+
         /**
          * 
          */
-        CLASSIC_BRICK_HIT("/Sounds/FX/Classic_bop.wav");
+        BRICK_HIT("/Sounds/FX/Classic_bop.wav"),
+
+        /**
+         * 
+         */
+        POWER_UP("/Sounds/FX/PowerUP.wav"),
+
+        /**
+         * 
+         */
+        BRICK_CRACK("/Sounds/FX/Crack.wav"),
+
+        /**
+         * 
+         */
+        UNBREAKABLE_HIT("/Sounds/FX/Metal_hit.wav"),
+
+        /**
+         * 
+         */
+        PROJECTILE_EXPLOSION("/Sounds/FX/Fuzzsound-bullet.wav");
 
         private final String path;
 
