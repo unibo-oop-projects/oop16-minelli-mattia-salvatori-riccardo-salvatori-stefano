@@ -38,9 +38,9 @@ public class TitledChoiceBox<T> extends Group {
         this.box.setSpacing(spacing);
     }
 
-    public void setTextStyle(final Font font, final String style) {
+    public void setTextStyle(final Font font, final String Id) {
         this.title.setFont(font);
-        this.title.setStyle(style);
+        this.title.setId(Id);
     }
 
 }

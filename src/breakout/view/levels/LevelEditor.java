@@ -13,7 +13,7 @@ import breakout.model.entities.BrickStructure;
 import breakout.model.entities.BrickType;
 import breakout.model.levels.Grid;
 import breakout.model.levels.LevelBuilder;
-import breakout.model.levels.LevelEditorImpl;
+import breakout.model.levels.LevelImpl;
 import breakout.view.MainMenu;
 import breakout.view.graphics.Backgrounds;
 import breakout.view.graphics.Colors;
@@ -224,7 +224,7 @@ public class LevelEditor extends Scene {
 
         this.save.setOnMouseClicked(e -> {
             try {
-                final LevelEditorImpl level = new LevelBuilder().list(listaBrick)
+                final LevelImpl level = new LevelBuilder().list(listaBrick)
                                                                 .name(this.levelName.getTextField().getText())
                                                                 .background(this.background.getChoiceBox().getValue())
                                                                 .spawnProb(Integer.parseInt(
@@ -259,7 +259,7 @@ public class LevelEditor extends Scene {
                 final Optional<String> fileName = loadlLevel.showAndWait();
                 if (fileName.isPresent()) {
                     try {
-                        final LevelEditorImpl level = (LevelEditorImpl) l.loadLevel(fileName.get());
+                        final LevelImpl level = (LevelImpl) l.loadLevel(fileName.get());
                         refresh();
                         this.listaBrick = level.getGrid();
 
