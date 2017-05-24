@@ -46,6 +46,17 @@
     -fx-background-size: stretch;
 }
 
+/* Classic Game */
+
+#classic_text {
+	-fx-fill: grey;
+}
+#classic_pane {
+	-fx-background-color: black;
+}
+#classic_stats {
+	
+}
 
 /*Advanced Game */
 #black_white_gradient{
@@ -65,7 +76,20 @@
 	-fx-border-color:white;
 	-fx-border-width:3.0;
 }
- 
+#advanced_text {
+	-fx-fill: white;
+	-fx-stroke: black;
+	-fx-stroke-width: 1.0;
+}
+#advanced_pane {
+	-fx-background-color: #060606;
+}
+#advanced_stats {
+	-fx-background-image: url("file:res/Images/statsBackground.png");
+	-fx-background-size:stretch;
+	-fx-border-color: black;
+	-fx-border-width:3.0;
+}
 /* Choose Scene */
 #arrow{
 	

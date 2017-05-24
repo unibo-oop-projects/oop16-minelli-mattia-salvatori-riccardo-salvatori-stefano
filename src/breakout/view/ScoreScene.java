@@ -1,8 +1,12 @@
 package breakout.view;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
+import breakout.controller.ScoreManager;
 import breakout.view.graphics.GraphicStyle;
 import breakout.view.utils.CustomButton;
 import breakout.view.utils.SwitchBox;
@@ -45,12 +49,6 @@ public class ScoreScene extends Scene {
     private final List<Text> mode = Arrays.asList(new Text("Advanced"), new Text("Classic"));
     private final SwitchBox<Text> modeChooser = new SwitchBox<>(LEFT_ARROW, mode, RIGHT_ARROW);
     private final GridPane scores = new GridPane();
-    private final List<Pair<Text, Text>> advancedScore = Arrays.asList(new Pair<>(new Text("1Ciao"), new Text("150")),
-            new Pair<>(new Text("2Ciao"), new Text("250")), new Pair<>(new Text("3Ciao"), new Text("350")));
-    private final List<Pair<Text, Text>> classicScore = Arrays.asList(
-            new Pair<>(new Text("Classic1Ciao"), new Text("214")),
-            new Pair<>(new Text("Classic2Ciao"), new Text("102")),
-            new Pair<>(new Text("Classic3Ciao"), new Text("8521")));
     private final CustomButton exit = new CustomButton(BUTTON_SHAPE, "Back");
     private final AnchorPane mainPane = new AnchorPane(modeChooser, exit);
     private final GraphicStyle style;
@@ -65,15 +63,28 @@ public class ScoreScene extends Scene {
      */
     public ScoreScene(final Stage mainStage, final GraphicStyle style) {
         super(new StackPane(), mainStage.getWidth(), mainStage.getHeight());
+        final List<Pair<Text, Text>> advancedScore = new ArrayList<>();
+        final List<Pair<Text, Text>> classicScore = new ArrayList<>();
+        final ScoreManager scoreManager = new ScoreManager();
+        try {
+            advancedScore.addAll(scoreManager.loadAdvancedScore().getOrderedScores().stream().map(
+                    pair -> new Pair<Text, Text>(new Text(pair.getKey()), new Text(pair.getValue().toString())))
+                                             .collect(Collectors.toList()));
+            classicScore.addAll(scoreManager.loadClassicScore().getOrderedScores().stream().map(
+                    pair -> new Pair<Text, Text>(new Text(pair.getKey()), new Text(pair.getValue().toString())))
+                                            .collect(Collectors.toList()));
+        } catch (ClassNotFoundException | IOException e1) {
+            e1.printStackTrace();
+        }
         this.style = style;
         this.changeScoreGrid(advancedScore);
         this.modeChooser.getLeftArrow().setId("arrow");
         this.modeChooser.getLeftArrow().setOnMousePressed(e -> {
             this.modeChooser.showPreviousItem();
             if (this.modeChooser.getCurrent().equals(this.mode.get(0))) {
-                this.changeScoreGrid(this.advancedScore);
+                this.changeScoreGrid(advancedScore);
             } else {
-                this.changeScoreGrid(this.classicScore);
+                this.changeScoreGrid(classicScore);
             }
 
         });
@@ -81,15 +92,15 @@ public class ScoreScene extends Scene {
         this.modeChooser.getRightArrow().setOnMousePressed(e -> {
             this.modeChooser.showNextItem();
             if (this.modeChooser.getCurrent().equals(this.mode.get(0))) {
-                this.changeScoreGrid(this.advancedScore);
+                this.changeScoreGrid(advancedScore);
             } else {
-                this.changeScoreGrid(this.classicScore);
+                this.changeScoreGrid(classicScore);
             }
         });
 
         this.modeChooser.getToSwitch().stream().forEach(n -> {
             n.setFont(style.getFont(FONT_SIZE));
-            n.setStyle(style.getTextStyle());
+            n.setId(style.getTextStyle());
         });
         HBox.setMargin(this.modeChooser.getLeftArrow(), new Insets(ARROW_TOP_MARGIN, 0, 0, ARROW_LEFT_MARGIN));
         HBox.setMargin(this.modeChooser.getRightArrow(), new Insets(ARROW_TOP_MARGIN, 0, 0, ARROW_LEFT_MARGIN));
@@ -106,9 +117,10 @@ public class ScoreScene extends Scene {
                 new ColumnConstraints(mainStage.getWidth() / 3));
         this.scores.relocate(SCORE_POSITION_X, this.modeChooser.getBoundsInLocal().getHeight());
         this.mainPane.getChildren().add(scores);
-        this.mainPane.setStyle(style.mainPaneStyle());
+        this.mainPane.setId(style.mainPaneStyle());
         this.setRoot(mainPane);
         this.getStylesheets().add("stylesheet.css");
+        this.getStylesheets().add(style.getCSS());
     }
 
     private void changeScoreGrid(final List<Pair<Text, Text>> toShow) {
@@ -116,8 +128,8 @@ public class ScoreScene extends Scene {
         toShow.stream().forEach(p -> {
             p.getKey().setFont(style.getFont(FONT_SIZE));
             p.getValue().setFont(style.getFont(FONT_SIZE));
-            p.getKey().setStyle(style.getTextStyle());
-            p.getValue().setStyle(style.getTextStyle());
+            p.getKey().setId(style.getTextStyle());
+            p.getValue().setId(style.getTextStyle());
             this.scores.add(p.getKey(), 0, toShow.indexOf(p));
             this.scores.add(p.getValue(), 1, toShow.indexOf(p));
         });

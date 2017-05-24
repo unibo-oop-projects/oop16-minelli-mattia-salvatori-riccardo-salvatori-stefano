@@ -1,14 +1,18 @@
 package breakout.view;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
 import breakout.controller.Controller;
+import breakout.controller.ScoreManager;
 import breakout.view.graphics.GraphicStyle;
 import breakout.view.utils.CustomButton;
 import breakout.view.utils.ViewUtils;
+import javafx.application.Platform;
 import javafx.geometry.HPos;
+import javafx.scene.CacheHint;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -62,9 +66,14 @@ public final class AdvancedGameScene extends AbstractGameScene {
         this.generateInvisibleLives();
         this.generateInvisiblePowerUps();
         this.score.setFont(style.getFont(FONT_SIZE));
-        this.score.setStyle(style.getTextStyle());
+        this.score.setId(style.getTextStyle());
+        this.score.setCache(true);
+        this.score.setCacheHint(CacheHint.SPEED);
+
         this.levelName.setFont(style.getFont(FONT_SIZE));
-        this.levelName.setStyle(style.getTextStyle());
+        this.levelName.setId(style.getTextStyle());
+        this.levelName.setCache(true);
+        this.levelName.setCacheHint(CacheHint.SPEED);
         this.backMenu.setImage(
                 new Image(ViewUtils.getPath("/Images/Menu_Button.png"), c.getWidth(), c.getHeight(), true, true));
         this.backMenu.setShapeStroke(StrokeType.OUTSIDE, 2, Color.WHITE);
@@ -79,6 +88,8 @@ public final class AdvancedGameScene extends AbstractGameScene {
                 this.unPause();
             }
         });
+        this.backMenu.setCache(true);
+        this.backMenu.setCacheHint(CacheHint.SPEED);
         this.getStatsContainer().setPrefWidth(mainStage.getWidth());
         this.getStatsContainer().add(score, 0, 0);
         this.getStatsContainer().add(lifePane, 1, 0);
@@ -97,7 +108,7 @@ public final class AdvancedGameScene extends AbstractGameScene {
         backMenuWidth.setPercentWidth(MENU_COLUMN_WIDTH);
         backMenuWidth.setHalignment(HPos.RIGHT);
         this.getStatsContainer().getColumnConstraints().addAll(scoreWidth, lifeWidth, levelWidth, backMenuWidth);
-        this.getStatsContainer().setStyle(style.statsContainerStyle());
+        this.getStatsContainer().setId(style.statsContainerStyle());
         // final AdvancedMode model = new
         // AdvancedMode(Arrays.asList(this.classicLevel2, this.classicLevel));
         Controller.get().startAdvancedGame(this);
@@ -168,19 +179,28 @@ public final class AdvancedGameScene extends AbstractGameScene {
      * Creates a new dialog box where the player can save his score.
      */
     public void gameFinished() {
-        Controller.get().pause();
-        final EndGameDialog endGame = new EndGameDialog(this.score.getText());
-        endGame.showAndWait().ifPresent(name -> {
-            if (!name.equals("")) {
-                // TODO passare nome al controller
-                System.out.println("Your name: " + name);
-                this.mainStage.setScene(new MainMenu(this.mainStage));
-            } else {
-                endGame.close();
-                this.gameFinished();
+        Platform.runLater(new Runnable() {
+            @Override
+            public void run() {
+                final ScoreManager s = new ScoreManager();
+                final EndGameDialog endGame = new EndGameDialog(score.getText());
+                endGame.showAndWait().ifPresent(name -> {
+                    if (!name.equals("")) {
+                        try {
+                            s.saveAdvancedScore(name, Integer.parseInt(score.getText()));
+                        } catch (NumberFormatException | IOException e) {
+                            e.printStackTrace();
+                        }
+                        mainStage.setScene(new MainMenu(mainStage));
+                    } else {
+                        endGame.close();
+                        gameFinished();
+                    }
+                });
+                mainStage.setScene(new MainMenu(mainStage));
             }
         });
-        this.mainStage.setScene(new MainMenu(this.mainStage));
+
     }
 
     private void generateInvisibleLives() {

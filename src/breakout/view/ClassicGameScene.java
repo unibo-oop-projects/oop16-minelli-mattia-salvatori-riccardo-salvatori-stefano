@@ -3,6 +3,7 @@ package breakout.view;
 import breakout.controller.Controller;
 import breakout.view.graphics.GraphicStyle;
 import javafx.geometry.HPos;
+import javafx.scene.CacheHint;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -52,14 +53,15 @@ public final class ClassicGameScene extends AbstractGameScene {
         levelWidth.setHalignment(HPos.CENTER);
         this.getStatsContainer().getColumnConstraints().addAll(scoreWidth, lifeWidth, levelWidth);
         this.score.setFont(style.getFont(TEXT_SIZE));
-        this.score.setStyle(style.getTextStyle());
-
+        this.score.setId(style.getTextStyle());
         this.level.setFont(style.getFont(TEXT_SIZE));
-        this.level.setStyle(style.getTextStyle());
-
+        this.level.setId(style.getTextStyle());
+        this.level.setCache(true);
+        this.level.setCacheHint(CacheHint.SPEED);
         this.life.setFont(style.getFont(TEXT_SIZE));
-        this.life.setStyle(style.getTextStyle());
-
+        this.life.setId(style.getTextStyle());
+        this.life.setCache(true);
+        this.life.setCacheHint(CacheHint.SPEED);
 
         this.exit.setOnMousePressed(event -> {
             Controller.get().pause();
@@ -72,11 +74,11 @@ public final class ClassicGameScene extends AbstractGameScene {
         this.getCenterPane().getChildren().add(resume);
         this.getCenterPane().getChildren().add(exit);
         this.resume.setVisible(false);
-        this.resume.setStyle(style.getTextStyle());
+        this.resume.setId(style.getTextStyle());
         this.resume.setFont(style.getFont(TEXT_SIZE));
         this.resume.relocate(RESUME_POSITION_X, RESUME_POSITION_Y);
         this.exit.setVisible(false);
-        this.exit.setStyle(style.getTextStyle());
+        this.exit.setId(style.getTextStyle());
         this.exit.setFont(style.getFont(TEXT_SIZE));
         this.exit.relocate(EXIT_POSITION_X, EXIT_POSITION_Y);
         Controller.get().startClassicGame(this);

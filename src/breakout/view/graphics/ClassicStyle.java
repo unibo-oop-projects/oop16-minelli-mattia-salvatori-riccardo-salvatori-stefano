@@ -14,17 +14,22 @@ public class ClassicStyle implements GraphicStyle {
 
     @Override
     public String getTextStyle() {
-        return "-fx-fill: grey";
+        return "classic_text";
     }
 
     @Override
     public String mainPaneStyle() {
-        return "-fx-background-color: black";
+        return "classic_pane";
     }
 
     @Override
     public String statsContainerStyle() {
         return "";
+    }
+
+    @Override
+    public String getCSS() {
+        return "stylesheet.css";
     }
 
 }

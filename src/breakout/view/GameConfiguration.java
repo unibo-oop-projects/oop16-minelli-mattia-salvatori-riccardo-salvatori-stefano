@@ -74,14 +74,14 @@ public final class GameConfiguration extends Scene {
      */
     public GameConfiguration(final Stage mainStage, final GraphicStyle style) {
         super(new StackPane(), mainStage.getWidth(), mainStage.getHeight());
-        this.mainPane.setStyle(style.mainPaneStyle());
-        this.playerLabel.setStyle(style.getTextStyle());
+        this.mainPane.setId(style.mainPaneStyle());
+        this.playerLabel.setId(style.getTextStyle());
         this.playerLabel.setFont(style.getFont(TEXT_SIZE));
         this.player.setSpacing(TEXT_BOX_SPACING);
         this.levels.relocate(0, mainStage.getHeight() / 4);
         this.editLevel.relocate(0, mainStage.getHeight() / 4);
         this.levels.setSpacing(TEXT_BOX_SPACING);
-        this.levelLabel.setStyle(style.getTextStyle());
+        this.levelLabel.setId(style.getTextStyle());
         this.levelLabel.setFont(style.getFont(TEXT_SIZE));
 
         this.play.setTextFont(style.getFont(TEXT_SIZE));
@@ -112,6 +112,7 @@ public final class GameConfiguration extends Scene {
         this.levelLineRight.setTranslateY(translateLine);
         this.setRoot(this.mainPane);
         this.getStylesheets().add("stylesheet.css");
+        this.getStylesheets().add(style.getCSS());
     }
 
     /**

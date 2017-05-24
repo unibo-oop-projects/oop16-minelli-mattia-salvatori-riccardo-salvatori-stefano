@@ -52,17 +52,21 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
         this.mainPane.setTop(statsContainer);
         this.mainPane.setPrefSize(this.mainStage.getWidth(), this.mainStage.getHeight());
         this.statsContainer.setMaxWidth(this.mainStage.getWidth());
+        this.statsContainer.setCache(true);
+        this.statsContainer.setCacheHint(CacheHint.SPEED);
+        this.statsContainer.setCacheShape(true);
         this.centerText.setFont(style.getFont(this.centerTextSize()));
-        this.centerText.setStyle(style.getTextStyle());
+        this.centerText.setId(style.getTextStyle());
         this.centerText.setVisible(false);
+        this.centerText.setCache(true);
+        this.centerText.setCacheHint(CacheHint.SPEED);
         this.canvas.setHeight(this.mainStage.getHeight());
         this.canvas.setWidth(this.mainStage.getWidth());
-        this.canvas.setCache(true);
-        this.canvas.setCacheHint(CacheHint.SPEED);
         this.mainPane.setCenter(this.centerPane);
         this.setRoot(mainPane);
-        this.mainPane.setStyle(style.mainPaneStyle());
+        this.mainPane.setId(style.mainPaneStyle());
         this.getStylesheets().add(CSS);
+        this.getStylesheets().add(style.getCSS());
 
         // Inputs
         this.setOnKeyPressed(event -> {

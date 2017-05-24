@@ -8,15 +8,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import breakout.controller.Sounds.AvailableSounds;
 import breakout.model.AdvancedMode;
 import breakout.model.GameStatus;
 import breakout.model.Model;
 import breakout.model.entities.Brick;
+import breakout.model.entities.BrickStructure;
 import breakout.model.entities.Paddle;
+import breakout.model.entities.PowerUp;
 import breakout.model.entities.Projectile;
 import breakout.model.entities.Wall;
 import breakout.model.levels.DecoratedLevel;
-import breakout.model.physics.GameObject;
 import breakout.view.AdvancedGameScene;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.Images;
@@ -31,7 +33,7 @@ import javafx.scene.media.AudioClip;
  */
 public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
 
-    private static final float TIME_STEP = 0.008334f;
+    private static final float TIME_STEP = 0.01667f;
     private static final int SHOW_SPACE_TIME = 2000;
 
     private final AdvancedGameScene gameScene;
@@ -51,6 +53,7 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
     // Input
 
     private final InputHandler inputHandler;
+    private final SoundManager soundManager;
 
     /**
      * 
@@ -83,6 +86,28 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
                 break;
             }
         };
+
+        this.soundManager = object -> {
+            if (object instanceof Brick) {
+                if (((Brick) object).getType().getStructure().equals(BrickStructure.UNBREAKABLE)) {
+                    Sounds.get().getSound(AvailableSounds.UNBREAKABLE_HIT).play();
+                } else if (((Brick) object).getType().getStructure().equals(BrickStructure.HARD)) {
+                    Sounds.get().getSound(AvailableSounds.BRICK_CRACK).play();
+                } else {
+                    Sounds.get().getSound(AvailableSounds.BRICK_HIT).play();
+                }
+            } else if (object instanceof Paddle) {
+                Sounds.get().getSound(AvailableSounds.PADDLE_HIT).play();
+                Controller.get().playSound(new AudioClip(ViewUtils.getPath("/Sounds/FX/Classic_bip.wav")));
+            } else if (object instanceof Wall) {
+                Sounds.get().getSound(AvailableSounds.PADDLE_HIT).play();
+            } else if (object instanceof Projectile) {
+                Sounds.get().getSound(AvailableSounds.PROJECTILE_EXPLOSION).play();
+            } else if (object instanceof PowerUp) {
+                Sounds.get().getSound(AvailableSounds.POWER_UP).play();
+            }
+        };
+
     }
 
     /**
@@ -102,26 +127,15 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
         final float secondsElapsedCapped = Math.min(elapsed, Float.MAX_VALUE);
         accumulatedTime += secondsElapsedCapped;
         this.lastTime = now;
-        final List<GameObject> collisions = new ArrayList<>();
         while (accumulatedTime >= TIME_STEP) {
-            collisions.addAll(model.checkCollisions());
+            this.soundManager.playAll(model.checkCollisions());
             model.updateAll(TIME_STEP);
             accumulatedTime -= TIME_STEP;
         }
-
-        collisions.forEach(collision -> {
-            if (collision instanceof Brick) {
-                Controller.get().playSound(new AudioClip(ViewUtils.getPath("/Sounds/FX/Classic_bop.wav")));
-            } else if (collision instanceof Paddle) {
-                Controller.get().playSound(new AudioClip(ViewUtils.getPath("/Sounds/FX/Classic_bip.wav")));
-            } else if (collision instanceof Wall) {
-                Controller.get().playSound(new AudioClip(ViewUtils.getPath("/Sounds/FX/Pop.wav")));
-            } else if (collision instanceof Projectile) {
-                Controller.get().playSound(new AudioClip(ViewUtils.getPath("/Sounds/FX/Fuzzsound-bullet.wav")));
-            }
-        });
-        collisions.clear();
-
+        if (model.getGameStatus().equals(GameStatus.Over)) {
+            super.stop();
+            gameScene.gameFinished();
+        }
         if (!this.model.getCurrentLevel().equals(this.currentLevel) && this.levels.hasNext()) {
             this.currentLevel = this.levels.next();
             this.loadBrickImages();

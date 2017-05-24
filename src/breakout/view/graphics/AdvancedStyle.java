@@ -14,18 +14,22 @@ public class AdvancedStyle implements GraphicStyle {
 
     @Override
     public String getTextStyle() {
-        return "-fx-fill: white;-fx-stroke: black;-fx-stroke-width: 1.0";
+        return "advanced_text";
     }
 
     @Override
     public String mainPaneStyle() {
-        return "-fx-background-color: #060606;";
+        return "advanced_pane";
     }
 
     @Override
     public String statsContainerStyle() {
-        return "-fx-background-image: url(\"file:res/Images/statsBackground.png\")" + ";-fx-background-size:stretch"
-                + ";-fx-border-color: black" + ";-fx-border-width:3.0;";
+        return "advanced_stats";
+    }
+
+    @Override
+    public String getCSS() {
+        return "stylesheet.css";
     }
 
 }

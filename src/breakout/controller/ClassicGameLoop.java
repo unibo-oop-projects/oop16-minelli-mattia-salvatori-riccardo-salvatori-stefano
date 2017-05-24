@@ -96,7 +96,8 @@ public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
         accumulatedTime += secondsElapsedCapped;
         this.lastTime = now;
         while (accumulatedTime >= TIME_STEP) {
-            this.playSounds(model.checkCollisions());
+            this.playSounds(model.checkCollisions()); // check collisions and
+                                                      // play audio
             model.updateAll(TIME_STEP);
             accumulatedTime -= TIME_STEP;
         }
@@ -114,8 +115,10 @@ public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
                 });
                 model.getBalls().forEach(b -> gameScene.draw(ball, b.getPosition().getX(), b.getPosition().getY(),
                         b.getBounds().getWidth(), b.getBounds().getHeight()));
+
                 gameScene.draw(paddle, model.getPaddle().getPosition().getX(), model.getPaddle().getPosition().getY(),
                         model.getPaddle().getBounds().getWidth(), model.getPaddle().getBounds().getHeight());
+
                 model.getWalls().forEach(w -> gameScene.draw(wall, w.getPosition().getX(), w.getPosition().getY(),
                         w.getBounds().getWidth(), w.getBounds().getHeight()));
 
@@ -140,9 +143,9 @@ public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
     private void playSounds(final List<GameObject> collisions) {
         collisions.forEach(object -> {
             if (object instanceof Brick) {
-                Controller.get().playSound(Sounds.get().getSound(Sounds.AvailableSounds.CLASSIC_BRICK_HIT));
+                Controller.get().playSound(Sounds.get().getSound(Sounds.AvailableSounds.BRICK_HIT));
             } else if (object instanceof Paddle || object instanceof Wall) {
-                Controller.get().playSound(Sounds.get().getSound(Sounds.AvailableSounds.CLASSIC_PADDLE_HIT));
+                Controller.get().playSound(Sounds.get().getSound(Sounds.AvailableSounds.PADDLE_HIT));
             }
         });
         collisions.clear();

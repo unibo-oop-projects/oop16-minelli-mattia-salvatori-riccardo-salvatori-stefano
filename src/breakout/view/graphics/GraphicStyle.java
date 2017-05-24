@@ -16,21 +16,25 @@ public interface GraphicStyle {
     Font getFont(final double size);
 
     /**
-     * 
-     * @return the style of the text as a css style
+     * @return the ID of the text style in the css (see {@link #getCSS()})
      */
     String getTextStyle();
 
     /**
      *
-     * @return the style of the main pane on the scene as a css style
+     * @return the ID of the main pane style in the css (see {@link #getCSS()})
      */
     String mainPaneStyle();
 
     /**
-     * @return
-     *          the style of the top pane that contains player information during the game
+     * @return the ID style in the css of the top pane that contains player information during
+     *         the game (see {@link #getCSS()})
      */
     String statsContainerStyle();
+
+    /**
+     * @return the css file that contains alle the style IDs
+     */
+    String getCSS();
 
 }
