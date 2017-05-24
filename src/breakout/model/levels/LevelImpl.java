@@ -22,7 +22,7 @@ import javafx.util.Pair;
  * Implementation of a decorated level.
  *
  */
-public final class LevelEditorImpl implements DecoratedLevel, Serializable {
+public final class LevelImpl implements DecoratedLevel, Serializable {
 
     /**
      * 
@@ -39,7 +39,7 @@ public final class LevelEditorImpl implements DecoratedLevel, Serializable {
     /**
      * javadoc.
      */
-    public LevelEditorImpl() {
+    public LevelImpl() {
         this.walls = new HashMap<>();
         this.addWall(AdvancedFactory.get().createWall(WallPos.UP), Colors.CLASSICGREY);
         this.addWall(AdvancedFactory.get().createWall(WallPos.LEFT), Colors.CLASSICGREY);

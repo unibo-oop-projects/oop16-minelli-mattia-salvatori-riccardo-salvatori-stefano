@@ -9,7 +9,7 @@ import javafx.util.Pair;
 
 public class LevelBuilder {
 
-    private final LevelEditorImpl level = new LevelEditorImpl();
+    private final LevelImpl level = new LevelImpl();
 
     public LevelBuilder list(final Grid<Pair<BrickType, Colors>> brickList) throws IllegalArgumentException {
         if (!brickList.isEmpty()) {
@@ -44,7 +44,7 @@ public class LevelBuilder {
         }
     }
 
-    public LevelEditorImpl build() {
+    public LevelImpl build() {
         return this.level;
     }
 }

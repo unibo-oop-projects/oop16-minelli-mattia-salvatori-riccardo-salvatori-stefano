@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 
 import breakout.model.levels.DecoratedLevel;
-import breakout.model.levels.LevelEditorImpl;
+import breakout.model.levels.LevelImpl;
 
 public final class LevelManager {
 
@@ -45,10 +45,10 @@ public final class LevelManager {
         this.availableLevels.add(level);
     }
 
-    public LevelEditorImpl loadLevel(final String fileName) throws IOException, ClassNotFoundException {
+    public LevelImpl loadLevel(final String fileName) throws IOException, ClassNotFoundException {
         final File file = new File(LEVELS_DIR + File.separator + fileName);
         final ObjectInputStream levelReader = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)));
-        final LevelEditorImpl level = (LevelEditorImpl) levelReader.readObject();
+        final LevelImpl level = (LevelImpl) levelReader.readObject();
         levelReader.close();
         return level;
     }
