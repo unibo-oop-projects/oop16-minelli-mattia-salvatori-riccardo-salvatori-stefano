@@ -1,19 +1,11 @@
 package breakout.view;
 
-import breakout.controller.ClassicGameLoop;
-import breakout.model.ClassicMode;
-import breakout.model.entities.BrickImpl;
-import breakout.model.entities.BrickType;
-import breakout.model.entities.Wall;
-import breakout.model.levels.LevelEditorImpl;
-import javafx.geometry.Point2D;
-import breakout.view.graphics.Colors;
+import breakout.controller.Controller;
+import breakout.view.graphics.GraphicStyle;
 import javafx.geometry.HPos;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import javafx.util.Pair;
-import breakout.view.graphics.GraphicStyle;
 
 /**
  * A class for the classic mode scene.
@@ -29,16 +21,6 @@ public final class ClassicGameScene extends AbstractGameScene {
     private static final double EXIT_POSITION_X = 771;
     private static final double EXIT_POSITION_Y = RESUME_POSITION_Y;
 
-    // TODO non dovrebbero essere qui. sono solo per test
-    private static final double WALL_WIDTH = 61;
-    private static final double WALL_HEIGHT = 641;
-    private static final double BRICK_WIDTH = 60;
-    private static final double BRICK_HEIGHT = 25.5;
-
-    // TODO ELIMINARE
-    private static final int BRICK_PER_ROW = 19;
-    private static final int ROWS = 6;
-    private static final int BRICK_WALL_OFFSET = 128;
 
     private final Text score = new Text();
     private final Text life = new Text();
@@ -78,54 +60,9 @@ public final class ClassicGameScene extends AbstractGameScene {
         this.life.setFont(style.getFont(TEXT_SIZE));
         this.life.setStyle(style.getTextStyle());
 
-        // TODO non devono essere qui. servono per test.
-        final LevelEditorImpl classicLevel = new LevelEditorImpl();
-        for (int i = 0; i < ROWS; i++) {
-            Colors color = null;
-            BrickType type = null;
-            for (int j = 0; j < BRICK_PER_ROW; j++) {
-                switch (i) {
-                case 0:
-                    color = Colors.CLASSICRED;
-                    type = BrickType.SEVEN_CLASSIC;
-                    break;
-                case 1:
-                    color = Colors.CLASSICORANGE;
-                    type = BrickType.FIVE_CLASSIC;
-                    break;
-                case 2:
-                    color = Colors.CLASSICBROWN;
-                    type = BrickType.THREE_CLASSIC;
-                    break;
-                case 3:
-                    color = Colors.CLASSICYELLOW;
-                    type = BrickType.THREE_CLASSIC;
-                    break;
-                case 4:
-                    color = Colors.CLASSICGREEN;
-                    type = BrickType.ONE_CLASSIC;
-                    break;
-                case (ROWS - 1):
-                    color = Colors.CLASSICBLUE;
-                    type = BrickType.ONE_CLASSIC;
-                    break;
-                default:
-                    color = Colors.CLASSICBLUE;
-                    type = BrickType.ONE_CLASSIC;
-                }
-                new BrickImpl(type,
-                        new Point2D((j + 1) * BRICK_WIDTH + WALL_WIDTH, (i + 3) * BRICK_HEIGHT + BRICK_WALL_OFFSET),
-                        BRICK_WIDTH, BRICK_HEIGHT);
-                classicLevel.addBrick(new Pair<>(i + 3, j + 1), type, color);
-            }
-        }
-        classicLevel.addWall(new Wall(0, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
-        classicLevel.addWall(new Wall(this.getWidth() - WALL_WIDTH, 0, WALL_WIDTH, WALL_HEIGHT), Colors.CLASSICGREY);
-        classicLevel.addWall(new Wall(0, 0, this.getWidth() - WALL_WIDTH, WALL_WIDTH), Colors.CLASSICGREY);
-        new ClassicMode(classicLevel);
 
         this.exit.setOnMousePressed(event -> {
-            ClassicGameLoop.getCurrentGameLoop().stop();
+            Controller.get().pause();
             mainStage.setScene(new MainMenu(mainStage));
         });
         this.resume.setOnMousePressed(event -> {
@@ -142,8 +79,7 @@ public final class ClassicGameScene extends AbstractGameScene {
         this.exit.setStyle(style.getTextStyle());
         this.exit.setFont(style.getFont(TEXT_SIZE));
         this.exit.relocate(EXIT_POSITION_X, EXIT_POSITION_Y);
-        final ClassicGameLoop gameloop = new ClassicGameLoop(this, classicLevel);
-        gameloop.start();
+        Controller.get().startClassicGame(this);
     }
 
     /**
@@ -176,8 +112,8 @@ public final class ClassicGameScene extends AbstractGameScene {
      * {@inheritDoc}
      */
     public void pause() {
-        if (ClassicGameLoop.getCurrentGameLoop().isRunning()) {
-            ClassicGameLoop.getCurrentGameLoop().stop();
+        if (Controller.get().gameIsRunning()) {
+            Controller.get().pause();
             this.resume.setVisible(true);
             this.exit.setVisible(true);
         } else {
@@ -190,7 +126,7 @@ public final class ClassicGameScene extends AbstractGameScene {
      * {@inheritDoc}
      */
     public void unPause() {
-        ClassicGameLoop.getCurrentGameLoop().start();
+        Controller.get().resume();
         this.resume.setVisible(false);
         this.exit.setVisible(false);
     }

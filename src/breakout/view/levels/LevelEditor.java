@@ -17,19 +17,23 @@ import breakout.model.levels.LevelEditorImpl;
 import breakout.view.MainMenu;
 import breakout.view.graphics.Backgrounds;
 import breakout.view.graphics.Colors;
+import breakout.view.graphics.Fonts;
+import breakout.view.graphics.GraphicStyle;
+import breakout.view.graphics.Images;
+import breakout.view.graphics.Images.ColoredEntities;
 import breakout.view.utils.TitledChoiceBox;
 import breakout.view.utils.TitledTextField;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.Background;
@@ -47,10 +51,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Pair;
-import breakout.view.graphics.Fonts;
-import breakout.view.graphics.GraphicStyle;
-import breakout.view.graphics.Images;
-import breakout.view.graphics.Images.ColoredEntities;
 
 /**
  *

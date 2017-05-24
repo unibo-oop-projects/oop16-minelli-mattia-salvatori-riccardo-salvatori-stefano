@@ -2,8 +2,8 @@ package breakout.view;
 
 import java.util.List;
 
+import breakout.controller.Input;
 import javafx.scene.image.Image;
-import javafx.scene.input.KeyCode;
 
 /**
  * This interface defines all the main methods that a game scene must
@@ -76,6 +76,6 @@ public interface GameScene {
     /**
      * @return the list of inputs from the user
      */
-    List<KeyCode> getInputs();
+    List<Input> getInputs();
 
 }

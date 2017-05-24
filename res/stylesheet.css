@@ -1,7 +1,3 @@
-@font-face{
-	font-family:AirstrikeAcademy;
-	src:url("file:res/Fonts/airstrikeacad.ttf");
-}
 
 /*Main Menu */
 
@@ -88,10 +84,4 @@
 	-fx-control-inner-background-alt: derive(-fx-control-inner-background, 0.0%);
 }
 
-
-/* Score Scene */
-#advanced_tab{
-	-fx-font-family:"AirstrikeAcademy";
-	-fx-font-size: 50.0;
-}
 

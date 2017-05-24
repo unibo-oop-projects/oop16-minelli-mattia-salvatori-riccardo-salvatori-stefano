@@ -87,7 +87,7 @@ public enum PowerUpEffect implements PowerUpFunction {
                     // repetitions = 10;
                 }
             }
-        }, 0, 500);//FIXME Thread keeps running after application is closed
+        }, 0, 500); //FIXME Thread keeps running after application is closed
     }, m -> {
     }, 5);
 

@@ -3,9 +3,11 @@ package breakout.view;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import breakout.controller.Input;
 import breakout.view.graphics.GraphicStyle;
 import javafx.application.Platform;
 import javafx.scene.CacheHint;
@@ -34,7 +36,7 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
     private final GridPane statsContainer = new GridPane();
     private final Canvas canvas = new Canvas();
     private final AnchorPane centerPane = new AnchorPane(canvas, centerText);
-    private final List<KeyCode> inputs = new ArrayList<>();
+    private final List<Input> inputs = new ArrayList<>();
 
     /**
      * A constructor for a generic GameScene.
@@ -64,21 +66,24 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
 
         // Inputs
         this.setOnKeyPressed(event -> {
+            final Input input = this.selectInput(event.getCode());
             if (event.getCode().equals(KeyCode.ESCAPE) || event.getCode().equals(KeyCode.P)) {
                 this.pause();
-            } else if (!this.inputs.contains(event.getCode())) {
-                this.inputs.add(event.getCode());
+            } else if (!Objects.isNull(input) && !this.inputs.contains(input)) {
+                this.inputs.add(input);
             }
+
         });
         this.setOnKeyReleased(event -> {
-            this.inputs.remove(event.getCode());
+            final Input input = this.selectInput(event.getCode());
+            this.inputs.remove(input);
         });
     }
 
     /**
      * {@inheritDoc}
      */
-    public List<KeyCode> getInputs() {
+    public List<Input> getInputs() {
         return Collections.unmodifiableList(this.inputs);
     }
 
@@ -161,4 +166,19 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
      * {@inheritDoc}
      */
     public abstract void unPause();
+
+    private Input selectInput(final KeyCode keyCode) {
+        switch (keyCode) {
+        case A:
+        case LEFT:
+            return Input.LEFT;
+        case D:
+        case RIGHT:
+            return Input.RIGHT;
+        case SPACE:
+            return Input.START;
+        default:
+            return null;
+        }
+    }
 }

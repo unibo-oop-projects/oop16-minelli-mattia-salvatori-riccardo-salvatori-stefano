@@ -3,10 +3,10 @@ package breakout.view;
 import java.util.Arrays;
 import java.util.List;
 
+import breakout.view.graphics.GraphicStyle;
 import breakout.view.utils.CustomButton;
 import breakout.view.utils.SwitchBox;
 import breakout.view.utils.ViewUtils;
-import breakout.view.graphics.GraphicStyle;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
