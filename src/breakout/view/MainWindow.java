@@ -1,6 +1,6 @@
 package breakout.view;
 
-import breakout.view.utils.ViewUtils;
+import breakout.view.utils.Utils;
 import javafx.application.Application;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
@@ -16,13 +16,12 @@ public class MainWindow extends Application {
      */
     @Override
     public void start(final Stage primaryStage) {
-        primaryStage.setWidth(ViewUtils.STAGE_WIDTH);
-        primaryStage.setHeight(ViewUtils.STAGE_HEIGHT);
+        primaryStage.setWidth(Utils.STAGE_WIDTH);
+        primaryStage.setHeight(Utils.STAGE_HEIGHT);
         primaryStage.setResizable(false);
         primaryStage.setTitle("BreakOut");
-        primaryStage.getIcons().add(new Image(ViewUtils.getPath("/Images/Icon.jpg")));
+        primaryStage.getIcons().add(new Image(Utils.getPath("/Images/Icon.jpg")));
         primaryStage.setScene(new MainMenu(primaryStage));
         primaryStage.show();
-
     }
 }

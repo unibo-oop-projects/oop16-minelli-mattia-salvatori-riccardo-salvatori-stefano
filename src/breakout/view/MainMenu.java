@@ -46,7 +46,6 @@ public class MainMenu extends Scene {
      */
     public MainMenu(final Stage mainStage) {
         super(new StackPane(), mainStage.getWidth(), mainStage.getHeight());
-
         this.panel.setId("menu_image");
 
         this.breakout.setFont(LOGO_FONT);

@@ -13,7 +13,7 @@ import breakout.view.graphics.Images;
 import breakout.view.graphics.Images.ColoredEntities;
 import breakout.view.utils.CustomButton;
 import breakout.view.utils.SwitchBox;
-import breakout.view.utils.ViewUtils;
+import breakout.view.utils.Utils;
 import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
@@ -122,8 +122,8 @@ public final class GameConfiguration extends Scene {
     private static final class PlayerPane extends Pane {
 
         private static final String ARROW_STYLE = "arrow";
-        private static final Image LEFT_ARROW = new Image(ViewUtils.getPath("/Images/Green_Arrow_LEFT.png"));
-        private static final Image RIGHT_ARROW = new Image(ViewUtils.getPath("/Images/Green_Arrow_RIGHT.png"));
+        private static final Image LEFT_ARROW = new Image(Utils.getPath("/Images/Green_Arrow_LEFT.png"));
+        private static final Image RIGHT_ARROW = new Image(Utils.getPath("/Images/Green_Arrow_RIGHT.png"));
         private static final double BOX_INSETS = 26;
         private static final double BALL_CHOOSER_X = 254;
         private static final double BALL_CHOOSER_Y = 123;

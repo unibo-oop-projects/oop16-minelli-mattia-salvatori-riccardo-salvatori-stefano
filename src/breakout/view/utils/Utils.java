@@ -5,7 +5,7 @@ package breakout.view.utils;
  * Implements some usefull methods to be used in scenes.
  *
  */
-public final class ViewUtils {
+public final class Utils {
     /**
      * The width of the stage.
      */
@@ -18,7 +18,7 @@ public final class ViewUtils {
     /**
      * Private constructor. This is a utlity class.
      */
-    private ViewUtils() {
+    private Utils() {
     }
 
     /**
@@ -34,6 +34,6 @@ public final class ViewUtils {
      * @return the path to the resource.
      */
     public static String getPath(final String resName) {
-        return ViewUtils.class.getResource(resName).toExternalForm();
+        return Utils.class.getResource(resName).toExternalForm();
     }
 }

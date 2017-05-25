@@ -1,6 +1,6 @@
 package breakout.view.graphics;
 
-import breakout.view.utils.ViewUtils;
+import breakout.view.utils.Utils;
 import javafx.scene.text.Font;
 
 /**
@@ -28,7 +28,7 @@ public enum Fonts {
      * @return The font
      */
     public Font get(final double size) {
-        return Font.loadFont(ViewUtils.getPath(this.path), size);
+        return Font.loadFont(Utils.getPath(this.path), size);
     }
 
 }

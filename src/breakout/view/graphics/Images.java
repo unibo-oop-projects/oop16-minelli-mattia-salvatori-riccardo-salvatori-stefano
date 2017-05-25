@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import breakout.model.entities.PowerUpEffect;
-import breakout.view.utils.ViewUtils;
+import breakout.view.utils.Utils;
 import javafx.scene.image.Image;
 
 /**
@@ -88,11 +88,12 @@ public final class Images {
     private Images() {
         // Load all background Images
         Arrays.asList(Backgrounds.values()).forEach(background -> backgroundsImages.put(background,
-                new Image(ViewUtils.getPath(BACKGROUNDS_PATH + background.getName() + BACKGROUND_IMAGE_EXTENSION))));
+                new Image(Utils.getPath(BACKGROUNDS_PATH + background.getName() + BACKGROUND_IMAGE_EXTENSION))));
 
         // Load all powerUp Images
         Arrays.asList(PowerUpEffect.values()).forEach(powerUp -> powerUpsImages.put(powerUp,
-                new Image(ViewUtils.getPath(POWERUP_PATH + powerUp.name() + STANDARD_IMAGE_EXTENSION))));
+                new Image(Utils.getPath(POWERUP_PATH + powerUp.name() + STANDARD_IMAGE_EXTENSION))));
+
     }
 
     /**
@@ -106,7 +107,7 @@ public final class Images {
         if (this.coloredImages.containsKey(entity) && this.coloredImages.get(entity).containsKey(color)) {
             return this.coloredImages.get(entity).get(color).get(0);
         } else {
-            this.loadImages(entity, color);
+            this.loadImage(entity, color);
         }
         return coloredImages.get(entity).get(color).get(0);
 
@@ -125,7 +126,7 @@ public final class Images {
         if (this.coloredImages.containsKey(entity) && this.coloredImages.get(entity).containsKey(color)) {
             return this.coloredImages.get(entity).get(color).get(damage);
         } else {
-            this.loadImages(entity, color);
+            this.loadImage(entity, color);
         }
         return coloredImages.get(entity).get(color).get(damage);
 
@@ -161,22 +162,22 @@ public final class Images {
         return singleton;
     }
 
-    private void loadImages(final ColoredEntities entity, final Colors color) {
+    private void loadImage(final ColoredEntities entity, final Colors color) {
         final Map<Colors, List<Image>> colorsImageMap = new HashMap<>();
         // It can be that the entity is damageable.
         // By default this method returns the image with 0 damage but loads
         // also the other damaged images.
         if (ColoredEntities.DAMAGEABLE.contains(entity)) {
             final Image loadImage0 = new Image(
-                    ViewUtils.getPath(entity.getPath() + "0_" + color.name() + entity.getExtension()));
+                    Utils.getPath(entity.getPath() + "0_" + color.name() + entity.getExtension()));
             final Image loadImage1 = new Image(
-                    ViewUtils.getPath(entity.getPath() + "1_" + color.name() + entity.getExtension()));
+                    Utils.getPath(entity.getPath() + "1_" + color.name() + entity.getExtension()));
             final Image loadImage2 = new Image(
-                    ViewUtils.getPath(entity.getPath() + "2_" + color.name() + entity.getExtension()));
+                    Utils.getPath(entity.getPath() + "2_" + color.name() + entity.getExtension()));
             colorsImageMap.put(color, Arrays.asList(loadImage0, loadImage1, loadImage2));
         } else {
             final Image loadImage = new Image(
-                    ViewUtils.getPath(entity.getPath() + "_" + color.name() + entity.getExtension()));
+                    Utils.getPath(entity.getPath() + "_" + color.name() + entity.getExtension()));
             colorsImageMap.put(color, Arrays.asList(loadImage));
         }
         this.coloredImages.put(entity, colorsImageMap);

@@ -7,9 +7,10 @@ import java.util.List;
 
 import breakout.controller.Controller;
 import breakout.controller.ScoreManager;
+import breakout.view.graphics.AdvancedStyle;
 import breakout.view.graphics.GraphicStyle;
 import breakout.view.utils.CustomButton;
-import breakout.view.utils.ViewUtils;
+import breakout.view.utils.Utils;
 import javafx.application.Platform;
 import javafx.geometry.HPos;
 import javafx.scene.CacheHint;
@@ -17,6 +18,11 @@ import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -31,7 +37,7 @@ public final class AdvancedGameScene extends AbstractGameScene {
 
     private static final double FONT_SIZE = 90;
     private static final double LIFE_SIZE = 25;
-    private static final Image LIFE = new Image(ViewUtils.getPath("/Images/Balls/Ball_RED.png"), LIFE_SIZE, LIFE_SIZE,
+    private static final Image LIFE = new Image(Utils.getPath("/Images/Balls/Ball_RED.png"), LIFE_SIZE, LIFE_SIZE,
             false, false);
     private static final double POWERUP_SIZE = 18;
 
@@ -75,7 +81,7 @@ public final class AdvancedGameScene extends AbstractGameScene {
         this.levelName.setCache(true);
         this.levelName.setCacheHint(CacheHint.SPEED);
         this.backMenu.setImage(
-                new Image(ViewUtils.getPath("/Images/Menu_Button.png"), c.getWidth(), c.getHeight(), true, true));
+                new Image(Utils.getPath("/Images/Menu_Button.png"), c.getWidth(), c.getHeight(), true, true));
         this.backMenu.setShapeStroke(StrokeType.OUTSIDE, 2, Color.WHITE);
         this.backMenu.setOnMouseClicked(e -> {
             if (Controller.get().gameIsRunning()) {
@@ -108,9 +114,11 @@ public final class AdvancedGameScene extends AbstractGameScene {
         backMenuWidth.setPercentWidth(MENU_COLUMN_WIDTH);
         backMenuWidth.setHalignment(HPos.RIGHT);
         this.getStatsContainer().getColumnConstraints().addAll(scoreWidth, lifeWidth, levelWidth, backMenuWidth);
-        this.getStatsContainer().setId(style.statsContainerStyle());
-        // final AdvancedMode model = new
-        // AdvancedMode(Arrays.asList(this.classicLevel2, this.classicLevel));
+        this.getStatsContainer()
+            .setBackground(new Background(new BackgroundImage(
+                    new Image(Utils.getPath("/Images/statsBackground.png")), BackgroundRepeat.NO_REPEAT,
+                    BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
+        //this.getStatsContainer().setId(style.statsContainerStyle());
         Controller.get().startAdvancedGame(this);
     }
 
@@ -183,7 +191,7 @@ public final class AdvancedGameScene extends AbstractGameScene {
             @Override
             public void run() {
                 final ScoreManager s = new ScoreManager();
-                final EndGameDialog endGame = new EndGameDialog(score.getText());
+                final EndGameDialog endGame = new EndGameDialog(score.getText(), new AdvancedStyle());
                 endGame.showAndWait().ifPresent(name -> {
                     if (!name.equals("")) {
                         try {

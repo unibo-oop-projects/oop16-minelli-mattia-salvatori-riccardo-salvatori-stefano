@@ -1,7 +1,12 @@
 package breakout.view;
 
+import java.io.IOException;
+
 import breakout.controller.Controller;
+import breakout.controller.ScoreManager;
+import breakout.view.graphics.ClassicStyle;
 import breakout.view.graphics.GraphicStyle;
+import javafx.application.Platform;
 import javafx.geometry.HPos;
 import javafx.scene.CacheHint;
 import javafx.scene.layout.ColumnConstraints;
@@ -23,6 +28,7 @@ public final class ClassicGameScene extends AbstractGameScene {
     private static final double EXIT_POSITION_Y = RESUME_POSITION_Y;
 
 
+    private final Stage mainStage;
     private final Text score = new Text();
     private final Text life = new Text();
     private final Text level = new Text();
@@ -37,6 +43,7 @@ public final class ClassicGameScene extends AbstractGameScene {
      */
     public ClassicGameScene(final Stage mainStage, final GraphicStyle style) {
         super(mainStage, style);
+        this.mainStage = mainStage;
         this.getStatsContainer().setId(style.statsContainerStyle());
         this.getStatsContainer().setPrefWidth(mainStage.getWidth());
         this.getStatsContainer().add(score, 0, 0);
@@ -136,5 +143,33 @@ public final class ClassicGameScene extends AbstractGameScene {
     @Override
     protected double centerTextSize() {
         return TEXT_SIZE;
+    }
+
+    /**
+     * Creates a new dialog box where the player can save his score.
+     */
+    public void gameFinished() {
+        Platform.runLater(new Runnable() {
+            @Override
+            public void run() {
+                final ScoreManager scoreSaver = new ScoreManager();
+                pause();
+                final EndGameDialog endGame = new EndGameDialog(score.getText(), new ClassicStyle());
+                endGame.showAndWait().ifPresent(name -> {
+                    if (!name.equals("")) {
+                        try {
+                            scoreSaver.saveClassicScore(name, Integer.parseInt(score.getText()));
+                        } catch (NumberFormatException | IOException e) {
+                            e.printStackTrace();
+                        }
+                        mainStage.setScene(new MainMenu(mainStage));
+                    } else {
+                        endGame.close();
+                        gameFinished();
+                    }
+                });
+                mainStage.setScene(new MainMenu(mainStage));
+            }
+        });
     }
 }
