@@ -23,11 +23,10 @@ import breakout.view.AdvancedGameScene;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.Images;
 import breakout.view.graphics.Images.ColoredEntities;
-import breakout.view.utils.ViewUtils;
+import breakout.view.utils.Utils;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.scene.image.Image;
-import javafx.scene.media.AudioClip;
 
 /**
  */
@@ -46,12 +45,11 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
     private final Image ball;
     private final Image ballFire = Images.getImages().getColoredImage(ColoredEntities.BALLS, Colors.FIRE);
     private final Image paddle;
-    private final Image projectile = new Image(ViewUtils.getPath("/Images/PowerUps/Projectile.png"));
+    private final Image projectile = new Image(Utils.getPath("/Images/PowerUps/Projectile.png"));
     private final Iterator<DecoratedLevel> levels;
     private DecoratedLevel currentLevel;
 
     // Input
-
     private final InputHandler inputHandler;
     private final SoundManager soundManager;
 
@@ -98,7 +96,6 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
                 }
             } else if (object instanceof Paddle) {
                 Sounds.get().getSound(AvailableSounds.PADDLE_HIT).play();
-                Controller.get().playSound(new AudioClip(ViewUtils.getPath("/Sounds/FX/Classic_bip.wav")));
             } else if (object instanceof Wall) {
                 Sounds.get().getSound(AvailableSounds.PADDLE_HIT).play();
             } else if (object instanceof Projectile) {

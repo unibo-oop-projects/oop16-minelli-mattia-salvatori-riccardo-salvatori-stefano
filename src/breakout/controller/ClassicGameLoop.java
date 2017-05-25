@@ -1,8 +1,6 @@
 package breakout.controller;
 
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import breakout.model.ClassicMode;
@@ -12,7 +10,6 @@ import breakout.model.entities.Brick;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
 import breakout.model.levels.DecoratedLevel;
-import breakout.model.physics.GameObject;
 import breakout.view.ClassicGameScene;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.Images;
@@ -42,6 +39,9 @@ public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
     // Input
     private final InputHandler inputHandler;
 
+    // Sounds
+    private final SoundManager soundManager;
+
     /**
      * 
      * @param gameScene
@@ -51,7 +51,7 @@ public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
      */
     public ClassicGameLoop(final ClassicGameScene gameScene, final DecoratedLevel level) {
         super();
-        this.model = Model.createClassicGame(Arrays.asList(level, level));
+        this.model = Model.createClassicGame(level);
         this.lastTime = 0;
         this.gameScene = gameScene;
         level.getBricksWithColors().forEach(pair -> {
@@ -76,6 +76,15 @@ public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
                 break;
             }
         };
+
+        this.soundManager = object -> {
+            if (object instanceof Brick) {
+                Sounds.get().getSound(Sounds.AvailableSounds.BRICK_HIT).play();
+            } else if (object instanceof Paddle || object instanceof Wall) {
+                Sounds.get().getSound(Sounds.AvailableSounds.PADDLE_HIT).play();
+            }
+        };
+
     }
 
     /**
@@ -96,10 +105,13 @@ public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
         accumulatedTime += secondsElapsedCapped;
         this.lastTime = now;
         while (accumulatedTime >= TIME_STEP) {
-            this.playSounds(model.checkCollisions()); // check collisions and
-                                                      // play audio
+            this.soundManager.playAll(model.checkCollisions());
             model.updateAll(TIME_STEP);
             accumulatedTime -= TIME_STEP;
+        }
+        if (model.getGameStatus().equals(GameStatus.Over)) {
+            super.stop();
+            gameScene.gameFinished();
         }
         final Thread render = new Thread() {
             public void run() {
@@ -124,31 +136,17 @@ public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
 
                 gameScene.updateScore(model.getScore());
                 gameScene.updateLife(model.getLife());
+                gameScene.updateLevel(String.valueOf(model.getLevelCount()));
+
                 try {
                     this.join();
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
+
             }
         };
         Platform.runLater(render);
-    }
-
-    /**
-     * Play the sounds for the given collisions
-     * 
-     * @param collisions
-     *            the list of collisions to be handled
-     */
-    private void playSounds(final List<GameObject> collisions) {
-        collisions.forEach(object -> {
-            if (object instanceof Brick) {
-                Controller.get().playSound(Sounds.get().getSound(Sounds.AvailableSounds.BRICK_HIT));
-            } else if (object instanceof Paddle || object instanceof Wall) {
-                Controller.get().playSound(Sounds.get().getSound(Sounds.AvailableSounds.PADDLE_HIT));
-            }
-        });
-        collisions.clear();
     }
 
     /**
