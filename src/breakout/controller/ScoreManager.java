@@ -81,7 +81,7 @@ public class ScoreManager {
      */
     public void saveClassicScore(final String name, final int score) throws IOException {
         try {
-            final Score scores = this.loadAdvancedScore();
+            final Score scores = this.loadClassicScore();
             final ObjectOutputStream scoreWriter = new ObjectOutputStream(
                     new BufferedOutputStream(new FileOutputStream(classic)));
             scores.addScore(name, score);
