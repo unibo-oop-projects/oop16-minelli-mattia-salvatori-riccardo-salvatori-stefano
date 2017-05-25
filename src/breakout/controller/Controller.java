@@ -14,14 +14,13 @@ import breakout.view.AdvancedGameScene;
 import breakout.view.ClassicGameScene;
 import breakout.view.graphics.Colors;
 import javafx.scene.image.Image;
-import javafx.scene.media.AudioClip;
 import javafx.util.Pair;
 
 /**
  * 
  */
 public final class Controller {
-    private static final int BRICK_PER_ROW = 19;
+    private static final int BRICK_PER_ROW = 1;
     private static final int ROWS = 6;
 
     private static final Controller SINGLETON = new Controller();
@@ -186,14 +185,5 @@ public final class Controller {
         return this.paddleImage;
     }
 
-    /**
-     * Play a sound.
-     * 
-     * @param sound
-     *            the sound to be played
-     */
-    public void playSound(final AudioClip sound) {
-        sound.play();
-    }
 
 }

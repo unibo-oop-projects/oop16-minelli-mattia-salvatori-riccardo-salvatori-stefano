@@ -85,8 +85,6 @@
 	-fx-background-color: #060606;
 }
 #advanced_stats {
-	-fx-background-image: url("file:res/Images/statsBackground.png");
-	-fx-background-size:stretch;
 	-fx-border-color: black;
 	-fx-border-width:3.0;
 }

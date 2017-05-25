@@ -94,7 +94,7 @@ public interface Model {
      *            the level to be played
      * @return a classic model
      */
-    static ClassicMode createClassicGame(final List<BasicLevel> level) {
+    static ClassicMode createClassicGame(final BasicLevel level) {
         return new ClassicMode(level);
     }
 

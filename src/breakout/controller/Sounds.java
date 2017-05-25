@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import breakout.view.utils.ViewUtils;
+import breakout.view.utils.Utils;
 import javafx.scene.media.AudioClip;
 
 /**
@@ -13,6 +13,9 @@ import javafx.scene.media.AudioClip;
  *
  */
 public final class Sounds {
+
+    private static Sounds singleton;
+    private final Map<AvailableSounds, AudioClip> soundsMap = new HashMap<>();
 
     /**
      * Enum for available sounds.
@@ -61,22 +64,15 @@ public final class Sounds {
         }
 
         /**
-         * @return the sound
+         * @return the path for the sound
          */
-        public AudioClip getSound() {
-            return new AudioClip(ViewUtils.getPath(this.path));
-
+        public String path() {
+            return this.path;
         }
 
     }
 
-    private static Sounds singleton;
-    private final Map<AvailableSounds, AudioClip> soundsMap = new HashMap<>();
-
     private Sounds() {
-        Arrays.asList(AvailableSounds.values()).forEach(sound -> {
-            this.soundsMap.put(sound, sound.getSound());
-        });
     }
 
     /**
@@ -96,7 +92,23 @@ public final class Sounds {
      * @return the audioclip
      */
     public AudioClip getSound(final AvailableSounds sound) {
+        if (!this.soundsMap.containsKey(sound)) {
+            this.soundsMap.put(sound, new AudioClip(Utils.getPath(sound.path())));
+
+        }
         return this.soundsMap.get(sound);
+
     }
 
+    /**
+     * Loads all sounds available.
+     */
+    public void loadSounds() {
+        Arrays.asList(AvailableSounds.values()).forEach(sound -> {
+            if (!this.soundsMap.containsKey(sound)) {
+                this.soundsMap.put(sound, new AudioClip(Utils.getPath(sound.path())));
+
+            }
+        });
+    }
 }

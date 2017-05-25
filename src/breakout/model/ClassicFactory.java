@@ -10,7 +10,7 @@ import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
 import breakout.model.entities.Wall.WallPos;
 import breakout.model.physics.Vector2D;
-import breakout.view.utils.ViewUtils;
+import breakout.view.utils.Utils;
 import javafx.geometry.Point2D;
 import javafx.util.Pair;
 
@@ -20,7 +20,7 @@ import javafx.util.Pair;
  */
 public final class ClassicFactory implements GameObjectFactory {
 
-    private static final double SCREEN_WIDTH = ViewUtils.STAGE_WIDTH;
+    private static final double SCREEN_WIDTH = Utils.STAGE_WIDTH;
 
     private enum ClassicConstant {
         /**

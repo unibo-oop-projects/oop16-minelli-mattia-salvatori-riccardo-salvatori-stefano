@@ -10,15 +10,17 @@ import breakout.model.physics.GameObject;
 public interface SoundManager {
 
     /**
-     * Play an audio clip for a particular collision
+     * Play an audio clip for a particular collision.
      * 
-     * @param audio
+     * @param collision
+     *            a
      */
     void playSound(final GameObject collision);
 
     /**
      * 
      * @param audioList
+     *            b
      */
     default void playAll(final List<GameObject> audioList) {
         audioList.forEach(audio -> this.playSound(audio));

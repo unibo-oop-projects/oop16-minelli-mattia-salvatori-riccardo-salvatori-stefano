@@ -13,7 +13,7 @@ import breakout.model.entities.Projectile;
 import breakout.model.entities.Wall;
 import breakout.model.entities.Wall.WallPos;
 import breakout.model.physics.Vector2D;
-import breakout.view.utils.ViewUtils;
+import breakout.view.utils.Utils;
 import javafx.geometry.Point2D;
 import javafx.util.Pair;
 
@@ -23,8 +23,8 @@ import javafx.util.Pair;
  */
 public final class AdvancedFactory implements GameObjectFactory {
 
-    private static final double SCREEN_WIDTH = ViewUtils.STAGE_WIDTH;
-    private static final double SCREEN_HEIGHT = ViewUtils.STAGE_HEIGHT;
+    private static final double SCREEN_WIDTH = Utils.STAGE_WIDTH;
+    private static final double SCREEN_HEIGHT = Utils.STAGE_HEIGHT;
 
     private enum AdvancedConstant {
         /**

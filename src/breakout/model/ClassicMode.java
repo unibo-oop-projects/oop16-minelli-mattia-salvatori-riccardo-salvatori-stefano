@@ -1,6 +1,6 @@
 package breakout.model;
 
-import java.util.List;
+import java.util.Arrays;
 import breakout.model.entities.Brick;
 import breakout.model.entities.BrickType;
 import breakout.model.entities.Wall;
@@ -20,6 +20,7 @@ public class ClassicMode extends AbstractModel {
     private boolean fivePointHit;
     private boolean sevenPointHit;
     private boolean topWallhit;
+    private int levelCount = 1;
 
     /**
      * Constructor for a classic model.
@@ -27,8 +28,8 @@ public class ClassicMode extends AbstractModel {
      * @param lvl
      *            lvl
      */
-    public ClassicMode(final List<BasicLevel> lvl) {
-        super(lvl);
+    public ClassicMode(final BasicLevel lvl) {
+        super(Arrays.asList(lvl));
         this.hitsCounter = 0;
         this.fivePointHit = false;
         this.sevenPointHit = false;
@@ -48,6 +49,7 @@ public class ClassicMode extends AbstractModel {
             this.fivePointHit = false;
             this.sevenPointHit = false;
             this.topWallhit = false;
+            this.levelCount++;
         default:
             break;
 
@@ -100,6 +102,13 @@ public class ClassicMode extends AbstractModel {
     @Override
     protected GameObjectFactory makeFactory() {
         return ClassicFactory.get();
+    }
+
+    /**
+     * @return the number of levels completed
+     */
+    public int getLevelCount() {
+        return this.levelCount;
     }
 
 }

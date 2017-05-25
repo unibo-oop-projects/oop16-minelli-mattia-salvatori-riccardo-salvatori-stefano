@@ -18,8 +18,8 @@ public final class MainClass {
      *            args
      */
     public static void main(final String[] args) {
-        Application.launch(MainWindow.class, args);
 
+        Application.launch(MainWindow.class, args);
     }
 
 }
