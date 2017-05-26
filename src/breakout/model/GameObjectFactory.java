@@ -25,7 +25,7 @@ public interface GameObjectFactory {
 
     /**
      * @param pos
-     *            the position //MEMO change
+     *            the position on the screen. 
      * @return a wall.
      */
     Wall createWall(final WallPos pos);

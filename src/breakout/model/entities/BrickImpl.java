@@ -12,10 +12,9 @@ public class BrickImpl extends AbstractGameObject implements Brick {
     private int remainingLife;
     private final BrickType brickType;
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Object#hashCode()
+
+    /**
+     * Override of the hash code.
      */
     @Override
     public int hashCode() {
@@ -44,6 +43,7 @@ public class BrickImpl extends AbstractGameObject implements Brick {
 
     /**
      * Brick constructor.
+     * Creates a brick.
      * 
      * @param brickType
      *            a brick type specifide in the enum {@link BrickType}

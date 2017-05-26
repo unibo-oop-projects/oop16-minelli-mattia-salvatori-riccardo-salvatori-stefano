@@ -5,7 +5,7 @@ import breakout.model.physics.Vector2D;
 import javafx.geometry.Point2D;
 
 /**
- *
+ * Defines a projectile fired by the paddle.
  */
 public final class Projectile extends AbstractGameObject {
 
@@ -17,9 +17,9 @@ public final class Projectile extends AbstractGameObject {
      * @param vel
      *            the velocity
      * @param width
-     *            the width
+     *            the width 
      * @param height
-     *            the height
+     *            the height 
      */
     public Projectile(final Point2D pos, final Vector2D vel, final double width, final double height) {
         super(pos, vel, new MyBoundingBox(pos.getX(), pos.getY(), width, height));

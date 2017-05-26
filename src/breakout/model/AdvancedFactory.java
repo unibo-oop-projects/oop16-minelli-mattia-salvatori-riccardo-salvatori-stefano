@@ -30,11 +30,11 @@ public final class AdvancedFactory implements GameObjectFactory {
         /**
          * Advanced ball constants.
          */
-        BALL_RADIUS(10), BALL_SPEED(550), BALL_START_ANGLE(90), BALL_POS_X(635), BALL_POS_Y(384),
+        BALL_RADIUS(10), BALL_SPEED(650), BALL_START_ANGLE(90), BALL_POS_X(635), BALL_POS_Y(384),
         /**
          * Advanced paddle constants.
          */
-        PADDLE_SPEED(1450), PADDLE_WIDTH(200), PADDLE_HEIGHT(18), PADDLE_POS_X(545), PADDLE_POS_Y(600),
+        PADDLE_SPEED(1450), PADDLE_WIDTH(200), PADDLE_HEIGHT(18), PADDLE_POS_X(545), PADDLE_POS_Y(560),
         /**
          * Projectile constants.
          */
@@ -46,7 +46,7 @@ public final class AdvancedFactory implements GameObjectFactory {
         /**
          * Advanced brick constants.
          */
-        BRICK_WIDTH(61), BRICK_HEIGHT(25.5);
+        BRICK_WIDTH(60), BRICK_HEIGHT(25.5);
 
         private double value;
 
@@ -124,10 +124,10 @@ public final class AdvancedFactory implements GameObjectFactory {
     /**
      * 
      * @param puType
-     *            type
+     *            a thype from {@link PowerUpEffect}
      * @param position
-     *            position
-     * @return a power up object
+     *            position of the object
+     * @return a power up in the given position
      */
     public PowerUp createPowerUp(final PowerUpEffect puType, final Point2D position) {
         return new PowerUp(puType, position, AdvancedConstant.POWERUP_SPEED.value(),
@@ -137,7 +137,7 @@ public final class AdvancedFactory implements GameObjectFactory {
     /**
      * 
      * @param position
-     *            the position
+     *            the position on wich create the projectile.
      * @return a projectile
      */
     public Projectile createProjectile(final Point2D position) {
@@ -149,7 +149,7 @@ public final class AdvancedFactory implements GameObjectFactory {
 
     /**
      * @param type
-     *            the type of brick
+     *            a brick type from {@link BrickType}
      * @param position
      *            a pair (row, column) in the level grid
      * @return the brick

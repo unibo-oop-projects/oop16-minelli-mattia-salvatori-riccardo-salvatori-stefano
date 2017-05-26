@@ -30,18 +30,22 @@ public final class ClassicFactory implements GameObjectFactory {
         /**
          * Classic paddle constants.
          */
-        PADDLE_SPEED(800), PADDLE_WIDTH(175), PADDLE_HEIGHT(14), PADDLE_POS_X(470), PADDLE_POS_Y(590),
+        PADDLE_SPEED(800), PADDLE_WIDTH(175), PADDLE_HEIGHT(14), PADDLE_POS_X(470), PADDLE_POS_Y(530),
         /**
          * Classic brick constants.
          */
-        BRICK_WIDTH(63.5), BRICK_HEIGHT(25.5),
+        BRICK_WIDTH(60), BRICK_HEIGHT(25.5),
         /**
          * Wall constants
          */
-        WALL_WIDTH(61), WALL_HEIGHT(600);
+        WALL_WIDTH(60), WALL_HEIGHT(600);
 
         private double value;
 
+        /**
+         * Creates a costant.
+         * @param value
+         */
         ClassicConstant(final double value) {
             this.value = value;
         }
@@ -96,7 +100,7 @@ public final class ClassicFactory implements GameObjectFactory {
     /**
      * [{@inheritDoc}.
      */
-    public Wall createWall(final WallPos pos) {
+    public Wall createWall(final WallPos pos) throws IllegalStateException {
         switch (pos) {
         case UP:
             return new Wall(pos, 0, 0, SCREEN_WIDTH - ClassicConstant.WALL_WIDTH.value(),
@@ -107,11 +111,13 @@ public final class ClassicFactory implements GameObjectFactory {
         case LEFT:
             return new Wall(pos, 0, 0, ClassicConstant.WALL_WIDTH.value(), ClassicConstant.WALL_HEIGHT.value());
         default:
-            return null;
+             throw new IllegalStateException();
         }
     }
 
-    @Override
+    /**
+     * [{@inheritDoc}.
+     */
     public Brick createBrick(final BrickType type, final Pair<Integer, Integer> position) {
         return new BrickImpl(type,
                 new Point2D(position.getKey() * ClassicConstant.BRICK_WIDTH.value(),

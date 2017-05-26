@@ -20,9 +20,9 @@ public enum BallBouncer implements BounceHandler<Ball> {
      */
     CLASSIC_BOUNCE((ball, object) -> {
         if (object instanceof Paddle) {
-            BounceFactory.classicPaddleBounce(ball, object);
+            Bounces.classicPaddleBounce(ball, object);
         } else {
-            BounceFactory.standardBounce(ball, object);
+            Bounces.standardBounce(ball, object);
         }
     }),
 
@@ -33,9 +33,9 @@ public enum BallBouncer implements BounceHandler<Ball> {
      */
     ADVANCED_BOUNCE((ball, object) -> {
         if (object instanceof Paddle) {
-            BounceFactory.advancedPaddleBounce(ball, object);
+            Bounces.advancedPaddleBounce(ball, object);
         } else {
-            BounceFactory.standardBounce(ball, object);
+            Bounces.standardBounce(ball, object);
         }
     }),
 
@@ -44,10 +44,10 @@ public enum BallBouncer implements BounceHandler<Ball> {
      */
     FIRE_BOUNCE((ball, object) -> {
         if (object instanceof Paddle) {
-            BounceFactory.advancedPaddleBounce(ball, object);
+            Bounces.advancedPaddleBounce(ball, object);
         } else if ((object instanceof Wall) || ((object instanceof Brick)
                 && ((Brick) object).getType().getStructure().equals(BrickStructure.UNBREAKABLE))) {
-            BounceFactory.standardBounce(ball, object);
+            Bounces.standardBounce(ball, object);
         }
     }),
 
@@ -56,9 +56,9 @@ public enum BallBouncer implements BounceHandler<Ball> {
      */
     RANDOM_BOUNCE((ball, object) -> {
         if (object instanceof Paddle) {
-            BounceFactory.advancedPaddleBounce(ball, object);
+            Bounces.advancedPaddleBounce(ball, object);
         } else {
-            BounceFactory.randomBounce(ball, object);
+            Bounces.randomBounce(ball, object);
         }
     });
 
@@ -90,7 +90,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
      * Defines some functions used in the enum.
      * Specifies how to ball's velocity vector change after a bounce is performed.
      */
-    private static final class BounceFactory { // MEMO modify name
+    private static final class Bounces { 
 
         private static final int CLASSIC_SEPARATION = 4;
         private static final int CLASSIC_MAX_ANGLE = -150;
@@ -100,14 +100,19 @@ public enum BallBouncer implements BounceHandler<Ball> {
         /**
          * Private constructor
          */
-        private BounceFactory() {
+        private Bounces() {
         }
 
         /**
-         * Each collsion point generates a different ball angle.<br/>
+         * Each collision point generates a different ball angle.<br/>
          * This function determines the bounce angle by creating a virtual point
          * under the paddle and then calculating the slope of the line that
          * links it with the collision point.
+         * 
+         * @param the
+         *            bouncing ball
+         * @param the
+         *            colliding paddle
          */
         public static void advancedPaddleBounce(final Ball ball, final GameObject paddle) {
             final double collisionPointX = ball.getPosition().getX() + ball.getRadius();
@@ -124,13 +129,18 @@ public enum BallBouncer implements BounceHandler<Ball> {
          * The paddle is logically divided into {@link #CLASSIC_SEPARATION}
          * parts.<br/>
          * Each part generate a different bouncing angle
+         * 
+         * @param the
+         *            bouncing ball
+         * @param the
+         *            colliding paddle
          */
         public static void classicPaddleBounce(final Ball ball, final GameObject paddle) {
             double paddleDivisionSize = paddle.getPosition().getX();
-            for (int i = 0; i < BounceFactory.CLASSIC_SEPARATION; i++) {
-                paddleDivisionSize += paddle.getBounds().getWidth() / BounceFactory.CLASSIC_SEPARATION;
+            for (int i = 0; i < Bounces.CLASSIC_SEPARATION; i++) {
+                paddleDivisionSize += paddle.getBounds().getWidth() / Bounces.CLASSIC_SEPARATION;
                 if (ball.getPosition().getX() < paddleDivisionSize) {
-                    ball.getVelocity().setAngle((BounceFactory.CLASSIC_SEPARATION - i) * BounceFactory.CLASSIC_ANGLE);
+                    ball.getVelocity().setAngle((Bounces.CLASSIC_SEPARATION - i) * Bounces.CLASSIC_ANGLE);
                     break;
                 }
             }
@@ -154,6 +164,14 @@ public enum BallBouncer implements BounceHandler<Ball> {
             }
         }
 
+        /**
+         * The ball randomly bounce on objects.
+         * 
+         * @param ball
+         *            the bouncing ball
+         * @param obj
+         *            the collided object
+         */
         public static void randomBounce(final Ball ball, final GameObject obj) {
             // TODO Implemets random bounce;
         }

@@ -38,11 +38,11 @@ public class PowerUp extends AbstractGameObject {
     /**
      * Apply the function of this power up type to the given model.
      * 
-     * @param m
+     * @param model
      *            the model where to apply the action of the power up
      */
-    public void applyTo(final AdvancedMode m) {
-        this.puType.action(m);
+    public void applyTo(final AdvancedMode model) {
+        this.puType.action(model);
     }
 
     /**
