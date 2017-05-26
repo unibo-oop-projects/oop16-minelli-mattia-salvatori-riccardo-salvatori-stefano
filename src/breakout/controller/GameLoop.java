@@ -9,16 +9,16 @@ public interface GameLoop {
     /**
      * Start the loop.
      */
-    void start();
+    void unPause();
 
     /**
      * Stop the loop.
      */
-    void stop();
+    void pause();
 
     /**
      * @return true if the loop is running. false otherwise.
      */
-    boolean isRunning();
+    boolean isPaused();
 
 }

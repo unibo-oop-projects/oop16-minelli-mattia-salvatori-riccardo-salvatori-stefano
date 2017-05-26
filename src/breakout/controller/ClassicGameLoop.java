@@ -1,8 +1,8 @@
 package breakout.controller;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-
 import breakout.model.ClassicMode;
 import breakout.model.GameStatus;
 import breakout.model.Model;
@@ -10,11 +10,11 @@ import breakout.model.entities.Brick;
 import breakout.model.entities.Paddle;
 import breakout.model.entities.Wall;
 import breakout.model.levels.DecoratedLevel;
+import breakout.model.physics.GameObject;
 import breakout.view.ClassicGameScene;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.Images;
 import breakout.view.graphics.Images.ColoredEntities;
-import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.scene.image.Image;
 
@@ -22,15 +22,18 @@ import javafx.scene.image.Image;
  * 
  *
  */
-public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
-
-    private static final float TIME_STEP = 0.01667f;
+public final class ClassicGameLoop extends Thread implements GameLoop {
+    private static final int TARGET_FPS = 60;
+    private static final long OPTIMAL = (long) (1000 / ((double) TARGET_FPS));
+    private static final boolean DEBUG = true;
 
     private final ClassicGameScene gameScene;
     private final ClassicMode model;
-    private float lastTime;
-    private float accumulatedTime;
-    private boolean running = true;
+    private long lastTime;
+    private int frameSinceLastFpsUpdate;
+    private float secondsSinceLastFpsUpdate;
+    private boolean running;
+    private boolean paused;
     private final Map<Brick, Image> bricks = new HashMap<>();
     private final Image ball = Images.getImages().getColoredImage(ColoredEntities.BALLS, Colors.CLASSICRED);
     private final Image paddle = Images.getImages().getColoredImage(ColoredEntities.PADDLES, Colors.CLASSICRED);
@@ -51,6 +54,7 @@ public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
      */
     public ClassicGameLoop(final ClassicGameScene gameScene, final DecoratedLevel level) {
         super();
+        this.setDaemon(true);
         this.model = Model.createClassicGame(level);
         this.lastTime = 0;
         this.gameScene = gameScene;
@@ -79,96 +83,131 @@ public final class ClassicGameLoop extends AnimationTimer implements GameLoop {
 
         this.soundManager = object -> {
             if (object instanceof Brick) {
-                Sounds.get().getSound(Sounds.AvailableSounds.BRICK_HIT).play();
+                Sounds.get().getSound(Sounds.AvailableSounds.CLASSIC_BRICK_HIT).play();
             } else if (object instanceof Paddle || object instanceof Wall) {
-                Sounds.get().getSound(Sounds.AvailableSounds.PADDLE_HIT).play();
+                Sounds.get().getSound(Sounds.AvailableSounds.CLASSIC_PADDLE_HIT).play();
             }
         };
 
     }
 
     /**
-     * @param now
-     *            current time
      */
-    public void handle(final long now) {
-
-        this.inputHandler.resolveAll(this.gameScene.getInputs());
-
-        if (this.lastTime == 0 || model.getGameStatus().equals(GameStatus.Won)) {
-            this.lastTime = now;
-            return;
-        }
-
-        final float elapsed = (now - this.lastTime) / 1e9f;
-        final float secondsElapsedCapped = Math.min(elapsed, Float.MAX_VALUE);
-        accumulatedTime += secondsElapsedCapped;
-        this.lastTime = now;
-        while (accumulatedTime >= TIME_STEP) {
-            this.soundManager.playAll(model.checkCollisions());
-            model.updateAll(TIME_STEP);
-            accumulatedTime -= TIME_STEP;
-        }
-        if (model.getGameStatus().equals(GameStatus.Over)) {
-            super.stop();
-            gameScene.gameFinished();
-        }
-        final Thread render = new Thread() {
-            public void run() {
-                gameScene.clearCanvas(null);
-
-                // Draw all bricks still present in the level
-                model.getBricks().forEach(b -> {
-                    if (bricks.containsKey(b)) {
-                        final Image toDraw = bricks.get(b);
-                        gameScene.draw(toDraw, b.getPosition().getX(), b.getPosition().getY(), b.getBounds().getWidth(),
-                                b.getBounds().getHeight());
-                    }
-                });
-                model.getBalls().forEach(b -> gameScene.draw(ball, b.getPosition().getX(), b.getPosition().getY(),
-                        b.getBounds().getWidth(), b.getBounds().getHeight()));
-
-                gameScene.draw(paddle, model.getPaddle().getPosition().getX(), model.getPaddle().getPosition().getY(),
-                        model.getPaddle().getBounds().getWidth(), model.getPaddle().getBounds().getHeight());
-
-                model.getWalls().forEach(w -> gameScene.draw(wall, w.getPosition().getX(), w.getPosition().getY(),
-                        w.getBounds().getWidth(), w.getBounds().getHeight()));
-
-                gameScene.updateScore(model.getScore());
-                gameScene.updateLife(model.getLife());
-                gameScene.updateLevel(String.valueOf(model.getLevelCount()));
-
-                try {
-                    this.join();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
+    public void run() {
+        this.running = true;
+        this.lastTime = System.currentTimeMillis();
+        while (this.running) {
+            final long now = System.currentTimeMillis();
+            final double elapsed = (now - lastTime) / 1000f;
+            lastTime = now;
+            inputHandler.resolveAll(gameScene.getInputs());
+            if (!this.paused) {
+                final List<GameObject> collisions = model.checkCollisions();
+                model.updateAll(elapsed);
+                if (model.getGameStatus().equals(GameStatus.Over)) {
+                    this.pause();
+                    gameScene.gameFinished();
                 }
+                this.handleSounds(collisions);
+                this.render();
+                if (DEBUG) {
+                    this.updateFPS(elapsed);
+                }
+                this.waitOptimalTime();
+            }
+        }
+        try {
+            this.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
 
+    }
+
+    private void render() {
+        final Runnable render = () -> {
+            gameScene.clearCanvas(null);
+            // Draw all bricks still present in the level
+            model.getBricks().forEach(b -> {
+                if (bricks.containsKey(b)) {
+                    final Image toDraw = bricks.get(b);
+                    gameScene.draw(toDraw, b.getPosition().getX(), b.getPosition().getY(), b.getBounds().getWidth(),
+                            b.getBounds().getHeight());
+                }
+            });
+            model.getBalls().forEach(b -> gameScene.draw(ball, b.getPosition().getX(), b.getPosition().getY(),
+                    b.getBounds().getWidth(), b.getBounds().getHeight()));
+
+            gameScene.draw(paddle, model.getPaddle().getPosition().getX(), model.getPaddle().getPosition().getY(),
+                    model.getPaddle().getBounds().getWidth(), model.getPaddle().getBounds().getHeight());
+
+            model.getWalls().forEach(w -> gameScene.draw(wall, w.getPosition().getX(), w.getPosition().getY(),
+                    w.getBounds().getWidth(), w.getBounds().getHeight()));
+
+            gameScene.updateScore(model.getScore());
+            gameScene.updateLife(model.getLife());
+            if (!DEBUG) {
+                gameScene.updateLevel(String.valueOf(model.getLevelCount()));
             }
         };
         Platform.runLater(render);
+
+    }
+
+    private void handleSounds(final List<GameObject> collisions) {
+        this.soundManager.playAll(collisions);
+    }
+
+    private void updateFPS(final double elapsed) {
+        this.secondsSinceLastFpsUpdate += elapsed;
+        this.frameSinceLastFpsUpdate++;
+        if (this.secondsSinceLastFpsUpdate > 0.5f) {
+            final int fps = Math.round(this.frameSinceLastFpsUpdate / this.secondsSinceLastFpsUpdate);
+            gameScene.updateLevel(String.valueOf(fps));
+            this.secondsSinceLastFpsUpdate = 0;
+            this.frameSinceLastFpsUpdate = 0;
+        }
+
+    }
+
+    private void waitOptimalTime() {
+        try {
+            final long timePassed = System.currentTimeMillis() - this.lastTime;
+            if (timePassed < OPTIMAL) {
+                Thread.sleep((long) (OPTIMAL - timePassed));
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * @return true if the loop is paused
+     */
+    public boolean isPaused() {
+        return this.paused;
+    }
+
+    /**
+     * Pause the current gameloop.
+     */
+    public synchronized void pause() {
+        this.paused = true;
+    }
+
+    /**
+     * resume the current loop.
+     */
+    @Override
+    public synchronized void unPause() {
+        this.paused = false;
     }
 
     /**
      * 
-     * @return true if the loop is running
+     * @return true if the thread is running.
      */
-    public boolean isRunning() {
+    public synchronized boolean isRunning() {
         return this.running;
     }
-
-    @Override
-    public void stop() {
-        this.running = false;
-        this.lastTime = 0;
-        this.accumulatedTime = 0;
-        super.stop();
-    }
-
-    @Override
-    public void start() {
-        this.running = true;
-        super.start();
-    }
-
 }
