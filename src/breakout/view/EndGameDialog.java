@@ -19,7 +19,7 @@ import javafx.stage.StageStyle;
  * with a name.
  */
 public class EndGameDialog {
-    private static final double TEXT_SIZE = 40;
+    private static final double TEXT_SIZE = 35;
     private static final int MAX_CHAR = 10;
 
     private final TextInputDialog dialog = new TextInputDialog();

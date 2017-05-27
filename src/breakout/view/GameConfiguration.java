@@ -24,7 +24,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
-import javafx.scene.shape.Polygon;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.StrokeType;
 import javafx.scene.text.Font;
@@ -40,13 +40,15 @@ import javafx.util.Pair;
  */
 public final class GameConfiguration extends Scene {
 
-    private static final double PLAY_BUTTON_WIDTH = 200;
+    private static final double PLAY_BUTTON_WIDTH = 210;
     private static final double PLAY_BUTTON_HEIGHT = 85;
-    private static final Shape BUTTON_SHAPE = new Polygon(35, 0.0, PLAY_BUTTON_WIDTH + 35, 0.0, PLAY_BUTTON_WIDTH,
-            PLAY_BUTTON_HEIGHT, 0.0, PLAY_BUTTON_HEIGHT);
+    private static final Shape BUTTON_SHAPE_PLAY = new Rectangle(PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT);
     private static final double LINE_SCREEN_OFFSET = 30;
-    private static final double PLAY_BUTTON_Y = 630;
-    private static final double PLAY_BUTTON_X = 700;
+    private static final double PLAY_BUTTON_Y = 565;
+    private static final double PLAY_BUTTON_X = 620;
+    private static final Shape BUTTON_SHAPE_BACK = new Rectangle(PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT);
+    private static final double BACK_BUTTON_Y = 565;
+    private static final double BACK_BUTTON_X = 850;
     private static final double TEXT_SIZE = 70;
     private static final double TEXT_BOX_SPACING = 15;
     private static final double LINE_LENGTH = 213;
@@ -63,8 +65,9 @@ public final class GameConfiguration extends Scene {
 
     private final PlayerPane editPlayer = new PlayerPane(0, 0);
     private final LevelsPane editLevel = new LevelsPane(0, 0);
-    private final CustomButton play = new CustomButton(BUTTON_SHAPE, "Play");
-    private final AnchorPane mainPane = new AnchorPane(player, levels, editPlayer, editLevel, play);
+    private final CustomButton play = new CustomButton(BUTTON_SHAPE_PLAY, "Play");
+    private final CustomButton back = new CustomButton(BUTTON_SHAPE_BACK, "Back");
+    private final AnchorPane mainPane = new AnchorPane(player, levels, editPlayer, editLevel, play, back);
 
     /**
      * @param style
@@ -88,11 +91,23 @@ public final class GameConfiguration extends Scene {
         this.play.setTextColor(Color.WHITE);
         this.play.setShapeStroke(StrokeType.CENTERED, 4, Color.WHITE);
         this.play.relocate(PLAY_BUTTON_X, PLAY_BUTTON_Y);
-        this.play.setStyleOnMousePressed("-fx-effect:innershadow( gaussian  , white , 25 , 0.1 , 0 , 0 );");
+        // this.play.setStyleOnMousePressed("-fx-effect:innershadow( gaussian ,
+        // white , 25 , 0.1 , 0 , 0 );");
+        this.play.setId("white_shadow");
         this.play.setOnMouseClicked(event -> {
             Controller.get().addLevelsToPlay(this.editLevel.getCustomList());
             Controller.get().setPlayer(this.editPlayer.getPlayer().getKey(), this.editPlayer.getPlayer().getValue());
             mainStage.setScene(new AdvancedGameScene(mainStage, new AdvancedStyle()));
+        });
+
+        this.back.setTextFont(style.getFont(TEXT_SIZE));
+        this.back.setTextColor(Color.WHITE);
+        this.back.setShapeStroke(StrokeType.CENTERED, 4, Color.WHITE);
+        this.back.relocate(BACK_BUTTON_X, BACK_BUTTON_Y);
+        this.back.setStyleOnMousePressed("-fx-effect:innershadow( gaussian  , white , 25 , 0.1 , 0 , 0 );");
+        this.back.setId("white_shadow");
+        this.back.setOnMouseClicked(event -> {
+            mainStage.setScene(new MainMenu(mainStage));
         });
 
         final double translateLine = this.playerLabel.getBoundsInParent().getHeight() / 2;
@@ -126,11 +141,11 @@ public final class GameConfiguration extends Scene {
         private static final Image RIGHT_ARROW = new Image(Utils.getPath("/Images/Green_Arrow_RIGHT.png"));
         private static final double BOX_INSETS = 26;
         private static final double BALL_CHOOSER_X = 254;
-        private static final double BALL_CHOOSER_Y = 123;
-        private static final double BALL_PREVIEW_SIZE = 35;
+        private static final double BALL_CHOOSER_Y = 100;
+        private static final double BALL_PREVIEW_SIZE = 32;
         private static final double PADDLE_CHOOSER_X = 635;
-        private static final double PADDLE_CHOOSER_Y = 123;
-        private static final double PADDLE_PREVIEW_SIZE = 220;
+        private static final double PADDLE_CHOOSER_Y = 100;
+        private static final double PADDLE_PREVIEW_SIZE = 205;
 
         private final List<ImageView> balls = Colors.ADVANCED_SIMPLE.stream().map(
                 c -> new ImageView(Images.getImages().getColoredImage(ColoredEntities.BALLS, c))).peek(imageView -> {
@@ -173,7 +188,7 @@ public final class GameConfiguration extends Scene {
     private static final class LevelsPane extends Pane {
 
         private static final Font LIST_FONT = Fonts.ADVANCED_FONT.get(35);
-        private static final double LIST_HEIGHT = 341;
+        private static final double LIST_HEIGHT = 300;
         private static final double LIST_WIDTH = 353;
         private static final double LEVEL_LIST_X = 176;
         private static final double LEVEL_LIST_Y = 80;
@@ -209,6 +224,7 @@ public final class GameConfiguration extends Scene {
                 name.setLayoutX(this.levelList.getPrefWidth() / 2);
                 name.setLayoutY(h.getBoundsInParent().getHeight() / 2);
                 h.setStyle("-fx-background-color: #060606");
+                h.setId("white_shadow");
                 h.setOnMouseClicked(event -> {
                     if (this.levelList.getItems().contains(h)) {
                         this.customList.getItems().add(0, h);

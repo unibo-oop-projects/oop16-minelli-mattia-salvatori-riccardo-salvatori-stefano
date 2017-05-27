@@ -9,11 +9,11 @@ public final class Utils {
     /**
      * The width of the stage.
      */
-    public static final double STAGE_WIDTH = 1280;
+    public static final double STAGE_WIDTH = 1200;
     /**
      * The height of the stage.
      */
-    public static final double STAGE_HEIGHT = 768;
+    public static final double STAGE_HEIGHT = 700;
 
     /**
      * Private constructor. This is a utlity class.
