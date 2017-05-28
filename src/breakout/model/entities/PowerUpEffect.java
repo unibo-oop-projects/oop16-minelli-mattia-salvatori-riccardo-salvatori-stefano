@@ -1,5 +1,6 @@
 package breakout.model.entities;
 
+import java.util.EnumSet;
 import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -112,7 +113,7 @@ public enum PowerUpEffect implements PowerUpFunction {
      * RandomBounce(m -> m.getBalls().stream().iterator().forEachRemaining(b ->
      * b.setBounce(BallBouncer.RANDOM_BOUNCE)), m ->
      * m.getBalls().stream().iterator().forEachRemaining(b ->
-     * b.setBounce(BallBouncer.CLASSIC_BOUNCE)), 5);
+     * b.setBounce(BallBouncer.CLASSIC_BOUNCE)), PowerUpConstants.LIFE_TIMEPowerUpConstants.LIFE_TIME);
      * 
      * ScorePlus100(m -> m.setScore(m.getScore() + 100));
      */
@@ -185,6 +186,22 @@ public enum PowerUpEffect implements PowerUpFunction {
             this.timer.cancel();
         }
         m.removePowerUp(this);
+    }
+
+    /**
+     * @return All the power up effects with a life time.
+     */
+    public static EnumSet<PowerUpEffect> getTemporized() {
+        return EnumSet.of(PowerUpEffect.LONG_PADDLE, PowerUpEffect.SHORT_PADDLE, PowerUpEffect.SPEED_UP,
+                PowerUpEffect.SPEED_DOWN, PowerUpEffect.BULLETS, PowerUpEffect.FIREBALL);
+    }
+
+    /**
+     * 
+     * @return all the permanent power up.
+     */
+    public static EnumSet<PowerUpEffect> getPermanent() {
+        return EnumSet.of(PowerUpEffect.THREE_BALL, PowerUpEffect.LIFE_UP);
     }
 
     private final class PowerUpConstants {

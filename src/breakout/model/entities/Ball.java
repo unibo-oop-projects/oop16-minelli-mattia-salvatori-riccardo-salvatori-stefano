@@ -68,7 +68,7 @@ public class Ball extends AbstractGameObject {
      */
     public void bounce(final List<? extends GameObject> collided) {
         if (Collections.disjoint(this.lastCollidedWith, collided)) {
-            // Choose the object to bounce on
+            // Choose the object to bounce on.(The one with the greatest intersecting area)
             final GameObject toBounceOn = collided.stream()
                                                   .max((c1, c2) -> Double.compare(
                                                           c1.getBounds().intersectingArea(this.getBounds()),

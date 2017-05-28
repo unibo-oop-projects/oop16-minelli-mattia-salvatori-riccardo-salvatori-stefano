@@ -30,7 +30,7 @@ public final class AdvancedFactory implements GameObjectFactory {
         /**
          * Advanced ball constants.
          */
-        BALL_RADIUS(10), BALL_SPEED(650), BALL_START_ANGLE(90), BALL_POS_X(635), BALL_POS_Y(384),
+        BALL_RADIUS(10), BALL_SPEED(780), BALL_START_ANGLE(90), BALL_POS_X(635), BALL_POS_Y(384),
         /**
          * Advanced paddle constants.
          */
