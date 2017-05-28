@@ -9,6 +9,11 @@ public interface GameLoop {
     /**
      * Start the loop.
      */
+    void start();
+
+    /**
+     * Resume the loop.
+     */
     void unPause();
 
     /**
