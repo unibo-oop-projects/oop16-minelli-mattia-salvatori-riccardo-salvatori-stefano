@@ -15,6 +15,7 @@ import javafx.application.Platform;
 import javafx.geometry.HPos;
 import javafx.scene.CacheHint;
 import javafx.scene.control.ButtonBar.ButtonData;
+import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
@@ -47,6 +48,8 @@ public final class AdvancedGameScene extends AbstractGameScene {
     private static final double LEVEL_COLUMN_WIDTH = 0;
     private static final double MENU_COLUMN_WIDTH = 40;
     private static final int PAUSE_TEXT_TIME = 1500;
+    private static final double MESSAGE_DIALOG_WIDTH = 600;
+    private static final double MESSAGE_DIALOG_HEIGHT = 250;
 
     private static final int LIFE_PER_ROW = 8;
     private static final int MAX_LIFE_ROWS = 2;
@@ -89,8 +92,12 @@ public final class AdvancedGameScene extends AbstractGameScene {
             if (!this.gameLoop.isPaused()) {
                 this.gameLoop.pause();
             }
-            final MenuDialog dialog = new MenuDialog(this.mainStage);
+            final MessageDialog dialog = new MessageDialog(
+                    "If you press Exit you will go back to main menu.\nAre you sure you want to lose your progress?",
+                    MESSAGE_DIALOG_WIDTH, MESSAGE_DIALOG_HEIGHT, new ButtonType("Exit", ButtonData.OK_DONE),
+                    new ButtonType("Cancel", ButtonData.CANCEL_CLOSE));
             if (dialog.showAndWait().get().getButtonData() == ButtonData.OK_DONE) {
+                this.gameLoop.finish();
                 mainStage.setScene(new MainMenu(mainStage));
             } else {
                 this.unPause();

@@ -15,6 +15,7 @@ import breakout.view.utils.CustomButton;
 import breakout.view.utils.SwitchBox;
 import breakout.view.utils.Utils;
 import javafx.scene.Scene;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -40,18 +41,20 @@ import javafx.util.Pair;
  */
 public final class GameConfiguration extends Scene {
 
-    private static final double PLAY_BUTTON_WIDTH = 210;
-    private static final double PLAY_BUTTON_HEIGHT = 85;
-    private static final Shape BUTTON_SHAPE_PLAY = new Rectangle(PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT);
+    private static final double BUTTON_WIDTH = 170;
+    private static final double BUTTON_HEIGHT = 80;
+    private static final Shape BUTTON_SHAPE_PLAY = new Rectangle(BUTTON_WIDTH, BUTTON_HEIGHT);
     private static final double LINE_SCREEN_OFFSET = 30;
     private static final double PLAY_BUTTON_Y = 565;
-    private static final double PLAY_BUTTON_X = 620;
-    private static final Shape BUTTON_SHAPE_BACK = new Rectangle(PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT);
+    private static final double PLAY_BUTTON_X = 656;
+    private static final Shape BUTTON_SHAPE_BACK = new Rectangle(BUTTON_WIDTH, BUTTON_HEIGHT);
     private static final double BACK_BUTTON_Y = 565;
-    private static final double BACK_BUTTON_X = 850;
-    private static final double TEXT_SIZE = 70;
+    private static final double BACK_BUTTON_X = 836;
+    private static final double TEXT_SIZE = 58;
     private static final double TEXT_BOX_SPACING = 15;
     private static final double LINE_LENGTH = 213;
+    private static final double MESSAGE_DIALOG_WIDTH = 475;
+    private static final double MESSAGE_DIALOG_HEIGHT = 250;
 
     private final Text playerLabel = new Text("Player");
     private final Line playerLineLeft = new Line();
@@ -91,20 +94,26 @@ public final class GameConfiguration extends Scene {
         this.play.setTextColor(Color.WHITE);
         this.play.setShapeStroke(StrokeType.CENTERED, 4, Color.WHITE);
         this.play.relocate(PLAY_BUTTON_X, PLAY_BUTTON_Y);
-        // this.play.setStyleOnMousePressed("-fx-effect:innershadow( gaussian ,
-        // white , 25 , 0.1 , 0 , 0 );");
         this.play.setId("white_shadow");
         this.play.setOnMouseClicked(event -> {
+            Controller.get().clearToPlayList();
             Controller.get().addLevelsToPlay(this.editLevel.getCustomList());
             Controller.get().setPlayer(this.editPlayer.getPlayer().getKey(), this.editPlayer.getPlayer().getValue());
-            mainStage.setScene(new AdvancedGameScene(mainStage, new AdvancedStyle()));
+            // You must choose at least 1 level
+            if (!Controller.get().getLevelsToPlay().isEmpty()) {
+                mainStage.setScene(new AdvancedGameScene(mainStage, new AdvancedStyle()));
+            } else {
+                final MessageDialog chooseLevel = new MessageDialog("You must choose at least one level to start",
+                        MESSAGE_DIALOG_WIDTH, MESSAGE_DIALOG_HEIGHT, ButtonType.OK);
+                chooseLevel.showAndWait();
+            }
+
         });
 
         this.back.setTextFont(style.getFont(TEXT_SIZE));
         this.back.setTextColor(Color.WHITE);
         this.back.setShapeStroke(StrokeType.CENTERED, 4, Color.WHITE);
         this.back.relocate(BACK_BUTTON_X, BACK_BUTTON_Y);
-        this.back.setStyleOnMousePressed("-fx-effect:innershadow( gaussian  , white , 25 , 0.1 , 0 , 0 );");
         this.back.setId("white_shadow");
         this.back.setOnMouseClicked(event -> {
             mainStage.setScene(new MainMenu(mainStage));
@@ -189,7 +198,7 @@ public final class GameConfiguration extends Scene {
 
         private static final Font LIST_FONT = Fonts.ADVANCED_FONT.get(35);
         private static final double LIST_HEIGHT = 300;
-        private static final double LIST_WIDTH = 353;
+        private static final double LIST_WIDTH = 350;
         private static final double LEVEL_LIST_X = 176;
         private static final double LEVEL_LIST_Y = 80;
         private static final double CUSTOM_LIST_X = 660;
@@ -207,7 +216,7 @@ public final class GameConfiguration extends Scene {
             this.customList.setPrefWidth(LIST_WIDTH);
             this.levelList.relocate(LEVEL_LIST_X, LEVEL_LIST_Y);
             this.levelList.setPrefWidth(LIST_WIDTH);
-            this.levelList.setPrefHeight(LIST_HEIGHT + PLAY_BUTTON_HEIGHT);
+            this.levelList.setPrefHeight(LIST_HEIGHT + BUTTON_HEIGHT);
             this.levelList.setFocusTraversable(false);
             this.customList.setFocusTraversable(false);
 
