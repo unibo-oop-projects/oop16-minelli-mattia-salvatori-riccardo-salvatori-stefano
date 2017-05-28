@@ -13,17 +13,17 @@ public interface SoundManager {
      * Play an audio clip for a particular collision.
      * 
      * @param collision
-     *            a
+     *            the colliding game object
      */
     void playSound(final GameObject collision);
 
     /**
      * 
-     * @param audioList
-     *            b
+     * @param objects
+     *            a list of colliding objects
      */
-    default void playAll(final List<GameObject> audioList) {
-        audioList.forEach(audio -> this.playSound(audio));
+    default void playAll(final List<GameObject> objects) {
+        objects.forEach(object -> this.playSound(object));
     }
 
 }
