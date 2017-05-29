@@ -50,6 +50,7 @@ public class ClassicMode extends AbstractModel {
             this.sevenPointHit = false;
             this.topWallhit = false;
             this.levelCount++;
+            super.pause();
         default:
             break;
 

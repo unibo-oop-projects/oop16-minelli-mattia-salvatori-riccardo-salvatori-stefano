@@ -30,13 +30,12 @@ public final class Sounds {
         /**
          * 
          */
-        PADDLE_HIT("/Sounds/FX/Paddle_hit.wav"),
+        PADDLE_HIT("/Sounds/FX/Jump.wav"),
 
         /**
          * 
          */
-        BRICK_HIT("/Sounds/FX/Plastic_hit.wav"),
-
+        BRICK_HIT("/Sounds/FX/Suntemple.wav"),
 
         /**
          * 
@@ -61,7 +60,11 @@ public final class Sounds {
         /**
          * 
          */
-        PROJECTILE_EXPLOSION("/Sounds/FX/Fuzzsound-bullet.wav");
+        PROJECTILE_EXPLOSION("/Sounds/FX/Fuzzsound-bullet.wav"),
+        /**
+         * 
+         */
+        WALL_HIT("/Sounds/FX/Wall_Hit.wav");
 
         private final String path;
 

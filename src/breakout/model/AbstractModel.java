@@ -52,7 +52,7 @@ abstract class AbstractModel implements Model {
      * @throws IllegalArgumentException
      *             if level list is empty
      */
-       AbstractModel(final List<BasicLevel> lvlList) throws IllegalArgumentException {
+    AbstractModel(final List<BasicLevel> lvlList) throws IllegalArgumentException {
         if (!lvlList.isEmpty()) {
 
             // Level init
@@ -150,7 +150,7 @@ abstract class AbstractModel implements Model {
             collisions.addAll(this.wallCollision(ball));
         });
 
-        return collisions;
+        return new ArrayList<>(collisions);
     }
 
     /**
@@ -170,7 +170,7 @@ abstract class AbstractModel implements Model {
         if (!collidedBricks.isEmpty()) {
             ball.bounce(collidedBricks);
 
-            //The ball can hit just one brick at a time
+            // The ball can hit just one brick at a time
             final Brick toHitBrick = collidedBricks.get(0);
             toHitBrick.hit();
             this.gameUpdateOnBrickCollision(toHitBrick);

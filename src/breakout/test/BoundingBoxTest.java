@@ -38,7 +38,6 @@ public class BoundingBoxTest {
         assertSame(b1.overlapY(b2), 1);
         assertSame(b1.overlapX(b2), b2.overlapX(b1));
     }
-
     @Test
     public void simpleBricksBounceTest() {
 

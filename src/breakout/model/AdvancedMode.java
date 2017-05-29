@@ -88,7 +88,7 @@ public class AdvancedMode extends AbstractModel {
                 }
             });
         });
-        return collisions;
+        return new ArrayList<>(collisions);
     }
 
     /**
@@ -96,7 +96,8 @@ public class AdvancedMode extends AbstractModel {
      */
     public void bulletSpawn() {
         this.bullets.addAll(Arrays.asList(AdvancedFactory.get().createProjectile(this.getPaddle().getPosition()),
-                AdvancedFactory.get().createProjectile(this.getPaddle().getPosition().add(this.getPaddle().getWidth(), 0))));
+                AdvancedFactory.get()
+                               .createProjectile(this.getPaddle().getPosition().add(this.getPaddle().getWidth(), 0))));
     }
 
     /**
