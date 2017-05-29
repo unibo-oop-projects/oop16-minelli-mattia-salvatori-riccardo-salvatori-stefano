@@ -8,19 +8,23 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import breakout.model.levels.DecoratedLevel;
 import breakout.model.levels.LevelImpl;
+import breakout.view.utils.Utils;
 
 /**
  * This class implements some methods to save,load and delete levels.
  */
 public final class LevelManager {
 
-    private static final String LEVELS_DIR = System.getProperty("user.home") + File.separator + ".breakout";
+    private static final String LEVELS_DIR = System.getProperty("user.home") + File.separator + ".breakout"
+            + File.separator + "Levels";
     private final File dir = new File(LEVELS_DIR);
     private final List<DecoratedLevel> availableLevels = new ArrayList<>();
 
@@ -30,14 +34,17 @@ public final class LevelManager {
     public LevelManager() {
         if (!this.dir.exists()) {
             this.dir.mkdir();
-
         }
-        for (final String file : dir.list()) {
-            try {
-                this.availableLevels.add(this.loadLevel(file));
-            } catch (ClassNotFoundException | IOException e) {
-                System.out.println("error while reading file from levels folder (user/.breakout/)");
-            }
+        // Copia nella directory i livelli di default
+        try {
+            Files.copy(Utils.getResStream("/Level1"), Paths.get(dir.getAbsolutePath() + File.separator + "Level1"),
+                    StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(Utils.getResStream("/Level2"), Paths.get(dir.getAbsolutePath() + File.separator + "Level2"),
+                    StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(Utils.getResStream("/Level3"), Paths.get(dir.getAbsolutePath() + File.separator + "Level3"),
+                    StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            System.out.println("error while copying default levels");
         }
     }
 
@@ -47,8 +54,10 @@ public final class LevelManager {
      * @param level
      *            the level to be saved.
      * @throws IOException
+     *             I/O error
      * 
      */
+
     public void saveLevel(final DecoratedLevel level) throws IOException {
         final File file = new File(LEVELS_DIR + File.separator + level.getName());
         final ObjectOutputStream levelWriter = new ObjectOutputStream(
@@ -68,6 +77,9 @@ public final class LevelManager {
      * @throws IOException
      * 
      * @throws ClassNotFoundException
+     *             Type casting exception
+     * @throws IOException
+     *             I/0 exception
      * 
      */
     public LevelImpl loadLevel(final String fileName) throws IOException, ClassNotFoundException {
@@ -87,17 +99,24 @@ public final class LevelManager {
     public void deleteLevel(final String fileName) {
         final File file = new File(LEVELS_DIR + File.separator + fileName);
         this.availableLevels.stream().filter(level -> level.getName().equals(fileName)).findFirst()
-                .ifPresent(level -> this.availableLevels.remove(level));
+                            .ifPresent(level -> this.availableLevels.remove(level));
         file.delete();
     }
 
     /**
-     * Show all the Level in the folder.
+     * Loads all levels from "../.breakout/Levels" folder.
      * 
-     * @return a List that contain all the DecoratedLevel present in the folder
+     * @return the list of levels
      */
-    public List<DecoratedLevel> getAvailableLevels() {
-        return Collections.unmodifiableList(this.availableLevels);
+    public List<DecoratedLevel> loadAllLevels() {
+        for (final String file : dir.list()) {
+            try {
+                this.availableLevels.add(this.loadLevel(file));
+            } catch (ClassNotFoundException | IOException e) {
+                System.out.println("error while reading file from levels folder (user/.breakout/)");
+            }
+        }
+        return availableLevels;
     }
 
 }

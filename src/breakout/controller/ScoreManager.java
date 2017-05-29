@@ -15,19 +15,25 @@ import java.nio.file.Paths;
  * Saves scores.
  */
 public class ScoreManager {
+    private static final String SCORES_DIR = System.getProperty("user.home") + File.separator + ".breakout"
+            + File.separator + "Scores";
     private static final String ADVANCED_SCORES = "Advanced_Scores";
     private static final String CLASSIC_SCORES = "Classic_Scores";
-    private final File advanced = new File(ADVANCED_SCORES);
-    private final File classic = new File(CLASSIC_SCORES);
+    private final File advanced = new File(SCORES_DIR + File.separator + ADVANCED_SCORES);
+    private final File classic = new File(SCORES_DIR + File.separator + CLASSIC_SCORES);
 
     /**
      * 
      */
     public ScoreManager() {
         try {
+            final File scoreDir = new File(SCORES_DIR);
+            if (!scoreDir.exists()) {
+                scoreDir.mkdirs();
+            }
             this.advanced.createNewFile();
             this.classic.createNewFile();
-            if (Files.size(Paths.get(ADVANCED_SCORES)) == 0) {
+            if (Files.size(Paths.get(SCORES_DIR + File.separator + ADVANCED_SCORES)) == 0) {
                 final Score s = new Score();
                 final ObjectOutputStream scoreWriter = new ObjectOutputStream(
                         new BufferedOutputStream(new FileOutputStream(advanced)));
@@ -35,7 +41,7 @@ public class ScoreManager {
                 scoreWriter.flush();
                 scoreWriter.close();
             }
-            if (Files.size(Paths.get(CLASSIC_SCORES)) == 0) {
+            if (Files.size(Paths.get(SCORES_DIR + File.separator + CLASSIC_SCORES)) == 0) {
                 final Score s = new Score();
                 final ObjectOutputStream scoreWriter = new ObjectOutputStream(
                         new BufferedOutputStream(new FileOutputStream(classic)));

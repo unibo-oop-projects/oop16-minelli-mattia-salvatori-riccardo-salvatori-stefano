@@ -35,7 +35,7 @@ public class Score implements Serializable {
      * @return the ordered list of scores
      */
     public List<Pair<String, Integer>> getOrderedScores() {
-        return new ArrayList<>(this.scores.stream().sorted((a, b) -> Integer.compare(a.getValue(), b.getValue()))
+        return new ArrayList<>(this.scores.stream().sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
                                           .collect(Collectors.toList()));
     }
 

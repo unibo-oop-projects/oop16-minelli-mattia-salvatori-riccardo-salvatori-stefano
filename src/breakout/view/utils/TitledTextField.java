@@ -72,7 +72,7 @@ public class TitledTextField extends Group {
      */
     public void setTextStyle(final Font font, final String style) {
         this.title.setFont(font);
-        this.title.setStyle(style);
+        this.title.setId(style);
     }
 
 }

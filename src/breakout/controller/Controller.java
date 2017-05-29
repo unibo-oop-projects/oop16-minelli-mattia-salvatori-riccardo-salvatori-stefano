@@ -13,7 +13,6 @@ import javafx.scene.image.Image;
  */
 public final class Controller {
 
-
     private static final Controller SINGLETON = new Controller();
 
     private final LevelManager levelManager;
@@ -23,7 +22,6 @@ public final class Controller {
 
     private Controller() {
         this.levelManager = new LevelManager();
-
     }
 
     /**
@@ -43,15 +41,16 @@ public final class Controller {
     }
 
     /**
-     * Takes a list of level names in input and adds the to the levels to play.
+     * Takes a list of level names in input and, if they are available, adds
+     * them to the levels to play.
      * 
      * @param list
      *            the list of level names
      */
     public void addLevelsToPlay(final List<String> list) {
         for (final String name : list) {
-            this.toPlay.add(this.levelManager.getAvailableLevels().stream()
-                                             .filter(level -> level.getName().equals(name)).findFirst().get());
+            this.toPlay.add(
+                    this.getAvailableLevels().stream().filter(level -> level.getName().equals(name)).findFirst().get());
         }
     }
 
@@ -90,5 +89,11 @@ public final class Controller {
         return this.paddleImage;
     }
 
+    /**
+     * @return the list of available levels to play
+     */
+    public List<DecoratedLevel> getAvailableLevels() {
+        return Collections.unmodifiableList(this.levelManager.loadAllLevels());
+    }
 
 }

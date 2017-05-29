@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import breakout.controller.Controller;
 import breakout.controller.levels.LevelManager;
 import breakout.model.entities.BrickStructure;
 import breakout.model.entities.BrickType;
@@ -235,9 +236,11 @@ public class LevelEditor extends Scene {
         this.save.setOnMouseClicked(e -> {
             try {
                 final LevelImpl level = new LevelBuilder().list(listaBrick)
-                        .name(this.levelName.getTextField().getText())
-                        .background(this.background.getChoiceBox().getValue())
-                        .spawnProb(Integer.parseInt(this.spawnProb.getTextField().getText())).build();
+                                                          .name(this.levelName.getTextField().getText())
+                                                          .background(this.background.getChoiceBox().getValue())
+                                                          .spawnProb(Integer.parseInt(
+                                                                  this.spawnProb.getTextField().getText()))
+                                                          .build();
                 this.checkSave = true;
                 l.saveLevel(level);
                 final Alert alert = new Alert(AlertType.NONE,
@@ -261,8 +264,8 @@ public class LevelEditor extends Scene {
          * Load a saved Level.
          */
         this.load.setOnMouseClicked(e -> {
-            final List<String> levelNames = l.getAvailableLevels().stream().map(level -> level.getName())
-                    .collect(Collectors.toList());
+            final List<String> levelNames = Controller.get().getAvailableLevels().stream().map(level -> level.getName())
+                                                      .collect(Collectors.toList());
 
             if (!levelNames.isEmpty()) {
                 final ChoiceDialog<String> loadlLevel = new ChoiceDialog<>(levelNames.get(0), levelNames);
@@ -302,8 +305,8 @@ public class LevelEditor extends Scene {
          * Delete a saved Level.
          */
         this.delete.setOnMouseClicked(e -> {
-            final List<String> levelNames = l.getAvailableLevels().stream().map(level -> level.getName())
-                    .collect(Collectors.toList());
+            final List<String> levelNames = Controller.get().getAvailableLevels().stream().map(level -> level.getName())
+                                                      .collect(Collectors.toList());
             if (!levelNames.isEmpty()) {
                 final ChoiceDialog<String> loadlLevel = new ChoiceDialog<>(levelNames.get(0), levelNames);
                 loadlLevel.setGraphic(null);
@@ -356,8 +359,7 @@ public class LevelEditor extends Scene {
                 imagePane.setOnMouseClicked(e -> {
                     if (e.getButton().equals(MouseButton.PRIMARY)) {
                         this.checkSave = false;
-                        selectImage(b, this.bricks.getChoiceBox().getValue(),
-                                this.colors.getChoiceBox().getValue());
+                        selectImage(b, this.bricks.getChoiceBox().getValue(), this.colors.getChoiceBox().getValue());
                         final Pair<BrickType, Colors> pair = new Pair<>(
                                 this.toBrickType(this.bricks.getChoiceBox().getValue()),
                                 colors.getChoiceBox().getValue());
@@ -375,8 +377,7 @@ public class LevelEditor extends Scene {
                 imagePane.setOnMouseMoved(e -> {
                     if (e.isControlDown()) {
                         this.checkSave = false;
-                        selectImage(b, this.bricks.getChoiceBox().getValue(),
-                                this.colors.getChoiceBox().getValue());
+                        selectImage(b, this.bricks.getChoiceBox().getValue(), this.colors.getChoiceBox().getValue());
                         final Pair<BrickType, Colors> pair = new Pair<>(
                                 this.toBrickType(this.bricks.getChoiceBox().getValue()),
                                 colors.getChoiceBox().getValue());
