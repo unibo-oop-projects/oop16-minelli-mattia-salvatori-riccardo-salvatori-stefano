@@ -53,7 +53,7 @@ import javafx.stage.Stage;
 import javafx.util.Pair;
 
 /**
- *
+ * The scene where utent can create a new level.
  */
 public class LevelEditor extends Scene {
 
@@ -275,7 +275,7 @@ public class LevelEditor extends Scene {
                         this.listaBrick = level.getGrid();
 
                         this.listaBrick.getPresent().forEach((k, v) -> {
-                            selezionecolore(
+                            selectImage(
                                     (ImageView) this.elenco2.getElement(k.getKey(), k.getValue()).getChildren().get(0),
                                     v.getKey().getStructure(), v.getValue());
                         });
@@ -339,13 +339,13 @@ public class LevelEditor extends Scene {
         this.centralBox.setTop(griglia);
         this.griglia.setPrefSize(this.mainStage.getWidth() - LEFT_BOX_WIDTH - RIGHT_BOX_WIDTH,
                 this.mainStage.getHeight() - this.breakout.getBoundsInLocal().getHeight() - BOTTOM_PANE_HEIGHT);
-        mettipulsanti();
+        populateGrid();
     }
 
     /**
      * Put all image views in the grid.
      */
-    private void mettipulsanti() {
+    private void populateGrid() {
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < BRICK_PER_ROW; j++) {
                 final Pair<Integer, Integer> x = new Pair<>(i, j);
@@ -356,7 +356,7 @@ public class LevelEditor extends Scene {
                 imagePane.setOnMouseClicked(e -> {
                     if (e.getButton().equals(MouseButton.PRIMARY)) {
                         this.checkSave = false;
-                        selezionecolore(b, this.bricks.getChoiceBox().getValue(),
+                        selectImage(b, this.bricks.getChoiceBox().getValue(),
                                 this.colors.getChoiceBox().getValue());
                         final Pair<BrickType, Colors> pair = new Pair<>(
                                 this.toBrickType(this.bricks.getChoiceBox().getValue()),
@@ -375,7 +375,7 @@ public class LevelEditor extends Scene {
                 imagePane.setOnMouseMoved(e -> {
                     if (e.isControlDown()) {
                         this.checkSave = false;
-                        selezionecolore(b, this.bricks.getChoiceBox().getValue(),
+                        selectImage(b, this.bricks.getChoiceBox().getValue(),
                                 this.colors.getChoiceBox().getValue());
                         final Pair<BrickType, Colors> pair = new Pair<>(
                                 this.toBrickType(this.bricks.getChoiceBox().getValue()),
@@ -410,7 +410,7 @@ public class LevelEditor extends Scene {
      * @param color
      *            the color of the image
      */
-    private void selezionecolore(final ImageView b, final BrickStructure brick, final Colors color) {
+    private void selectImage(final ImageView b, final BrickStructure brick, final Colors color) {
         if (brick == BrickStructure.SIMPLE) {
             b.setImage(Images.getImages().getColoredImage(ColoredEntities.SIMPLE_BRICKS, color));
         } else if (brick == BrickStructure.HARD) {
