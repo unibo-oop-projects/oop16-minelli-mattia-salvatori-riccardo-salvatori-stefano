@@ -6,57 +6,66 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
+import breakout.model.entities.PowerUp;
+import breakout.model.entities.PowerUpEffect;
 import javafx.geometry.Point2D;
 
 /**
- * Class that handle power up spawns during the game
+ * Class that handle power up spawns during the advanced game.
  *
  */
-public class PowerUpGenerator {
+class PowerUpGenerator {
 
-    private List<PowerUpType> types;
-    private int probability;
+    private final List<PowerUpEffect> types;
+    private final int probability;
 
     /**
-     * Constructor for a power up generator
+     * Private constructure.
      * 
      * @param probability
-     *            the probability(0-100) to generate a power up 
+     *            the probability for a power up to spawn.
      */
-    public PowerUpGenerator(final int probability) throws IllegalArgumentException  {
-        if(probability<0 || probability>100){
-            throw new IllegalArgumentException();
-        }
-        this.types = new ArrayList<>(Arrays.asList(
-                PowerUpType.SpeedUP,
-                PowerUpType.SpeedDown,
-                PowerUpType.FireBall,
-                PowerUpType.LifePlusOne,
-                PowerUpType.LongBar,
-                PowerUpType.ShortBar,
-                PowerUpType.ThreeBall));
+    PowerUpGenerator(final int probability) {
+        this.types = new ArrayList<>(Arrays.asList(PowerUpEffect.values()));
         this.probability = probability;
-        System.out.println(types);
     }
 
     /**
-     * Randomly generates a power up in the given position from all the possible power up
+     * Randomly generates a power up in the given position from all the
+     * possible. power up from {@link PowerUpEffect}
      * 
      * @param pos
      *            The position where the power up must spawn
-     * @return A spefic power up
+     * @return An optional that contains the spefic power up if a power up has
+     *         been generated, otherwise is empty
      */
-    public Optional<PowerUp> generateFrom(final Point2D pos){
-        Random r = new Random();
-        int i = r.nextInt(100);
-        if(this.probability > i ){
-            return Optional.of(new PowerUp(this.types.get(r.nextInt(this.types.size())), pos));
+    public Optional<PowerUp> generateFrom(final Point2D pos) {
+        if (this.isToGenerate()) {
+            return Optional.of(AdvancedFactory.get().createPowerUp(this.getTypeFromList(), pos));
         } else {
             return Optional.empty();
         }
-        
+
     }
-    
-    
+
+    /**
+     * Determines the result of an aleatory event.
+     * 
+     * @return true if the event was successful.<br/>
+     *         false otherwise
+     */
+    private boolean isToGenerate() {
+        return this.probability >= new Random().nextInt(100);
+    }
+
+    /**
+     * Get a random power up type from the list of power up types
+     * 
+     * @return a power up type
+     */
+    private PowerUpEffect getTypeFromList() {
+        return this.types.get(new Random().nextInt(this.types.size()));
+
+    }
 
 }

@@ -1,101 +1,128 @@
 package breakout.view;
 
-import java.awt.Toolkit;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import breakout.controller.AdvancedGameLoop;
-import breakout.controller.ClassicGameLoop;
+import breakout.controller.Input;
+import breakout.view.graphics.GraphicStyle;
 import javafx.application.Platform;
-import javafx.geometry.Point2D;
+import javafx.scene.CacheHint;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.text.Font;
 import javafx.scene.text.Text;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 /**
- * This is an implementation of an abstract GameScene. Contains all the features
- * that Classical and Advanced scenes have in common
+ * AbstractGameScene contains all the features that Classical and Advanced
+ * scenes have in common.
  */
 public abstract class AbstractGameScene extends Scene implements GameScene {
-    protected static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-    protected static final double SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
+
     private static final String CSS = "stylesheet.css";
-    
-    
+
     private final Stage mainStage;
     private final BorderPane mainPane = new BorderPane();
     private final Text centerText = new Text();
-    private final AnchorPane statsContainer = new AnchorPane();
+    private final GridPane statsContainer = new GridPane();
     private final Canvas canvas = new Canvas();
-    private final AnchorPane centerPane = new AnchorPane(canvas,centerText);
-    private final List<KeyCode> inputs = new ArrayList<>();
+    private final AnchorPane centerPane = new AnchorPane(canvas, centerText);
+    private final List<Input> inputs = new ArrayList<>();
 
     /**
-     * A constructor for a generic GameScene
+     * A constructor for a generic GameScene.
      * 
-     * @param width
-     *            Width of the Scene
-     * @param height
-     *            Height of the Scene
+     * @param style
+     *            the style of the scene
+     * @param mainStage
+     *            The stage form where the scene is called
      */
-    public AbstractGameScene(final Stage mainStage) {
+    protected AbstractGameScene(final Stage mainStage, final GraphicStyle style) {
         super(new StackPane(), mainStage.getWidth(), mainStage.getHeight());
         this.mainStage = mainStage;
         this.mainPane.setTop(statsContainer);
-        this.centerText.setFont(this.getFont());
-        this.centerText.setId(this.getTextStyle());
+        this.mainPane.setPrefSize(this.mainStage.getWidth(), this.mainStage.getHeight());
+        this.statsContainer.setMaxWidth(this.mainStage.getWidth());
+        this.statsContainer.setCache(true);
+        this.statsContainer.setCacheHint(CacheHint.SPEED);
+        this.statsContainer.setCacheShape(true);
+        this.centerText.setFont(style.getFont(this.centerTextSize()));
+        this.centerText.setId(style.getTextStyle());
         this.centerText.setVisible(false);
-        this.centerText.relocate(this.getWidth() / 2 - this.centerText.getLayoutBounds().getWidth() / 2,
-                this.getHeight() / 2 - this.centerText.getLayoutBounds().getHeight());
-        this.canvas.setHeight(this.getHeight() - this.statsContainer.getHeight());
-        this.canvas.setWidth(this.getWidth());
+        this.centerText.setCache(true);
+        this.centerText.setCacheHint(CacheHint.SPEED);
+        this.canvas.setHeight(this.mainStage.getHeight());
+        this.canvas.setWidth(this.mainStage.getWidth());
         this.mainPane.setCenter(this.centerPane);
-        this.mainPane.setId("classic_screen");
         this.setRoot(mainPane);
+        this.mainPane.setId(style.mainPaneStyle());
         this.getStylesheets().add(CSS);
+        this.getStylesheets().add(style.getCSS());
 
         // Inputs
-        this.setOnKeyPressed(e -> {
-            if (e.getCode().equals(KeyCode.ESCAPE)) {
+        this.setOnKeyPressed(event -> {
+            final Input input = this.selectInput(event.getCode());
+            if (event.getCode().equals(KeyCode.ESCAPE) || event.getCode().equals(KeyCode.P)) {
                 this.pause();
-            } else if (!this.inputs.contains(e.getCode())) {
-                this.inputs.add(e.getCode());
+            } else if (!Objects.isNull(input) && !this.inputs.contains(input)) {
+                this.inputs.add(input);
             }
+
         });
-        this.setOnKeyReleased(e -> {
-            this.inputs.remove(e.getCode());
+        this.setOnKeyReleased(event -> {
+            final Input input = this.selectInput(event.getCode());
+            this.inputs.remove(input);
         });
     }
 
-    public List<KeyCode> getInputs() {
-        return Collections.unmodifiableList(this.inputs);
+    /**
+     * {@inheritDoc}
+     */
+    public List<Input> getInputs() {
+        return new ArrayList<>(this.inputs);
     }
 
-    public Canvas getCanvas() {
-        return this.canvas;
-    }    
-
-    public void draw(final Image image, final Point2D position) {
-        getCanvas().getGraphicsContext2D().drawImage(image, position.getX(), position.getY(), 65, 30);
+    /**
+     * Clear the canvas and draw set the backgroundimage.
+     * 
+     * @param image
+     *            the background of the canvas
+     */
+    public void clearCanvas(final Image image) {
+        this.canvas.getGraphicsContext2D().clearRect(0, 0, this.canvas.getWidth(), this.canvas.getHeight());
+        this.canvas.getGraphicsContext2D().drawImage(image, 0, 0, this.canvas.getWidth(), this.canvas.getHeight());
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    public void draw(final Image image, final double positionX, final double positionY, final double width,
+            final double height) {
+        this.canvas.getGraphicsContext2D().drawImage(image, positionX, positionY, width, height);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
 
     public void showText(final String text, final long time) {
         final Timer timer = new Timer();
         this.centerText.setText(text);
+        this.centerText.relocate(this.mainStage.getWidth() / 2 - this.centerText.getLayoutBounds().getWidth() / 2,
+                this.mainStage.getHeight() / 2 - this.centerText.getLayoutBounds().getHeight());
         this.centerText.setVisible(true);
         timer.schedule(new TimerTask() {
-            @Override
+            /**
+             * {@inheritDoc}
+             */
             public void run() {
                 Platform.runLater(() -> {
                     timer.cancel();
@@ -105,37 +132,10 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
         }, time, 1);
     }
 
-    public Stage getStage() {
-        return this.mainStage;
-    }
-
-    public void pause() {
-        if (AdvancedGameLoop.getCurrentGameLoop() != null && AdvancedGameLoop.getCurrentGameLoop().isRunning()) {
-            AdvancedGameLoop.getCurrentGameLoop().stop();
-        } else {
-            if (AdvancedGameLoop.getCurrentGameLoop() != null) {
-                AdvancedGameLoop.getCurrentGameLoop().start();
-            }
-        }
-        if (ClassicGameLoop.getCurrentGameLoop() != null && ClassicGameLoop.getCurrentGameLoop().isRunning()) {
-            ClassicGameLoop.getCurrentGameLoop().stop();
-        } else {
-            if (ClassicGameLoop.getCurrentGameLoop() != null) {
-                ClassicGameLoop.getCurrentGameLoop().start();
-            }
-        }
-    }
-
-    protected void setStage() {
-        this.mainStage.setWidth(Screen.getPrimary().getBounds().getWidth());
-        this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight());
-        this.mainStage.setMaximized(true);
-    }
-
     /**
      * @return The top box that contains score,life and level values
      */
-    protected AnchorPane getStatsContainer() {
+    protected GridPane getStatsContainer() {
         return this.statsContainer;
     }
 
@@ -145,21 +145,36 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
     protected AnchorPane getCenterPane() {
         return this.centerPane;
     }
-    /**
-     * @return the font to be used for texts
-     */
-    protected abstract Font getFont();
 
     /**
-     * @return the style of texts as a string representing a css-id
+     * 
+     * @return return the size of the text that is visible when
+     *         {@link #showText(String, long)} is called
      */
-    protected abstract String getTextStyle();
+    protected abstract double centerTextSize();
 
     /**
-     * @return the style of the panel as a string representing a css-id
+     * {@inheritDoc}
      */
-    protected abstract String getSceneStyle();
-    
-    
+    public abstract void pause();
 
+    /**
+     * {@inheritDoc}
+     */
+    public abstract void unPause();
+
+    private Input selectInput(final KeyCode keyCode) {
+        switch (keyCode) {
+        case A:
+        case LEFT:
+            return Input.LEFT;
+        case D:
+        case RIGHT:
+            return Input.RIGHT;
+        case SPACE:
+            return Input.START;
+        default:
+            return null;
+        }
+    }
 }

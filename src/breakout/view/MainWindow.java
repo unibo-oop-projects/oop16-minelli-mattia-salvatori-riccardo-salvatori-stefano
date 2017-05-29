@@ -1,36 +1,27 @@
 package breakout.view;
 
+import breakout.view.utils.Utils;
 import javafx.application.Application;
 import javafx.scene.image.Image;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 
 /**
- * This class creates the Main window of the application.
- * The Window is fullscreen and is not resizable
+ * This class creates the Main window of the application. The Window is 1270x768
+ * and is not resizable.
  */
 
-public class MainWindow extends Application{
-    
-    private Stage mainStage;
-
-    public MainWindow() {
-    }
-
+public class MainWindow extends Application {
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void start(final Stage primaryStage) throws Exception {
-        this.mainStage = primaryStage;
-        this.mainStage.initStyle(StageStyle.UNDECORATED);
-        this.mainStage.setAlwaysOnTop(true);
-        this.mainStage.setTitle("BreakOut");
-        this.mainStage.getIcons().add(new Image("Images/Icon.jpg"));
-        this.mainStage.setMaximized(true);
-        this.mainStage.setWidth(Screen.getPrimary().getBounds().getWidth());
-        this.mainStage.setHeight(Screen.getPrimary().getBounds().getHeight());
-        this.mainStage.setScene(new MainMenu(this.mainStage));
-        this.mainStage.show();
+    public void start(final Stage primaryStage) {
+        primaryStage.setWidth(Utils.STAGE_WIDTH);
+        primaryStage.setHeight(Utils.STAGE_HEIGHT);
+        primaryStage.setResizable(false);
+        primaryStage.setTitle("BreakOut");
+        primaryStage.getIcons().add(new Image(Utils.getPath("/Images/Icon.jpg")));
+        primaryStage.setScene(new MainMenu(primaryStage));
+        primaryStage.show();
     }
-    
-
 }

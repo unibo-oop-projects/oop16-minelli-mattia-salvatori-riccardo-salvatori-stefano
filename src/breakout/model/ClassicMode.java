@@ -1,35 +1,61 @@
 package breakout.model;
 
 import java.util.Arrays;
-import java.util.Optional;
+import breakout.model.entities.Brick;
+import breakout.model.entities.BrickType;
+import breakout.model.entities.Wall;
+import breakout.model.entities.Wall.WallPos;
+import breakout.model.levels.BasicLevel;
 
 /**
- * Implementation of the Classic BreakOut game
+ * Implementation of the Classic BreakOut game.
  * 
  */
 public class ClassicMode extends AbstractModel {
-   
-    private final static int FIRST_STEP_SPEED = 4;
-    private final static int SECOND_STEP_SPEED = 12;
-    
 
-    private int hitsCounter; /* Counts the balls hit on bricks */
-    private boolean fivePointHit = false;
-    private boolean sevenPointHit = false;
-    private boolean topWallhit = false;
+    private static final int FIRST_STEP_SPEED = 4;
+    private static final int SECOND_STEP_SPEED = 12;
 
-    public ClassicMode(final Level lvl , final int ballRadius , final int paddleWith) {
-        super(Arrays.asList(lvl), ballRadius, paddleWith);
+    private int hitsCounter; // Counts the ball's hit on bricks
+    private boolean fivePointHit;
+    private boolean sevenPointHit;
+    private boolean topWallhit;
+    private int levelCount = 1;
+
+    /**
+     * Constructor for a classic model.
+     * 
+     * @param lvl
+     *            lvl
+     */
+    public ClassicMode(final BasicLevel lvl) {
+        super(Arrays.asList(lvl));
         this.hitsCounter = 0;
+        this.fivePointHit = false;
+        this.sevenPointHit = false;
+        this.topWallhit = false;
     }
-    
+
     @Override
     public void updateAll(final double time) {
         super.updateAll(time);
-        if (this.getGameStatus().equals(GameStatus.Stopped)) {
+        switch (this.getGameStatus()) {
+        case Dead:
             this.hitsCounter = 0;
             this.topWallhit = false;
+            break;
+        case Won:
+            this.hitsCounter = 0;
+            this.fivePointHit = false;
+            this.sevenPointHit = false;
+            this.topWallhit = false;
+            this.levelCount++;
+            super.pause();
+        default:
+            break;
+
         }
+
     }
 
     @Override
@@ -38,43 +64,52 @@ public class ClassicMode extends AbstractModel {
         if (this.hitsCounter == FIRST_STEP_SPEED || this.hitsCounter == SECOND_STEP_SPEED) {
             this.speedUP();
         }
-        if (brick.getBrickType().equals(BrickType.FIVE_CLASSIC) && !this.fivePointHit
-                || this.getBricks().equals(BrickType.SEVEN_CLASSIC) && !this.sevenPointHit) {
+        if (brick.getType().equals(BrickType.FIVE_CLASSIC) && !this.fivePointHit
+                || brick.getType().equals(BrickType.SEVEN_CLASSIC) && !this.sevenPointHit) {
             this.speedUP();
             this.fivePointHit = true;
             this.sevenPointHit = true;
         }
     }
-    
 
-    
-    //TODO modify this; change the way to get the upper wall
     @Override
     protected void gameUpdateOnWallCollision(final Wall wall) {
-        final Optional<Wall> top = this.getWalls().stream()
-                                                  .max((a, b) -> (int)a.getWidth() - (int)b.getWidth());
-        if (top.get().equals(wall) && !this.topWallhit) {
-            this.halfPaddle();
+        if (wall.getWorldPosition().equals(WallPos.UP) && !this.topWallhit) {
+            this.shortPaddle();
             this.topWallhit = true;
         }
     }
-    
-    /**
-     * It increases the speed of a quarter of the current speed
-     */
-    private void speedUP(){
-        this.getBalls().stream().forEach(b -> b.incSpeed(this.getBalls().get(0).getSpeed()/4));
-    }
-    
-    /**
-     * decreases by a quarter the paddle
-     */
-    private void halfPaddle() {
-        this.getPaddle().setBounds(this.getPaddle().getWidth() - this.getPaddle().getWidth() / 4,
-                this.getPaddle().getHeight());
-    }
-    
+
     @Override
     protected void gameUpdateOnPaddleCollision() {
-    }    
+    }
+
+    /**
+     * Increases the speed of a quarter of the current speed.
+     */
+    private void speedUP() {
+        final double currentSpeed = this.getBalls().get(0).getSpeed();
+        this.getBalls().stream().forEach(b -> b.setSpeed(currentSpeed + currentSpeed / 4));
+    }
+
+    /**
+     * Decreases by a quarter the paddle.
+     */
+    private void shortPaddle() {
+        final double currentWidth = this.getPaddle().getWidth();
+        this.getPaddle().setBounds(currentWidth - currentWidth / 4, this.getPaddle().getHeight());
+    }
+
+    @Override
+    protected GameObjectFactory makeFactory() {
+        return ClassicFactory.get();
+    }
+
+    /**
+     * @return the number of levels completed
+     */
+    public int getLevelCount() {
+        return this.levelCount;
+    }
+
 }
