@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import breakout.controller.Controller;
-import breakout.controller.levels.LevelManager;
 import breakout.view.graphics.AdvancedStyle;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.Fonts;
@@ -220,8 +219,7 @@ public final class GameConfiguration extends Scene {
             this.levelList.setFocusTraversable(false);
             this.customList.setFocusTraversable(false);
 
-            final LevelManager levels = new LevelManager();
-            levels.getAvailableLevels().forEach(level -> {
+            Controller.get().getAvailableLevels().forEach(level -> {
                 final ImageView preview = new ImageView(level.getBackgroundImage());
                 preview.setFitWidth(LEVELS_PREVIEW_WIDTH);
                 preview.setFitHeight(LEVELS_PREVIEW_HEIGHT);

@@ -90,7 +90,7 @@ public abstract class AbstractGameLoop extends Thread implements GameLoop {
     /**
      * Handle the input received from the scene.
      */
-    protected  abstract void resolveInputs();
+    protected abstract void resolveInputs();
 
     /**
      * Wait until the next frame.

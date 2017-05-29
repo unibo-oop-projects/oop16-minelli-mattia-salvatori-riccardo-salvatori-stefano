@@ -92,7 +92,7 @@ public class AdvancedGameLoop extends AbstractGameLoop {
             } else if (object instanceof Paddle) {
                 Sounds.get().getSound(AvailableSounds.PADDLE_HIT).play();
             } else if (object instanceof Wall) {
-                Sounds.get().getSound(AvailableSounds.UNBREAKABLE_HIT).play();
+                Sounds.get().getSound(AvailableSounds.WALL_HIT).play();
             } else if (object instanceof Projectile) {
                 Sounds.get().getSound(AvailableSounds.PROJECTILE_EXPLOSION).play();
             } else if (object instanceof PowerUp) {

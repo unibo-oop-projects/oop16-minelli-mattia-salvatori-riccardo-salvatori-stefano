@@ -1,5 +1,7 @@
 package breakout.view.utils;
 
+import java.io.InputStream;
+
 /**
  * A class for view utilities.<br/>
  * Implements some usefull methods to be used in scenes.
@@ -35,5 +37,16 @@ public final class Utils {
      */
     public static String getPath(final String resName) {
         return Utils.class.getResource(resName).toExternalForm();
+    }
+
+    /**
+     * 
+     * @param resName
+     *            the resource to find
+     * @return A {@link java.io.InputStream} object or null if no resource with
+     *         this name is found
+     */
+    public static InputStream getResStream(final String resName) {
+        return Utils.class.getResourceAsStream(resName);
     }
 }

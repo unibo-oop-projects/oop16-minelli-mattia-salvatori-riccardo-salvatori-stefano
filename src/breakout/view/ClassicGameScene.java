@@ -18,7 +18,6 @@ import javafx.stage.Stage;
  */
 public final class ClassicGameScene extends AbstractGameScene {
 
-
     private static final double TEXT_SIZE = 90;
     private static final double SCORE_COLUMN_WIDTH = 41.7;
     private static final double LIFE_COLUMN_WIDTH = 16.6;

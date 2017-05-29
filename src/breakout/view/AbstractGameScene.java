@@ -1,7 +1,6 @@
 package breakout.view;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Timer;
@@ -88,7 +87,7 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
      * {@inheritDoc}
      */
     public List<Input> getInputs() {
-        return Collections.unmodifiableList(this.inputs);
+        return new ArrayList<>(this.inputs);
     }
 
     /**

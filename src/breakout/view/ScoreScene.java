@@ -13,6 +13,8 @@ import breakout.view.utils.SwitchBox;
 import breakout.view.utils.Utils;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.ScrollPane.ScrollBarPolicy;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
@@ -32,6 +34,7 @@ import javafx.util.Pair;
  *
  */
 public class ScoreScene extends Scene {
+    private static final double SCROLLPANE_HEIGHT = 450;
     private static final double EXIT_BUTTON_WIDTH = 200;
     private static final double EXIT_BUTTON_HEIGHT = 85;
     private static final Shape BUTTON_SHAPE = new Rectangle(EXIT_BUTTON_WIDTH, EXIT_BUTTON_HEIGHT);
@@ -49,7 +52,8 @@ public class ScoreScene extends Scene {
     private final SwitchBox<Text> modeChooser = new SwitchBox<>(LEFT_ARROW, mode, RIGHT_ARROW);
     private final GridPane scores = new GridPane();
     private final CustomButton exit = new CustomButton(BUTTON_SHAPE, "Back");
-    private final AnchorPane mainPane = new AnchorPane(modeChooser, exit);
+    private final ScrollPane scrollPane = new ScrollPane(scores);
+    private final AnchorPane mainPane = new AnchorPane(modeChooser, scrollPane, exit);
     private final GraphicStyle style;
 
     /**
@@ -62,6 +66,10 @@ public class ScoreScene extends Scene {
      */
     public ScoreScene(final Stage mainStage, final GraphicStyle style) {
         super(new StackPane(), mainStage.getWidth(), mainStage.getHeight());
+        this.scrollPane.relocate(100, 100);
+        this.scrollPane.setMaxHeight(SCROLLPANE_HEIGHT);
+        this.scrollPane.setHbarPolicy(ScrollBarPolicy.NEVER);
+        this.scrollPane.setId(style.mainPaneStyle());
         final List<Pair<Text, Text>> advancedScore = new ArrayList<>();
         final List<Pair<Text, Text>> classicScore = new ArrayList<>();
         final ScoreManager scoreManager = new ScoreManager();
