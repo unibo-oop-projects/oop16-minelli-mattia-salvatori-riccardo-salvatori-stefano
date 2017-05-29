@@ -88,8 +88,8 @@ abstract class AbstractModel implements Model {
             this.updateAndRemove(this.brickList, time, brick -> brick.isDead());
 
             if (this.ballList.isEmpty()) {
+                this.playerLife--;
                 if (!this.gameOver()) {
-                    this.playerLife--;
                     this.ballList.add(this.gameFactory.createBall());
                     this.paddle = this.gameFactory.createPaddle();
                     this.gameStatus = GameStatus.Dead;
@@ -133,7 +133,7 @@ abstract class AbstractModel implements Model {
      */
     protected <T extends GameObject> void updateAndRemove(final List<T> list, final double time,
             final Predicate<T> toRemove) {
-        list.stream().forEach(obj -> obj.update(time));
+        list.forEach(obj -> obj.update(time));
         list.removeIf(toRemove);
     }
 
@@ -171,11 +171,11 @@ abstract class AbstractModel implements Model {
             ball.bounce(collidedBricks);
 
             //The ball can hit just one brick at a time
-            final Brick toHit = collidedBricks.get(0);
-            toHit.hit();
-            this.gameUpdateOnBrickCollision(toHit);
-            if (toHit.isDead()) {
-                this.score += toHit.getBrickValue() * this.ballList.size();
+            final Brick toHitBrick = collidedBricks.get(0);
+            toHitBrick.hit();
+            this.gameUpdateOnBrickCollision(toHitBrick);
+            if (toHitBrick.isDead()) {
+                this.score += toHitBrick.getBrickValue() * this.ballList.size();
             }
         }
         return collidedBricks;
@@ -293,7 +293,6 @@ abstract class AbstractModel implements Model {
         this.wallList = new ArrayList<>(lvl.getWalls());
         this.ballList = new ArrayList<>(Arrays.asList(this.gameFactory.createBall()));
         this.paddle = this.gameFactory.createPaddle();
-        // TODO other things when updating lvl
     }
 
     /**

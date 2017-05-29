@@ -16,16 +16,35 @@ import javafx.geometry.Point2D;
  */
 public class Ball extends AbstractGameObject {
 
-    //For better moving management
+    /**
+     * For better movement management.
+     */
     private List<GameObject> lastCollidedWith = new ArrayList<>();
+
     private BounceHandler<Ball> bouncer = BallBouncer.CLASSIC_BOUNCE;
 
+    /**
+     * Constructor for the ball object. 
+     * Mainly for test purposes.
+     * 
+     * @param x
+     *            the x position
+     * @param y
+     *            the y position
+     * @param speed
+     *            the speed
+     * @param angle
+     *            the angle of the velocity vector
+     * @param radius
+     *            the radius of the ball
+     * 
+     */
     public Ball(final double x, final double y, final double speed, final double angle, final double radius) {
         super(new Point2D(x, y), Vector2D.valueOfPolar(speed, angle), new MyBoundingBox(x, y, radius * 2, radius * 2));
-    } //TODO remove this constructor, only used in tests;
+    }
 
     /**
-     * Constructor.
+     * Constructor for the ball object.
      * 
      * @param position
      *            the position where to create the ball
@@ -49,7 +68,7 @@ public class Ball extends AbstractGameObject {
      */
     public void bounce(final List<? extends GameObject> collided) {
         if (Collections.disjoint(this.lastCollidedWith, collided)) {
-            // Choose the object to bounce on
+            // Choose the object to bounce on.(The one with the greatest intersecting area)
             final GameObject toBounceOn = collided.stream()
                                                   .max((c1, c2) -> Double.compare(
                                                           c1.getBounds().intersectingArea(this.getBounds()),
@@ -93,7 +112,7 @@ public class Ball extends AbstractGameObject {
 
     @Override
     public String toString() {
-        return super.toString() + (isOnFire() ? "IS ON FIRE" : "NORMAL");
+        return super.toString() + (isOnFire() ? "IS ON FIRE" : "IS NORMAL");
 
     }
 

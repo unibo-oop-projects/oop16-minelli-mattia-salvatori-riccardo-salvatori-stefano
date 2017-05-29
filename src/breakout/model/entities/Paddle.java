@@ -14,10 +14,26 @@ public class Paddle extends AbstractGameObject {
 
     private final double movementSpeed;
 
-    public Paddle(final double posX, final double posY, final int speed, final double width, final double height) {
-        super(new Point2D(posX, posY), Vector2D.ZERO, new MyBoundingBox(posX, posY, width, height));
+    /**
+     * Constructor for the paddle object. 
+     * Mainly for test purposes.
+     * 
+     * @param x
+     *            the x position
+     * @param y
+     *            the y position
+     * @param speed
+     *            the speed
+     * @param width
+     *            the width of the paddle
+     * @param height
+     *            the height of the ball
+     * 
+     */
+    public Paddle(final double x, final double y, final int speed, final double width, final double height) {
+        super(new Point2D(x, y), Vector2D.ZERO, new MyBoundingBox(x, y, width, height));
         this.movementSpeed = speed;
-    }// TODO remove this only used in tets;
+    } 
 
     /**
      * Constructor that create the game object paddle. The paddle is always

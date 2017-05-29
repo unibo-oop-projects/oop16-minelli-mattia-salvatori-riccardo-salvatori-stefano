@@ -11,19 +11,19 @@ import javafx.geometry.Point2D;
 public class Wall extends AbstractGameObject {
 
     /**
-     * 
+     * Positions for a wall.
      */
     public enum WallPos {
         /**
-         * 
+         * Upper wall.
          */
         UP,
         /**
-         * 
+         * Wall on left side.
          */
         LEFT,
         /**
-         * 
+         *  Wall on right side.
          */
         RIGHT;
     }

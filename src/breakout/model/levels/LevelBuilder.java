@@ -79,7 +79,7 @@ public class LevelBuilder {
      * if the argument is less the 0 or it's greater then 100
      */
     public LevelBuilder spawnProb(final int prob) throws IllegalArgumentException {
-        if (prob > 0 && prob < 100) {
+        if (prob >= 0 && prob <= 100) {
             this.level.setSpawn(prob);
             return this;
         } else {

@@ -26,12 +26,22 @@ public final class Sounds {
         /**
          * 
          */
-        PADDLE_HIT("/Sounds/FX/Classic_bip.wav"),
+        CLASSIC_PADDLE_HIT("/Sounds/FX/Classic_bip.wav"),
+        /**
+         * 
+         */
+        PADDLE_HIT("/Sounds/FX/Paddle_hit.wav"),
 
         /**
          * 
          */
-        BRICK_HIT("/Sounds/FX/Classic_bop.wav"),
+        BRICK_HIT("/Sounds/FX/Plastic_hit.wav"),
+
+
+        /**
+         * 
+         */
+        CLASSIC_BRICK_HIT("/Sounds/FX/Classic_bop.wav"),
 
         /**
          * 

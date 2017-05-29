@@ -1,5 +1,6 @@
 package breakout.model.entities;
 
+import java.util.EnumSet;
 import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -19,32 +20,42 @@ public enum PowerUpEffect implements PowerUpFunction {
      * Makes the paddle longer.
      */
     LONG_PADDLE(m -> {
-        m.getPaddle().setBounds(m.getPaddle().getWidth() * 1.5, m.getPaddle().getHeight());
+        m.getPaddle().setBounds(m.getPaddle().getWidth() * PowerUpConstants.PADDLE_SCALE_FACTOR,
+                m.getPaddle().getHeight());
     }, m -> {
-        m.getPaddle().setBounds(m.getPaddle().getWidth() / 1.5, m.getPaddle().getHeight());
-    }, 5),
+        m.getPaddle().setBounds(m.getPaddle().getWidth() / PowerUpConstants.PADDLE_SCALE_FACTOR,
+                m.getPaddle().getHeight());
+    }, PowerUpConstants.LIFE_TIME),
 
     /**
      * Makes the paddle shorter.
      */
     SHORT_PADDLE(m -> {
-        m.getPaddle().setBounds(m.getPaddle().getWidth() / 1.5, m.getPaddle().getHeight());
+        m.getPaddle().setBounds(m.getPaddle().getWidth() / PowerUpConstants.PADDLE_SCALE_FACTOR,
+                m.getPaddle().getHeight());
     }, m -> {
-        m.getPaddle().setBounds(m.getPaddle().getWidth() * 1.5, m.getPaddle().getHeight());
-    }, 5),
+        m.getPaddle().setBounds(m.getPaddle().getWidth() * PowerUpConstants.PADDLE_SCALE_FACTOR,
+                m.getPaddle().getHeight());
+    }, PowerUpConstants.LIFE_TIME),
 
     /**
      * Set the ball on fire.
      */
-    FIREBALL(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.FIRE_BOUNCE)), m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.ADVANCED_BOUNCE)), 5),
+    FIREBALL(m -> m.getBalls().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.FIRE_BOUNCE)),
+             m -> m.getBalls().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.ADVANCED_BOUNCE)), 
+             PowerUpConstants.LIFE_TIME),
     /**
      * Increse the ball speed.
      */
-    SPEED_UP(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * 1.2)), m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * (1 / 1.2))), 5),
+    SPEED_UP(m -> m.getBalls().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * PowerUpConstants.SPEED_SCALE_FACTOR)),
+             m -> m.getBalls().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * (1 / PowerUpConstants.SPEED_SCALE_FACTOR))), 
+             PowerUpConstants.LIFE_TIME),
     /**
      * Decrese the ball speed.
      */
-    SPEED_DOWN(m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * (1 / 1.2))), m -> m.getBalls().stream().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * 1.2)), 5),
+    SPEED_DOWN(m -> m.getBalls().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * (1 / PowerUpConstants.SPEED_SCALE_FACTOR))), 
+               m -> m.getBalls().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * PowerUpConstants.SPEED_SCALE_FACTOR)), 
+               PowerUpConstants.LIFE_TIME),
     /**
      * Generate three balls.
      */
@@ -54,8 +65,9 @@ public enum PowerUpEffect implements PowerUpFunction {
             final Ball newBall = AdvancedFactory.get().createBall();
             newBall.setSpeed(mainBall.getSpeed());
             newBall.setPosition(mainBall.getPosition().getX(), mainBall.getPosition().getY());
-            newBall.getVelocity()
-                   .setAngle(-(mainBall.getVelocity().getAngle() + new Random().ints(30, 150).findAny().getAsInt()));
+            newBall.getVelocity().setAngle(-(mainBall.getVelocity().getAngle()
+                    + new Random().ints(PowerUpConstants.THREE_BALL_MIN_ANGLE, PowerUpConstants.THREE_BALL_MAX_ANGLE)
+                                  .findAny().getAsInt()));
             m.addBall(newBall);
         }
     }),
@@ -69,28 +81,31 @@ public enum PowerUpEffect implements PowerUpFunction {
      * Creates projectiles.
      */
     BULLETS(m -> {
-        final Timer t = new Timer();
-        t.schedule(new TimerTask() {
-            private int repetitions;
+        final Runnable timerRunner = () -> {
+            final Timer t = new Timer();
+            t.schedule(new TimerTask() {
+                private int firedAmmo;
 
-            @Override
-            public void run() {
-                final GameStatus modelStatus = m.getGameStatus();
-                if (modelStatus.equals(GameStatus.Running)) {
-                    repetitions++;
-                    if ((repetitions > 10)) {
-                        t.cancel();
-                    } else {
-                        m.bulletSpawn();
+                @Override
+                public void run() {
+                    final GameStatus modelStatus = m.getGameStatus();
+                    if (modelStatus.equals(GameStatus.Running)) {
+                        firedAmmo++;
+                        if ((firedAmmo > PowerUpConstants.MUNITIONS)) {
+                            t.cancel();
+                        } else {
+                            m.bulletSpawn();
+                        }
+                    } else if (modelStatus.equals(GameStatus.Dead) || modelStatus.equals(GameStatus.Over)) {
+                        this.cancel();
                     }
-                } else if (modelStatus.equals(GameStatus.Dead) || modelStatus.equals(GameStatus.Over)) {
-                    this.cancel();
-                    // repetitions = 10;
                 }
-            }
-        }, 0, 500); // FIXME Thread keeps running after application is closed
-    }, m -> {
-    }, 5);
+            }, 0, PowerUpConstants.FIRE_RATE);
+        };
+        final Thread bullets = new Thread(timerRunner);
+        bullets.setDaemon(true);
+        bullets.start();
+    }, m -> { }, PowerUpConstants.LIFE_TIME);
 
     // __________TO BE RENDERED__________
 
@@ -98,7 +113,7 @@ public enum PowerUpEffect implements PowerUpFunction {
      * RandomBounce(m -> m.getBalls().stream().iterator().forEachRemaining(b ->
      * b.setBounce(BallBouncer.RANDOM_BOUNCE)), m ->
      * m.getBalls().stream().iterator().forEachRemaining(b ->
-     * b.setBounce(BallBouncer.CLASSIC_BOUNCE)), 5);
+     * b.setBounce(BallBouncer.CLASSIC_BOUNCE)), PowerUpConstants.LIFE_TIMEPowerUpConstants.LIFE_TIME);
      * 
      * ScorePlus100(m -> m.setScore(m.getScore() + 100));
      */
@@ -173,4 +188,29 @@ public enum PowerUpEffect implements PowerUpFunction {
         m.removePowerUp(this);
     }
 
+    /**
+     * @return All the power up effects with a life time.
+     */
+    public static EnumSet<PowerUpEffect> getTemporized() {
+        return EnumSet.of(PowerUpEffect.LONG_PADDLE, PowerUpEffect.SHORT_PADDLE, PowerUpEffect.SPEED_UP,
+                PowerUpEffect.SPEED_DOWN, PowerUpEffect.BULLETS, PowerUpEffect.FIREBALL);
+    }
+
+    /**
+     * 
+     * @return all the permanent power up.
+     */
+    public static EnumSet<PowerUpEffect> getPermanent() {
+        return EnumSet.of(PowerUpEffect.THREE_BALL, PowerUpEffect.LIFE_UP);
+    }
+
+    private final class PowerUpConstants {
+        private static final int FIRE_RATE = 500;
+        private static final float PADDLE_SCALE_FACTOR = 1.5f;
+        private static final float SPEED_SCALE_FACTOR = 1.2f;
+        private static final int THREE_BALL_MIN_ANGLE = 30;
+        private static final int THREE_BALL_MAX_ANGLE = 150;
+        private static final int LIFE_TIME = 5;
+        private static final int MUNITIONS = 10;
+    }
 }

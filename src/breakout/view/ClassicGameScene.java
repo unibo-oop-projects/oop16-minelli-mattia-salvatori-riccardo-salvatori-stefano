@@ -2,7 +2,7 @@ package breakout.view;
 
 import java.io.IOException;
 
-import breakout.controller.Controller;
+import breakout.controller.ClassicGameLoop;
 import breakout.controller.ScoreManager;
 import breakout.view.graphics.ClassicStyle;
 import breakout.view.graphics.GraphicStyle;
@@ -18,17 +18,18 @@ import javafx.stage.Stage;
  */
 public final class ClassicGameScene extends AbstractGameScene {
 
-    private static final double TEXT_SIZE = 97;
+
+    private static final double TEXT_SIZE = 90;
     private static final double SCORE_COLUMN_WIDTH = 41.7;
     private static final double LIFE_COLUMN_WIDTH = 16.6;
     private static final double LEVEL_COLUMN_WIDTH = 41.7;
     private static final double RESUME_POSITION_X = 200;
-    private static final double RESUME_POSITION_Y = 341;
+    private static final double RESUME_POSITION_Y = 300;
     private static final double EXIT_POSITION_X = 771;
     private static final double EXIT_POSITION_Y = RESUME_POSITION_Y;
 
-
     private final Stage mainStage;
+    private final ClassicGameLoop gameLoop;
     private final Text score = new Text();
     private final Text life = new Text();
     private final Text level = new Text();
@@ -69,9 +70,9 @@ public final class ClassicGameScene extends AbstractGameScene {
         this.life.setId(style.getTextStyle());
         this.life.setCache(true);
         this.life.setCacheHint(CacheHint.SPEED);
-
+        this.gameLoop = new ClassicGameLoop(this);
         this.exit.setOnMousePressed(event -> {
-            Controller.get().pause();
+            this.gameLoop.finish();
             mainStage.setScene(new MainMenu(mainStage));
         });
         this.resume.setOnMousePressed(event -> {
@@ -88,7 +89,7 @@ public final class ClassicGameScene extends AbstractGameScene {
         this.exit.setId(style.getTextStyle());
         this.exit.setFont(style.getFont(TEXT_SIZE));
         this.exit.relocate(EXIT_POSITION_X, EXIT_POSITION_Y);
-        Controller.get().startClassicGame(this);
+        this.gameLoop.start();
     }
 
     /**
@@ -121,8 +122,8 @@ public final class ClassicGameScene extends AbstractGameScene {
      * {@inheritDoc}
      */
     public void pause() {
-        if (Controller.get().gameIsRunning()) {
-            Controller.get().pause();
+        if (!this.gameLoop.isPaused()) {
+            this.gameLoop.pause();
             this.resume.setVisible(true);
             this.exit.setVisible(true);
         } else {
@@ -135,7 +136,7 @@ public final class ClassicGameScene extends AbstractGameScene {
      * {@inheritDoc}
      */
     public void unPause() {
-        Controller.get().resume();
+        this.gameLoop.unPause();
         this.resume.setVisible(false);
         this.exit.setVisible(false);
     }
@@ -153,7 +154,6 @@ public final class ClassicGameScene extends AbstractGameScene {
             @Override
             public void run() {
                 final ScoreManager scoreSaver = new ScoreManager();
-                pause();
                 final EndGameDialog endGame = new EndGameDialog(score.getText(), new ClassicStyle());
                 endGame.showAndWait().ifPresent(name -> {
                     if (!name.equals("")) {

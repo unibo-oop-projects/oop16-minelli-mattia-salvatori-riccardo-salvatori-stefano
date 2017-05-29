@@ -15,7 +15,7 @@ import breakout.model.levels.BasicLevel;
 import breakout.model.physics.GameObject;
 
 /**
- * Advance game.
+ * Class that implements the advance mode.
  */
 public class AdvancedMode extends AbstractModel {
 

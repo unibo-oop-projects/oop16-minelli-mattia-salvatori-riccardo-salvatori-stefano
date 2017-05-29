@@ -20,7 +20,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Polygon;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.StrokeType;
 import javafx.scene.text.Text;
@@ -34,10 +34,9 @@ import javafx.util.Pair;
 public class ScoreScene extends Scene {
     private static final double EXIT_BUTTON_WIDTH = 200;
     private static final double EXIT_BUTTON_HEIGHT = 85;
-    private static final Shape BUTTON_SHAPE = new Polygon(35, 0.0, EXIT_BUTTON_WIDTH + 35, 0.0, EXIT_BUTTON_WIDTH,
-            EXIT_BUTTON_HEIGHT, 0.0, EXIT_BUTTON_HEIGHT);
-    private static final double EXIT_BUTTON_X = 1000;
-    private static final double EXIT_BUTTON_Y = 640;
+    private static final Shape BUTTON_SHAPE = new Rectangle(EXIT_BUTTON_WIDTH, EXIT_BUTTON_HEIGHT);
+    private static final double EXIT_BUTTON_X = 900;
+    private static final double EXIT_BUTTON_Y = 555;
     private static final double BUTTON_FONT_SIZE = 60;
     private static final Image LEFT_ARROW = new Image(Utils.getPath("/Images/Green_Arrow_LEFT.png"));
     private static final Image RIGHT_ARROW = new Image(Utils.getPath("/Images/Green_Arrow_RIGHT.png"));
@@ -110,6 +109,7 @@ public class ScoreScene extends Scene {
         this.exit.setShapeStroke(StrokeType.CENTERED, 4, Color.WHITE);
         this.exit.relocate(EXIT_BUTTON_X, EXIT_BUTTON_Y);
         this.exit.setStyleOnMousePressed("-fx-effect:innershadow( gaussian  , white , 25 , 0.1 , 0 , 0 );");
+        this.exit.setId("white_shadow");
         this.exit.setOnMouseClicked(event -> {
             mainStage.setScene(new MainMenu(mainStage));
         });

@@ -37,7 +37,7 @@ public class MyBoundingBox extends javafx.geometry.BoundingBox {
     /**
      * @param collided
      *            the colliding object
-     * @return the area of the intersection
+     * @return the area of the intersection between this bounding box and the given boundingbox.
      */
     public double intersectingArea(final MyBoundingBox collided) {
         return this.overlapX(collided) * this.overlapY(collided);

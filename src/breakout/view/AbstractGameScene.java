@@ -134,13 +134,6 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
     }
 
     /**
-     * {@inheritDoc}
-     */
-    public void setController() {
-        // TODO Implementare quando ci sarà il controller
-    }
-
-    /**
      * @return The top box that contains score,life and level values
      */
     protected GridPane getStatsContainer() {

@@ -12,13 +12,18 @@ public interface GameLoop {
     void start();
 
     /**
+     * Resume the loop.
+     */
+    void unPause();
+
+    /**
      * Stop the loop.
      */
-    void stop();
+    void pause();
 
     /**
      * @return true if the loop is running. false otherwise.
      */
-    boolean isRunning();
+    boolean isPaused();
 
 }

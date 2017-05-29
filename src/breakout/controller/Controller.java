@@ -5,28 +5,18 @@ import java.util.Collections;
 import java.util.List;
 
 import breakout.controller.levels.LevelManager;
-import breakout.model.ClassicFactory;
-import breakout.model.entities.BrickType;
-import breakout.model.entities.Wall.WallPos;
 import breakout.model.levels.DecoratedLevel;
-import breakout.model.levels.LevelImpl;
-import breakout.view.AdvancedGameScene;
-import breakout.view.ClassicGameScene;
-import breakout.view.graphics.Colors;
 import javafx.scene.image.Image;
-import javafx.util.Pair;
 
 /**
  * 
  */
 public final class Controller {
-    private static final int BRICK_PER_ROW = 1;
-    private static final int ROWS = 6;
+
 
     private static final Controller SINGLETON = new Controller();
 
     private final LevelManager levelManager;
-    private GameLoop currentLoop;
     private final List<DecoratedLevel> toPlay = new ArrayList<>();
     private Image ballImage;
     private Image paddleImage;
@@ -43,91 +33,6 @@ public final class Controller {
      */
     public static Controller get() {
         return SINGLETON;
-    }
-
-    /**
-     * Starts a new AdvancedGame.
-     * 
-     * @param scene
-     *            the scene that where the game has to be played
-     */
-    public void startAdvancedGame(final AdvancedGameScene scene) {
-        this.currentLoop = new AdvancedGameLoop(scene);
-        this.currentLoop.start();
-    }
-
-    /**
-     * Pause the current game.
-     */
-    public void pause() {
-        this.currentLoop.stop();
-    }
-
-    /**
-     * Resume the current game.
-     */
-    public void resume() {
-        this.currentLoop.start();
-    }
-
-    /**
-     * Starts a new ClassicGame.
-     * 
-     * @param scene
-     *            the scene that where the game has to be played
-     */
-
-    public void startClassicGame(final ClassicGameScene scene) {
-        final LevelImpl classicLevel = new LevelImpl();
-        for (int i = 0; i < ROWS; i++) {
-            Colors color = null;
-            BrickType type = null;
-            for (int j = 1; j <= BRICK_PER_ROW; j++) {
-                switch (i) {
-                case 0:
-                    color = Colors.CLASSICRED;
-                    type = BrickType.SEVEN_CLASSIC;
-                    break;
-                case 1:
-                    color = Colors.CLASSICORANGE;
-                    type = BrickType.FIVE_CLASSIC;
-                    break;
-                case 2:
-                    color = Colors.CLASSICBROWN;
-                    type = BrickType.THREE_CLASSIC;
-                    break;
-                case 3:
-                    color = Colors.CLASSICYELLOW;
-                    type = BrickType.THREE_CLASSIC;
-                    break;
-                case 4:
-                    color = Colors.CLASSICGREEN;
-                    type = BrickType.ONE_CLASSIC;
-                    break;
-                case (ROWS - 1):
-                    color = Colors.CLASSICBLUE;
-                    type = BrickType.ONE_CLASSIC;
-                    break;
-                default:
-                    color = Colors.CLASSICBLUE;
-                    type = BrickType.ONE_CLASSIC;
-                }
-                classicLevel.addBrick(new Pair<>(i + 3, j), type, color);
-            }
-        }
-        classicLevel.addWall(ClassicFactory.get().createWall(WallPos.UP), Colors.CLASSICGREY);
-        classicLevel.addWall(ClassicFactory.get().createWall(WallPos.LEFT), Colors.CLASSICGREY);
-        classicLevel.addWall(ClassicFactory.get().createWall(WallPos.RIGHT), Colors.CLASSICGREY);
-        this.currentLoop = new ClassicGameLoop(scene, classicLevel);
-        this.currentLoop.start();
-    }
-
-    /**
-     * 
-     * @return true if the loop is actually running
-     */
-    public boolean gameIsRunning() {
-        return this.currentLoop.isRunning();
     }
 
     /**

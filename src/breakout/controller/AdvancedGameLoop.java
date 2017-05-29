@@ -19,27 +19,23 @@ import breakout.model.entities.PowerUp;
 import breakout.model.entities.Projectile;
 import breakout.model.entities.Wall;
 import breakout.model.levels.DecoratedLevel;
+import breakout.model.physics.GameObject;
 import breakout.view.AdvancedGameScene;
 import breakout.view.graphics.Colors;
 import breakout.view.graphics.Images;
 import breakout.view.graphics.Images.ColoredEntities;
 import breakout.view.utils.Utils;
-import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.scene.image.Image;
 
 /**
  */
-public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
+public class AdvancedGameLoop extends AbstractGameLoop {
 
-    private static final float TIME_STEP = 0.01667f;
-    private static final int SHOW_SPACE_TIME = 2000;
+    private static final int START_HINT_TIME = 2000;
 
     private final AdvancedGameScene gameScene;
     private final AdvancedMode model;
-    private float lastTime;
-    private float accumulatedTime;
-    private boolean running;
     private boolean gameStarted;
     private final Map<Brick, List<Image>> bricks = new HashMap<>();
     private final Image ball;
@@ -61,7 +57,6 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
     public AdvancedGameLoop(final AdvancedGameScene gameScene) {
         super();
         this.model = Model.createAdvancedGame(new ArrayList<>(Controller.get().getLevelsToPlay()));
-        this.lastTime = 0;
         this.gameScene = gameScene;
         this.levels = Controller.get().getLevelsToPlay().iterator();
         this.ball = Controller.get().getBallImage();
@@ -97,7 +92,7 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
             } else if (object instanceof Paddle) {
                 Sounds.get().getSound(AvailableSounds.PADDLE_HIT).play();
             } else if (object instanceof Wall) {
-                Sounds.get().getSound(AvailableSounds.PADDLE_HIT).play();
+                Sounds.get().getSound(AvailableSounds.UNBREAKABLE_HIT).play();
             } else if (object instanceof Projectile) {
                 Sounds.get().getSound(AvailableSounds.PROJECTILE_EXPLOSION).play();
             } else if (object instanceof PowerUp) {
@@ -107,121 +102,87 @@ public class AdvancedGameLoop extends AnimationTimer implements GameLoop {
 
     }
 
-    /**
-     * @param now
-     *            current time
-     */
-    public void handle(final long now) {
+    @Override
+    protected void render() {
+        final Runnable render = () -> {
+            if (!gameStarted) {
+                gameScene.showText("Press Space to Start", START_HINT_TIME);
+                gameStarted = true;
+            }
 
-        this.inputHandler.resolveAll(this.gameScene.getInputs());
+            // Clear the canvas and draw the background image of the level
+            gameScene.clearCanvas(currentLevel.getBackgroundImage());
 
-        if (this.lastTime == 0 || model.getGameStatus().equals(GameStatus.Won)) {
-            this.lastTime = now;
-            return;
-        }
+            // Draw all bricks still present in the level
+            model.getBricks().forEach(b -> {
+                if (bricks.containsKey(b)) {
+                    final List<Image> toDraw = bricks.get(b);
+                    gameScene.draw(toDraw.get(toDraw.size() - b.getRemainingLife()), b.getPosition().getX(),
+                            b.getPosition().getY(), b.getBounds().getWidth(), b.getBounds().getHeight());
+                }
+            });
 
-        final float elapsed = (now - this.lastTime) / 1e9f;
-        final float secondsElapsedCapped = Math.min(elapsed, Float.MAX_VALUE);
-        accumulatedTime += secondsElapsedCapped;
-        this.lastTime = now;
-        while (accumulatedTime >= TIME_STEP) {
-            this.soundManager.playAll(model.checkCollisions());
-            model.updateAll(TIME_STEP);
-            accumulatedTime -= TIME_STEP;
-        }
+            // Draw all the balls
+            model.getBalls().forEach(b -> {
+                gameScene.draw(b.isOnFire() ? ballFire : ball, b.getPosition().getX(), b.getPosition().getY(),
+                        b.getWidth(), b.getHeight());
+            });
+
+            // Draw the paddle
+            gameScene.draw(paddle, model.getPaddle().getPosition().getX(), model.getPaddle().getPosition().getY(),
+                    model.getPaddle().getWidth(), model.getPaddle().getHeight());
+
+            // Draw the powerups
+            model.getPowerUps().forEach(p -> {
+                final Image powerUpImage = Images.getImages().getPowerUpImage(p.getEffectType());
+                gameScene.draw(powerUpImage, p.getPosition().getX(), p.getPosition().getY(), powerUpImage.getWidth(),
+                        powerUpImage.getHeight());
+            });
+
+            // Draw the buillets
+            model.getBullets().forEach(p -> gameScene.draw(projectile, p.getPosition().getX(), p.getPosition().getY(),
+                    projectile.getWidth(), projectile.getHeight()));
+
+            // Update the active powerups list in the scene
+            gameScene.updatePowerUp(model.getActivePowerUps().stream().map(p -> Images.getImages().getPowerUpImage(p))
+                                         .collect(Collectors.toList()));
+
+            gameScene.updateScore(model.getScore());
+            gameScene.updateLife(model.getLife());
+            gameScene.updateLevel(currentLevel.getName());
+        };
+        Platform.runLater(render);
+
+    }
+
+    @Override
+    protected List<GameObject> updateGame(final double elapsed) {
+        final List<GameObject> collisions = model.checkCollisions();
+        model.updateAll(elapsed);
         if (model.getGameStatus().equals(GameStatus.Over)) {
-            super.stop();
+            this.finish();
             gameScene.gameFinished();
         }
         if (!this.model.getCurrentLevel().equals(this.currentLevel) && this.levels.hasNext()) {
             this.currentLevel = this.levels.next();
             this.loadBrickImages();
         }
-        final Thread render = new Thread() {
-            public void run() {
-
-                if (!gameStarted) {
-                    gameScene.showText("Press Space to Start", SHOW_SPACE_TIME);
-                    gameStarted = true;
-                }
-
-                // Clear the canvas and draw the background image of the level
-                gameScene.clearCanvas(currentLevel.getBackgroundImage());
-
-                // Draw all bricks still present in the level
-                model.getBricks().forEach(b -> {
-                    if (bricks.containsKey(b)) {
-                        final List<Image> toDraw = bricks.get(b);
-                        gameScene.draw(toDraw.get(toDraw.size() - b.getRemainingLife()), b.getPosition().getX(),
-                                b.getPosition().getY(), b.getBounds().getWidth(), b.getBounds().getHeight());
-                    }
-                });
-
-                // Draw all the balls
-                model.getBalls().forEach(b -> {
-                    gameScene.draw(b.isOnFire() ? ballFire : ball, b.getPosition().getX(), b.getPosition().getY(),
-                            b.getWidth(), b.getHeight());
-                });
-
-                // Draw the paddle
-                gameScene.draw(paddle, model.getPaddle().getPosition().getX(), model.getPaddle().getPosition().getY(),
-                        model.getPaddle().getWidth(), model.getPaddle().getHeight());
-
-                // Draw the powerups
-                model.getPowerUps().forEach(p -> {
-                    final Image powerUpImage = Images.getImages().getPowerUpImage(p.getEffectType());
-                    gameScene.draw(powerUpImage, p.getPosition().getX(), p.getPosition().getY(),
-                            powerUpImage.getWidth(), powerUpImage.getHeight());
-                });
-
-                // Draw the buillets
-                model.getBullets().forEach(p -> gameScene.draw(projectile, p.getPosition().getX(),
-                        p.getPosition().getY(), projectile.getWidth(), projectile.getHeight()));
-
-                // Update the active powerups list in the scene
-                gameScene.updatePowerUp(
-                        model.getActivePowerUps().stream().map(p -> Images.getImages().getPowerUpImage(p))
-                             .collect(Collectors.toList()));
-
-                gameScene.updateScore(model.getScore());
-                gameScene.updateLife(model.getLife());
-                gameScene.updateLevel(currentLevel.getName());
-
-                try {
-                    this.join();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-        };
-        Platform.runLater(render);
-    }
-
-    /**
-     * @return true if the gameloop is running
-     */
-    public boolean isRunning() {
-        return this.running;
+        return collisions;
     }
 
     @Override
-    public synchronized void stop() {
-        if (this.running) {
-            this.running = false;
-            this.lastTime = 0;
-            this.accumulatedTime = 0;
-            super.stop();
-        }
+    protected void handleSounds(final List<GameObject> collisions) {
+        this.soundManager.playAll(collisions);
     }
 
     @Override
-    public void start() {
-        this.running = true;
-        super.start();
+    protected void resolveInputs() {
+        this.inputHandler.resolveAll(gameScene.getInputs());
+
     }
 
     /**
-     * Load the brick images according to the level that has to be played
+     * Loads brick images according to the level that has to be played
      */
     private void loadBrickImages() {
         this.bricks.clear();

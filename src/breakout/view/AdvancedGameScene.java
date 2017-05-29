@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import breakout.controller.Controller;
+import breakout.controller.AdvancedGameLoop;
 import breakout.controller.ScoreManager;
 import breakout.view.graphics.AdvancedStyle;
 import breakout.view.graphics.GraphicStyle;
@@ -15,6 +15,7 @@ import javafx.application.Platform;
 import javafx.geometry.HPos;
 import javafx.scene.CacheHint;
 import javafx.scene.control.ButtonBar.ButtonData;
+import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
@@ -35,8 +36,8 @@ import javafx.stage.Stage;
  */
 public final class AdvancedGameScene extends AbstractGameScene {
 
-    private static final double FONT_SIZE = 90;
-    private static final double LIFE_SIZE = 25;
+    private static final double FONT_SIZE = 80;
+    private static final double LIFE_SIZE = 23;
     private static final Image LIFE = new Image(Utils.getPath("/Images/Balls/Ball_RED.png"), LIFE_SIZE, LIFE_SIZE,
             false, false);
     private static final double POWERUP_SIZE = 18;
@@ -47,11 +48,14 @@ public final class AdvancedGameScene extends AbstractGameScene {
     private static final double LEVEL_COLUMN_WIDTH = 0;
     private static final double MENU_COLUMN_WIDTH = 40;
     private static final int PAUSE_TEXT_TIME = 1500;
+    private static final double MESSAGE_DIALOG_WIDTH = 600;
+    private static final double MESSAGE_DIALOG_HEIGHT = 250;
 
     private static final int LIFE_PER_ROW = 8;
     private static final int MAX_LIFE_ROWS = 2;
 
     private final Stage mainStage;
+    private final AdvancedGameLoop gameLoop;
     private final Text score = new Text();
     private final List<ImageView> life = new ArrayList<>();
     private final List<ImageView> powerUps = new ArrayList<>();
@@ -83,12 +87,17 @@ public final class AdvancedGameScene extends AbstractGameScene {
         this.backMenu.setImage(
                 new Image(Utils.getPath("/Images/Menu_Button.png"), c.getWidth(), c.getHeight(), true, true));
         this.backMenu.setShapeStroke(StrokeType.OUTSIDE, 2, Color.WHITE);
+        this.gameLoop = new AdvancedGameLoop(this);
         this.backMenu.setOnMouseClicked(e -> {
-            if (Controller.get().gameIsRunning()) {
-                this.pause();
+            if (!this.gameLoop.isPaused()) {
+                this.gameLoop.pause();
             }
-            final MenuDialog dialog = new MenuDialog(this.mainStage);
+            final MessageDialog dialog = new MessageDialog(
+                    "If you press Exit you will go back to main menu.\nAre you sure you want to lose your progress?",
+                    MESSAGE_DIALOG_WIDTH, MESSAGE_DIALOG_HEIGHT, new ButtonType("Exit", ButtonData.OK_DONE),
+                    new ButtonType("Cancel", ButtonData.CANCEL_CLOSE));
             if (dialog.showAndWait().get().getButtonData() == ButtonData.OK_DONE) {
+                this.gameLoop.finish();
                 mainStage.setScene(new MainMenu(mainStage));
             } else {
                 this.unPause();
@@ -115,11 +124,11 @@ public final class AdvancedGameScene extends AbstractGameScene {
         backMenuWidth.setHalignment(HPos.RIGHT);
         this.getStatsContainer().getColumnConstraints().addAll(scoreWidth, lifeWidth, levelWidth, backMenuWidth);
         this.getStatsContainer()
-            .setBackground(new Background(new BackgroundImage(
-                    new Image(Utils.getPath("/Images/statsBackground.png")), BackgroundRepeat.NO_REPEAT,
-                    BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
-        //this.getStatsContainer().setId(style.statsContainerStyle());
-        Controller.get().startAdvancedGame(this);
+            .setBackground(new Background(new BackgroundImage(new Image(Utils.getPath("/Images/statsBackground.png")),
+                    BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
+                    BackgroundSize.DEFAULT)));
+
+        this.gameLoop.start();
     }
 
     /**
@@ -167,9 +176,9 @@ public final class AdvancedGameScene extends AbstractGameScene {
      * {@inheritDoc}
      */
     public void pause() {
-        if (Controller.get().gameIsRunning()) {
+        if (!this.gameLoop.isPaused()) {
             this.showText("PAUSE", PAUSE_TEXT_TIME);
-            Controller.get().pause();
+            this.gameLoop.pause();
         } else {
             this.unPause();
         }
@@ -180,7 +189,7 @@ public final class AdvancedGameScene extends AbstractGameScene {
      */
     public void unPause() {
         this.showText("RESUMED", PAUSE_TEXT_TIME / 2);
-        Controller.get().resume();
+        this.gameLoop.unPause();
     }
 
     /**

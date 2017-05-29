@@ -4,7 +4,7 @@ package breakout.model.physics;
  * Handle the bounce of something hitting an object.
  * 
  * @param <X>
- *            something that has the properties of a game object
+ *            a game object
  */
 public interface BounceHandler<X extends GameObject> {
 
