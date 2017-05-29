@@ -24,20 +24,18 @@ import javafx.util.Pair;
  */
 public final class LevelImpl implements DecoratedLevel, Serializable {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = -4909904128628244456L;
-
     private String name;
     private transient Image image;
     private int spawn;
     private Backgrounds imageName;
-    private Grid<Pair<BrickType, Colors>> listaBrick = new Grid<>(12, 20);
+    private static final int BRICK_PER_ROW = 20;
+    private static final int ROWS = 12;
+    private Grid<Pair<BrickType, Colors>> listaBrick = new Grid<>(ROWS, BRICK_PER_ROW);
     private transient Map<Wall, Colors> walls = new HashMap<>();
 
     /**
-     * javadoc.
+     * The constructor of level editor, set the wall in the scene.
      */
     public LevelImpl() {
         this.walls = new HashMap<>();
@@ -46,6 +44,10 @@ public final class LevelImpl implements DecoratedLevel, Serializable {
         this.addWall(AdvancedFactory.get().createWall(WallPos.RIGHT), Colors.CLASSICGREY);
     }
 
+    /**
+     * 
+     * @return the Grid of all bricks
+     */
     public Grid<Pair<BrickType, Colors>> getGrid() {
         return this.listaBrick;
     }
@@ -95,17 +97,17 @@ public final class LevelImpl implements DecoratedLevel, Serializable {
     }
 
     /**
-     * {@inheritDoc}
+     * @return the list of all bricks and their color
      */
     public List<Pair<Brick, Colors>> getBricksWithColors() {
         final List<Pair<Brick, Colors>> toReturn = new ArrayList<>();
-        this.listaBrick.getPresent().forEach((position, brick) -> toReturn.add(
-                new Pair<>(AdvancedFactory.get().createBrick(brick.getKey(), position), brick.getValue())));
+        this.listaBrick.getPresent().forEach((position, brick) -> toReturn
+                .add(new Pair<>(AdvancedFactory.get().createBrick(brick.getKey(), position), brick.getValue())));
         return toReturn;
     }
 
     /**
-     * {@inheritDoc}
+     * @return the list of all bricks
      */
     public List<Brick> getBricks() {
         final List<Brick> toReturn = new ArrayList<>();
@@ -115,7 +117,7 @@ public final class LevelImpl implements DecoratedLevel, Serializable {
     }
 
     /**
-     * {@inheritDoc}
+     *@return the list of all walls
      */
     public List<Wall> getWalls() {
         if (this.walls == null) {
@@ -140,15 +142,15 @@ public final class LevelImpl implements DecoratedLevel, Serializable {
     }
 
     /**
-     * {@inheritDoc}
+     *@return the list of all walls and their color
      */
     public List<Pair<Wall, Colors>> getWallsWithColors() {
         return this.walls.keySet().stream().map(wall -> new Pair<>(wall, this.walls.get(wall)))
-                         .collect(Collectors.toList());
+                .collect(Collectors.toList());
     }
 
     /**
-     * {@inheritDoc}
+     * @return the Background of the background image
      */
     public Backgrounds getBackground() {
         return this.imageName;

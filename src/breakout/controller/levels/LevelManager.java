@@ -15,12 +15,18 @@ import java.util.List;
 import breakout.model.levels.DecoratedLevel;
 import breakout.model.levels.LevelImpl;
 
+/**
+ * This class implements some methods to save,load and delete levels.
+ */
 public final class LevelManager {
 
     private static final String LEVELS_DIR = System.getProperty("user.home") + File.separator + ".breakout";
     private final File dir = new File(LEVELS_DIR);
     private final List<DecoratedLevel> availableLevels = new ArrayList<>();
 
+    /**
+     * Create Level Manager and the folder to contain all the level.
+     */
     public LevelManager() {
         if (!this.dir.exists()) {
             this.dir.mkdir();
@@ -35,6 +41,14 @@ public final class LevelManager {
         }
     }
 
+    /**
+     * Save the new Level in the folder.
+     * 
+     * @param level
+     *            the level to be saved.
+     * @throws IOException
+     * 
+     */
     public void saveLevel(final DecoratedLevel level) throws IOException {
         final File file = new File(LEVELS_DIR + File.separator + level.getName());
         final ObjectOutputStream levelWriter = new ObjectOutputStream(
@@ -45,6 +59,17 @@ public final class LevelManager {
         this.availableLevels.add(level);
     }
 
+    /**
+     * Load a saved Level from the folder.
+     * 
+     * @param fileName
+     *            the name of the level to load.
+     * @return a LevelEditorImpl with the same name to the fileName
+     * @throws IOException
+     * 
+     * @throws ClassNotFoundException
+     * 
+     */
     public LevelImpl loadLevel(final String fileName) throws IOException, ClassNotFoundException {
         final File file = new File(LEVELS_DIR + File.separator + fileName);
         final ObjectInputStream levelReader = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)));
@@ -53,6 +78,12 @@ public final class LevelManager {
         return level;
     }
 
+    /**
+     * Delete a Level from the folder.
+     * 
+     * @param fileName
+     *            the name of the level to delete
+     */
     public void deleteLevel(final String fileName) {
         final File file = new File(LEVELS_DIR + File.separator + fileName);
         this.availableLevels.stream().filter(level -> level.getName().equals(fileName)).findFirst()
@@ -60,6 +91,11 @@ public final class LevelManager {
         file.delete();
     }
 
+    /**
+     * Show all the Level in the folder.
+     * 
+     * @return a List that contain all the DecoratedLevel present in the folder
+     */
     public List<DecoratedLevel> getAvailableLevels() {
         return Collections.unmodifiableList(this.availableLevels);
     }

@@ -68,6 +68,9 @@ public class LevelEditor extends Scene {
     private static final double BRICK_HEIGHT = 24;
     private static final int BRICK_PER_ROW = 20;
     private static final int ROWS = 12;
+    private static final int VBOX_SPACING = 45;
+    private static final int MAX_LENGHT = 7;
+    private static final int BUTTON_SPACING = 50;
 
     private final Stage mainStage;
     private final LevelManager l = new LevelManager();
@@ -79,11 +82,9 @@ public class LevelEditor extends Scene {
 
     private final GraphicStyle sceneStyle;
 
-    /* Parte Alta */
     private final Pane topBox = new Pane();
     private final Text breakout = new Text("LEVEL EDITOR");
 
-    /* Parte Sinistra */
     private final TitledChoiceBox<BrickStructure> bricks = new TitledChoiceBox<>("Brick Type", new ChoiceBox<>(),
             CHOICE_BOX_WIDTH, CHOICE_BOX_HEIGHT);
     private final TitledChoiceBox<Colors> colors = new TitledChoiceBox<>("Colors ", new ChoiceBox<>(), CHOICE_BOX_WIDTH,
@@ -96,11 +97,9 @@ public class LevelEditor extends Scene {
             CHOICE_BOX_WIDTH, CHOICE_BOX_HEIGHT);
     private final VBox leftVBox = new VBox(bricks, colors, background, levelName, spawnProb);
 
-    /* Parte Centrale */
     private final GridPane griglia = new GridPane(); // matrice di bottoni
     private final BorderPane centralBox = new BorderPane();
 
-    /* Parte Bassa */
     private final Button save = new Button("Save"); // bottone salvataggio
     private final Button delete = new Button("Delete"); // bottone eliminazione
     private final Button reset = new Button("Reset"); // bottone reset
@@ -108,7 +107,6 @@ public class LevelEditor extends Scene {
     private final Button exit = new Button("Exit"); // bottone chiudia
     private final HBox buttons = new HBox(reset, save, load, delete, exit);
 
-    /* Parte destra */
     private final Pane rightPane = new Pane();
 
     /**
@@ -137,11 +135,14 @@ public class LevelEditor extends Scene {
         this.getStylesheets().add("stylesheet.css");
     }
 
+    /**
+     * Set the left part in the scene.
+     */
     private void setLeftBox() {
-        this.leftVBox.setSpacing(45);
+        this.leftVBox.setSpacing(VBOX_SPACING);
         this.leftVBox.setPadding(new Insets(10));
         this.leftVBox.setPrefWidth(LEFT_BOX_WIDTH);
-        /* Setta tutte le VBox */
+
         this.leftVBox.getChildren().stream().filter(child -> child instanceof TitledChoiceBox<?>).forEach(box -> {
             ((TitledChoiceBox<?>) box).setVBoxSpacing(8);
             ((TitledChoiceBox<?>) box).setTextStyle(BUTTON_FONT, sceneStyle.getTextStyle());
@@ -152,7 +153,7 @@ public class LevelEditor extends Scene {
         });
 
         ((TextField) levelName.getTextField()).setOnKeyPressed(e -> {
-            if (((TextField) levelName.getTextField()).getText().length() >= 7) {
+            if (((TextField) levelName.getTextField()).getText().length() >= MAX_LENGHT) {
                 ((TextField) levelName.getTextField()).deletePreviousChar();
             }
         });
@@ -183,10 +184,13 @@ public class LevelEditor extends Scene {
 
     }
 
+    /**
+     * Set the bottom part in the scene.
+     */
     private void setBottomBox() {
         this.buttons.setAlignment(Pos.TOP_RIGHT);
         this.buttons.setPadding(new Insets(BOTTOM_BUTTON_INSETS));
-        this.buttons.setSpacing(this.mainStage.getWidth() / 50);
+        this.buttons.setSpacing(this.mainStage.getWidth() / BUTTON_SPACING);
         this.buttons.getChildren().stream().filter(c -> c instanceof Button).forEach(button -> {
             ((Button) button).setPrefSize(CHOICE_BOX_WIDTH, CHOICE_BOX_HEIGHT * 2);
             ((Button) button).setFont(BUTTON_FONT);
@@ -205,6 +209,9 @@ public class LevelEditor extends Scene {
             }
         });
 
+        /**
+         * Restore the current level.
+         */
         this.reset.setOnMouseClicked(e -> {
             if (!listaBrick.isEmpty() && !checkSave) {
                 final Alert alert = new Alert(AlertType.NONE, "All unsaved data will be lost, are you sure?",
@@ -222,14 +229,15 @@ public class LevelEditor extends Scene {
             }
         });
 
+        /**
+         * Save the create Level.
+         */
         this.save.setOnMouseClicked(e -> {
             try {
                 final LevelImpl level = new LevelBuilder().list(listaBrick)
-                                                                .name(this.levelName.getTextField().getText())
-                                                                .background(this.background.getChoiceBox().getValue())
-                                                                .spawnProb(Integer.parseInt(
-                                                                        this.spawnProb.getTextField().getText()))
-                                                                .build();
+                        .name(this.levelName.getTextField().getText())
+                        .background(this.background.getChoiceBox().getValue())
+                        .spawnProb(Integer.parseInt(this.spawnProb.getTextField().getText())).build();
                 this.checkSave = true;
                 l.saveLevel(level);
                 final Alert alert = new Alert(AlertType.NONE,
@@ -249,9 +257,12 @@ public class LevelEditor extends Scene {
             }
         });
 
+        /**
+         * Load a saved Level.
+         */
         this.load.setOnMouseClicked(e -> {
             final List<String> levelNames = l.getAvailableLevels().stream().map(level -> level.getName())
-                                             .collect(Collectors.toList());
+                    .collect(Collectors.toList());
 
             if (!levelNames.isEmpty()) {
                 final ChoiceDialog<String> loadlLevel = new ChoiceDialog<>(levelNames.get(0), levelNames);
@@ -287,9 +298,12 @@ public class LevelEditor extends Scene {
 
         });
 
+        /**
+         * Delete a saved Level.
+         */
         this.delete.setOnMouseClicked(e -> {
             final List<String> levelNames = l.getAvailableLevels().stream().map(level -> level.getName())
-                                             .collect(Collectors.toList());
+                    .collect(Collectors.toList());
             if (!levelNames.isEmpty()) {
                 final ChoiceDialog<String> loadlLevel = new ChoiceDialog<>(levelNames.get(0), levelNames);
                 loadlLevel.setGraphic(null);
@@ -305,6 +319,9 @@ public class LevelEditor extends Scene {
         });
     }
 
+    /**
+     * Set the top part in the scene.
+     */
     private void setTopBox() {
         this.topBox.getChildren().add(breakout);
         this.breakout.setFont(LOGO_FONT);
@@ -313,8 +330,10 @@ public class LevelEditor extends Scene {
         this.breakout.relocate(this.mainStage.getWidth() / 2 - this.breakout.getBoundsInLocal().getWidth() / 2, 0);
     }
 
+    /**
+     * Set the middle part in the scene.
+     */
     private void setCenterBox() {
-
         this.centralBox.setStyle(
                 "-fx-background-image: url(\"Images/Backgrounds/earth.jpg\");-fx-background-size: stretch;-fx-border-color:white");
         this.centralBox.setTop(griglia);
@@ -323,8 +342,10 @@ public class LevelEditor extends Scene {
         mettipulsanti();
     }
 
-    /* riempie il gridpane di pulsanti */
-    private void mettipulsanti() { // mi mette i bottoni sulla griglia
+    /**
+     * Put all image views in the grid.
+     */
+    private void mettipulsanti() {
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < BRICK_PER_ROW; j++) {
                 final Pair<Integer, Integer> x = new Pair<>(i, j);
@@ -379,7 +400,16 @@ public class LevelEditor extends Scene {
         }
     }
 
-    /* Cambia i bottoni con le immagini relative ai brick */
+    /**
+     * Change the image in the image view.
+     * 
+     * @param b
+     *            the image view to change
+     * @param brick
+     *            the type of the image
+     * @param color
+     *            the color of the image
+     */
     private void selezionecolore(final ImageView b, final BrickStructure brick, final Colors color) {
         if (brick == BrickStructure.SIMPLE) {
             b.setImage(Images.getImages().getColoredImage(ColoredEntities.SIMPLE_BRICKS, color));
@@ -390,7 +420,9 @@ public class LevelEditor extends Scene {
         }
     }
 
-    /* passa da brickstructure a bricktype */
+    /**
+     * Change the name of BrickType.
+     */
     private BrickType toBrickType(final BrickStructure structure) {
         BrickType brickType = null;
         switch (structure) {
@@ -409,6 +441,9 @@ public class LevelEditor extends Scene {
         return brickType;
     }
 
+    /**
+     * Clear all the grid.
+     */
     private void refresh() {
         this.listaBrick.clear();
         this.elenco.forEach((x, y) -> {

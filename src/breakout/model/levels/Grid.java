@@ -56,7 +56,7 @@ public class Grid<T> implements Serializable {
     public void add(final int row, final int column, final T element) {
         if (row > this.rows || column > this.columns) {
             System.out.println(this.rows + " " + row);
-            System.out.println(this.columns  + " " + column);
+            System.out.println(this.columns + " " + column);
             System.out.println(element);
             throw new IllegalArgumentException();
         } else {
@@ -64,10 +64,26 @@ public class Grid<T> implements Serializable {
         }
     }
 
+    /**
+     * Remove an element on the grid.
+     * 
+     * @param row
+     *            row number
+     * @param column
+     *            column number
+     */
     public void removeAt(final int row, final int column) {
         this.gridMap.remove(new Pair<>(row, column));
     }
 
+    /**
+     * 
+     * @param row
+     *            the row of the element
+     * @param column
+     *            the column of the element
+     * @return the element in the position (row,column).
+     */
     public T getElement(final int row, final int column) {
         return this.gridMap.get(new Pair<>(row, column));
     }
@@ -84,10 +100,17 @@ public class Grid<T> implements Serializable {
         return Collections.unmodifiableMap(toReturn);
     }
 
+    /**
+     * Clear the grid.
+     */
     public void clear() {
         this.gridMap.clear();
     }
 
+    /**
+     * 
+     * @return true if the grid is empty
+     */
     public boolean isEmpty() {
         return this.gridMap.isEmpty();
     }
