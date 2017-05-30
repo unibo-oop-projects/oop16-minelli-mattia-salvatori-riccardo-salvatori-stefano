@@ -15,7 +15,7 @@ import javafx.scene.text.TextAlignment;
 import javafx.stage.StageStyle;
 
 /**
- * A dialog that shows up when the user click on the menu button.
+ * A dialog that shows up when the user clicks on the menu button.
  */
 public class MessageDialog {
 
@@ -32,7 +32,7 @@ public class MessageDialog {
      * @param width
      *            the width of the dialog box
      * @param height
-     *            the height of the fialog box
+     *            the height of the dialog box
      */
     public MessageDialog(final String message, final double width, final double height,
             final ButtonType... buttons) {

@@ -54,7 +54,7 @@ import javafx.stage.Stage;
 import javafx.util.Pair;
 
 /**
- * The scene where utent can create a new level.
+ * The scene where the user can create a new level.
  */
 public class LevelEditor extends Scene {
 

@@ -17,7 +17,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 /**
- * The Main Menù of the game.
+ * The Main Menu of the game.
  */
 public class MainMenu extends Scene {
 

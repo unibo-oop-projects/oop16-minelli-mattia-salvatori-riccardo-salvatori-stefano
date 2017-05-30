@@ -80,7 +80,7 @@ public class Paddle extends AbstractGameObject {
     public void update(final double time, final List<Wall> wallList) {
         super.update(time);
 
-        // check for collision with walls. If a collsion is detected the paddle
+        // check for collision with walls. If a collision is detected the paddle
         // is restored to a position with no collisions
         for (final Wall w : wallList) {
             if (this.collidedWith(w)) {

@@ -18,7 +18,7 @@ public class PowerUp extends AbstractGameObject {
      * object will always fall in the direction of the player's paddle
      * 
      * @param type
-     *            A powerup type defined in the enum {@link PowerUpEffect}
+     *            A power up type defined in the enum {@link PowerUpEffect}
      * @param position
      *            The starting position of the power up
      * @param speed

@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 import javafx.util.Pair;
 
 /**
- * Mantains the ranking.
+ * Maintains the ranking of players.
  */
 public class Score implements Serializable {
 
@@ -20,7 +20,7 @@ public class Score implements Serializable {
     private final List<Pair<String, Integer>> scores = new ArrayList<>();
 
     /**
-     * Add a score.
+     * Adds a score.
      * 
      * @param name
      *            Player's name
@@ -32,6 +32,8 @@ public class Score implements Serializable {
     }
 
     /**
+     * Getter for all previously saved scores.
+     * 
      * @return the ordered list of scores
      */
     public List<Pair<String, Integer>> getOrderedScores() {

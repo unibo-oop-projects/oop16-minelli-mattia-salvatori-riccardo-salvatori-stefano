@@ -37,10 +37,10 @@ public class Wall extends AbstractGameObject {
      * @param pos
      *            position
      * @param x
-     *            the x coordinate of the upperleft corner of it's rectangular
+     *            the x coordinate of the upper-left corner of it's rectangular
      *            bounds
      * @param y
-     *            the y coordinate of the upperleft corner of it's rectangular
+     *            the y coordinate of the upper-left corner of it's rectangular
      *            bounds
      * @param width
      *            the width of the rectangular box that contains the wall

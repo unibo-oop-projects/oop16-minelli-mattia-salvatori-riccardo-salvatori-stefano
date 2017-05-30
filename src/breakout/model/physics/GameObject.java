@@ -3,7 +3,7 @@ package breakout.model.physics;
 import javafx.geometry.Point2D;
 
 /**
- * An interface that defines the main proprties for all the objects in the game.
+ * An interface that defines the main properties for all the objects in the game.
  */
 
 public interface GameObject {
@@ -54,9 +54,9 @@ public interface GameObject {
      * Set a bounding box for this object.
      * 
      * @param width
-     *            the width of the rectangula bounding box.
+     *            the width of the rectangular bounding box.
      * @param height
-     *            the height of the rectangula bounding box.
+     *            the height of the rectangular bounding box.
      * @throws IllegalArgumentException
      *             if width or height are less then 0.
      */

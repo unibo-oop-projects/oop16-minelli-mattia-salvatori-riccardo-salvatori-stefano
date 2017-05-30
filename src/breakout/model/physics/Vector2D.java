@@ -3,7 +3,7 @@ package breakout.model.physics;
 import javafx.geometry.Point2D;
 
 /**
- * A utlity class to define the concept of a vector in a standard Cartesian
+ * A utility class to define the concept of a vector in a standard Cartesian
  * space (x , y).
  *
  */
@@ -117,7 +117,7 @@ public final class Vector2D {
     /**
      * Getter for the angle.
      * 
-     * @return the angle of the vector (in Radians)
+     * @return the angle of the vector (in Radiant)
      */
     public double getAngle() {
         return Math.atan2(this.getY(), this.getX());

@@ -15,7 +15,7 @@ import breakout.model.levels.BasicLevel;
 import breakout.model.physics.GameObject;
 
 /**
- * Class that implements the advance mode.
+ * Class that implements the advance mode engine.
  */
 public class AdvancedMode extends AbstractModel {
 
@@ -55,7 +55,7 @@ public class AdvancedMode extends AbstractModel {
     private void clearPowerUp() {
         this.powerUpList.clear();
         this.bullets.clear();
-        // To avoid cuncurrent modification exception
+        // To avoid concurrent modification exception
         for (int i = this.activePowerUp.size() - 1; i >= 0; i--) {
             this.activePowerUp.get(i).disable(this);
         }
@@ -131,7 +131,7 @@ public class AdvancedMode extends AbstractModel {
      * Remove a powerUp from the list.
      * 
      * @param powerUpType
-     *            The type of powerup to remove
+     *            The type of power up to remove
      */
 
     public void removePowerUp(final PowerUpEffect powerUpType) {

@@ -14,7 +14,7 @@ public class BrickImpl extends AbstractGameObject implements Brick {
 
 
     /**
-     * Override of the hash code.
+     * Override  hash code.
      */
     @Override
     public int hashCode() {
@@ -46,7 +46,7 @@ public class BrickImpl extends AbstractGameObject implements Brick {
      * Creates a brick.
      * 
      * @param brickType
-     *            a brick type specifide in the enum {@link BrickType}
+     *            a brick type specified in the enum {@link BrickType}
      * @param position
      *            a position specified by Cartesian coordinates (x , y)
      * @param brickWidth
@@ -56,42 +56,42 @@ public class BrickImpl extends AbstractGameObject implements Brick {
      */
     public BrickImpl(final BrickType brickType, final Point2D position, final double brickWidth,
             final double brickHeight) {
-        // Velocity setted to ZERO.
+        // Velocity set to ZERO.
         super(position, Vector2D.ZERO, new MyBoundingBox(position.getX(), position.getY(), brickWidth, brickHeight));
         this.brickType = brickType;
         this.remainingLife = this.brickType.getStartingLife();
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public int getRemainingLife() {
         return this.remainingLife;
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public void hit() {
         this.remainingLife = this.brickType.decrementLife().apply(remainingLife);
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public boolean isDead() {
         return this.remainingLife <= 0;
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public int getBrickValue() {
         return this.brickType.getValue();
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public BrickType getType() {
         return this.brickType;

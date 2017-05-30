@@ -1,7 +1,7 @@
 package breakout.model.physics;
 
 /**
- * Handle the bounce of something hitting an object.
+ * Handle the bounce between two objects.
  * 
  * @param <X>
  *            a game object

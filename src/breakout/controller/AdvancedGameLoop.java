@@ -29,6 +29,7 @@ import javafx.application.Platform;
 import javafx.scene.image.Image;
 
 /**
+ * Gameloop of the advanced game.
  */
 public class AdvancedGameLoop extends AbstractGameLoop {
 
@@ -102,6 +103,9 @@ public class AdvancedGameLoop extends AbstractGameLoop {
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void render() {
         final Runnable render = () -> {
@@ -155,6 +159,9 @@ public class AdvancedGameLoop extends AbstractGameLoop {
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected List<GameObject> updateGame(final double elapsed) {
         final List<GameObject> collisions = model.checkCollisions();
@@ -170,11 +177,17 @@ public class AdvancedGameLoop extends AbstractGameLoop {
         return collisions;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void handleSounds(final List<GameObject> collisions) {
         this.soundManager.playAll(collisions);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void resolveInputs() {
         this.inputHandler.resolveAll(gameScene.getInputs());

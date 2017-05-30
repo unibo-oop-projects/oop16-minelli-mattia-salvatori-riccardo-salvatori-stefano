@@ -185,6 +185,10 @@ public final class GameConfiguration extends Scene {
             this.paddleChooser.getRightArrow().setId(ARROW_STYLE);
         }
 
+        /**
+         * @return a pair representing the ball and the paddle chosen by the
+         *         player
+         */
         public Pair<Image, Image> getPlayer() {
             return new Pair<>(this.ballChooser.getCurrent().getImage(), this.paddleChooser.getCurrent().getImage());
         }
@@ -247,6 +251,10 @@ public final class GameConfiguration extends Scene {
 
         }
 
+        /**
+         * 
+         * @return the list of levels chosen
+         */
         public List<String> getCustomList() {
             return this.customList.getItems().stream().map(hbox -> ((Text) hbox.getChildren().get(1)).getText())
                                   .collect(Collectors.toList());

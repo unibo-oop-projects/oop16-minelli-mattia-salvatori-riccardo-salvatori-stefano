@@ -91,7 +91,7 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
     }
 
     /**
-     * Clear the canvas and draw set the backgroundimage.
+     * Clear the canvas and draw set the background image.
      * 
      * @param image
      *            the background of the canvas
@@ -148,7 +148,7 @@ public abstract class AbstractGameScene extends Scene implements GameScene {
 
     /**
      * 
-     * @return return the size of the text that is visible when
+     * @return the size of the text that is visible when
      *         {@link #showText(String, long)} is called
      */
     protected abstract double centerTextSize();

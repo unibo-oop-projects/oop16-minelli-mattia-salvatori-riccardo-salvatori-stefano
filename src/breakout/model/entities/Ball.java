@@ -60,7 +60,7 @@ public class Ball extends AbstractGameObject {
     /**
      * The function to be called when the ball hits any object. Compute the
      * collision and update ball's position and velocity. If there's more then
-     * one object in the input list, the bounce is computetd with the one that
+     * one object in the input list, the bounce is computed with the one that
      * has the greatest intersecting area with the ball
      * 
      * @param collided
@@ -82,7 +82,7 @@ public class Ball extends AbstractGameObject {
     /**
      * Tells if the ball is on fire.
      * 
-     * @return true if this ball's boune type is
+     * @return true if this ball's bounce type is
      *         {@link BallBouncer.FIRE_BOUNCE}.<br/>
      *         false otherwise
      */

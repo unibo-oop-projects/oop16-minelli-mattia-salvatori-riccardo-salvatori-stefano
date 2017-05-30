@@ -10,7 +10,7 @@ import breakout.model.physics.GameObject;
 public interface SoundManager {
 
     /**
-     * Play an audio clip for a particular collision.
+     * Plays an audio clip for a particular collision.
      * 
      * @param collision
      *            the colliding game object

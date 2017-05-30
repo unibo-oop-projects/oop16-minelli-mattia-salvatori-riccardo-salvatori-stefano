@@ -12,7 +12,7 @@ import breakout.view.utils.Utils;
 import javafx.scene.image.Image;
 
 /**
- * A container for game images. This class imports all images when is loaded.
+ * A container of game images.
  *
  */
 public final class Images {
@@ -57,7 +57,7 @@ public final class Images {
         BALLS("/Images/Balls/Ball", STANDARD_IMAGE_EXTENSION);
 
         /**
-         * Set of colored enetities that can be damaged.
+         * Set of colored entities that can be damaged.
          */
         private static final EnumSet<ColoredEntities> DAMAGEABLE = EnumSet.of(HARD_BRICKS);
         private final String path;
@@ -119,7 +119,7 @@ public final class Images {
      * @param color
      *            the color of the image
      * @param damage
-     *            the damage you want to applay to the image
+     *            the damage you want to apply to the image
      * @return the image of the entity with the given color
      */
     public Image getColoredImageWithDamage(final ColoredEntities entity, final Colors color, final int damage) {

@@ -9,7 +9,7 @@ import breakout.view.utils.Utils;
 import javafx.scene.media.AudioClip;
 
 /**
- * Class that play sounds of the game.
+ * Class that contain sounds of the game.
  *
  */
 public final class Sounds {
@@ -18,7 +18,7 @@ public final class Sounds {
     private final Map<AvailableSounds, AudioClip> soundsMap = new HashMap<>();
 
     /**
-     * Enum for available sounds.
+     * Enum of available sounds.
      *
      */
     public enum AvailableSounds {
@@ -77,7 +77,7 @@ public final class Sounds {
         }
 
         /**
-         * @return the path for the sound
+         * @return the path of the sound
          */
         public String path() {
             return this.path;
@@ -120,7 +120,6 @@ public final class Sounds {
         Arrays.asList(AvailableSounds.values()).forEach(sound -> {
             if (!this.soundsMap.containsKey(sound)) {
                 this.soundsMap.put(sound, new AudioClip(Utils.getPath(sound.path())));
-
             }
         });
     }

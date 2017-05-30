@@ -10,8 +10,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 
 /**
- * A node that allows you to choose objects with arrows with a cyclic behaviour.
- * Arrows are two images that pass in the constructor.
+ * A node that allows to choose objects with arrows with a cyclic behavior.
  * 
  * @param <T>
  *            the class of the node to switch
@@ -55,7 +54,7 @@ public final class SwitchBox<T extends Node> extends Group {
     }
 
     /**
-     * Set Node spacing in the group.
+     * Sets Node spacing in the group.
      * 
      * @param boxInsets
      *            the value of the spacing
@@ -101,7 +100,7 @@ public final class SwitchBox<T extends Node> extends Group {
     }
 
     /**
-     * Switch the current item with the next one in the list. If there isn't it
+     * Switches the current item with the next one in the list. If there isn't it
      * starts from the beginning. (This method is used by default when the
      * {@link #rightArrow} is pressed so it should be called only to override
      * setOnMousePressed of {@link #rightArrow})

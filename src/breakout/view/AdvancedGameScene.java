@@ -148,8 +148,8 @@ public final class AdvancedGameScene extends AbstractGameScene {
     }
 
     /**
-     * {@inheritDoc}:<br/>
-     * Shows player's life as a sequence of red balls(each ball is a life).<br/>
+     * {@inheritDoc} 
+     * Shows player's life as a sequence of red balls(each ball is a life).
      * When {@link #LIFE_PER_ROW} count is reached additional balls are added in
      * a row below
      */

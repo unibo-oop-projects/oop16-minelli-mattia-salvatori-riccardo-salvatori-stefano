@@ -43,7 +43,7 @@ public final class ClassicFactory implements GameObjectFactory {
         private double value;
 
         /**
-         * Creates a costant.
+         * Creates a constant.
          * @param value
          */
         ClassicConstant(final double value) {
@@ -78,7 +78,7 @@ public final class ClassicFactory implements GameObjectFactory {
     }
 
     /**
-     * [{@inheritDoc}.
+     * {@inheritDoc}
      */
     public Ball createBall() {
         final Ball ball = new Ball(new Point2D(ClassicConstant.BALL_POS_X.value(), ClassicConstant.BALL_POS_Y.value()),
@@ -89,7 +89,7 @@ public final class ClassicFactory implements GameObjectFactory {
     }
 
     /**
-     * [{@inheritDoc}.
+     * {@inheritDoc}
      */
     public Paddle createPaddle() {
         return new Paddle(new Point2D(ClassicConstant.PADDLE_POS_X.value(), ClassicConstant.PADDLE_POS_Y.value()),
@@ -98,7 +98,7 @@ public final class ClassicFactory implements GameObjectFactory {
     }
 
     /**
-     * [{@inheritDoc}.
+     * {@inheritDoc}.
      */
     public Wall createWall(final WallPos pos) throws IllegalStateException {
         switch (pos) {
@@ -116,7 +116,7 @@ public final class ClassicFactory implements GameObjectFactory {
     }
 
     /**
-     * [{@inheritDoc}.
+     * {@inheritDoc}
      */
     public Brick createBrick(final BrickType type, final Pair<Integer, Integer> position) {
         return new BrickImpl(type,

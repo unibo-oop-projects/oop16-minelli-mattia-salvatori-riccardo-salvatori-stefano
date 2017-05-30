@@ -11,7 +11,7 @@ public interface BasicLevel {
 
     /**
      * 
-     * @return the List of all briks in the level
+     * @return the List of all bricks in the level
      */
     List<Brick> getBricks();
 
@@ -23,7 +23,7 @@ public interface BasicLevel {
 
     /**
      * 
-     * @return the int probability to spawn bonus in the level
+     * @return the probability to spawn bonus in the level
      */
     int getSpawnProb();
 

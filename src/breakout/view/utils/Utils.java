@@ -3,8 +3,8 @@ package breakout.view.utils;
 import java.io.InputStream;
 
 /**
- * A class for view utilities.<br/>
- * Implements some usefull methods to be used in scenes.
+ * A class for utilities.<br/>
+ * Implements some useful methods for the application.
  *
  */
 public final class Utils {
@@ -18,7 +18,7 @@ public final class Utils {
     public static final double STAGE_HEIGHT = 700;
 
     /**
-     * Private constructor. This is a utlity class.
+     * Private constructor. This is a utility class.
      */
     private Utils() {
     }

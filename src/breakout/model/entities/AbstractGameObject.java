@@ -35,7 +35,7 @@ abstract class AbstractGameObject implements GameObject {
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public void setPosition(final double x, final double y) {
         this.position = new Point2D(x, y);
@@ -43,21 +43,21 @@ abstract class AbstractGameObject implements GameObject {
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public Point2D getPosition() {
         return this.position;
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public void setVelocity(final double x, final double y) {
         this.velocity = Vector2D.valueOfCartesian(x, y);
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public Vector2D getVelocity() {
         return this.velocity;
@@ -109,7 +109,7 @@ abstract class AbstractGameObject implements GameObject {
     /**
      * Getter for the width of this object.
      * 
-     * @return a double rappresenting the width of this object's bounding box
+     * @return a double representing the width of this object's bounding box
      */
     public double getWidth() {
         return this.getBounds().getWidth();
@@ -118,14 +118,14 @@ abstract class AbstractGameObject implements GameObject {
     /**
      * Getter for the height of this object.
      * 
-     * @return a double rappresenting the height of this object's bounding box
+     * @return a double representing the height of this object's bounding box
      */
     public double getHeight() {
         return this.getBounds().getHeight();
     }
 
     /**
-     * [{@inheritDoc}.
+     * [{@inheritDoc}
      */
     public void update(final double time) {
         this.setPosition(this.getPosition().getX() + this.getVelocity().getX() * time,
@@ -134,14 +134,14 @@ abstract class AbstractGameObject implements GameObject {
     }
 
     /**
-     * [{@inheritDoc}.
+     * [{@inheritDoc}
      */
     public boolean collidedWith(final GameObject object) {
         return this.getBounds().intersects(object.getBounds());
     }
 
     /**
-     * [{@inheritDoc}.
+     * [{@inheritDoc}
      */
     @Override
     public String toString() {

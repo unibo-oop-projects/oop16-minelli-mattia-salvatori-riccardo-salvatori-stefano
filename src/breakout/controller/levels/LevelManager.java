@@ -25,27 +25,30 @@ public final class LevelManager {
 
     private static final String LEVELS_DIR = System.getProperty("user.home") + File.separator + ".breakout"
             + File.separator + "Levels";
-    private final File dir = new File(LEVELS_DIR);
+    private static final File DIR = new File(LEVELS_DIR);
     private final List<DecoratedLevel> availableLevels = new ArrayList<>();
 
     /**
-     * Create Level Manager and the folder to contain all the level.
+     * Creates Level Manager and the folder to contain all the level.
      */
     public LevelManager() {
-        if (!this.dir.exists()) {
-            this.dir.mkdir();
+        if (!DIR.exists()) {
+            DIR.mkdir();
         }
-        // Copia nella directory i livelli di default
+        // Copies default levels in the directory ./breakout
         try {
-            Files.copy(Utils.getResStream("/Level1"), Paths.get(dir.getAbsolutePath() + File.separator + "Level1"),
+            Files.copy(Utils.getResStream("/Earth"), Paths.get(DIR.getAbsolutePath() + File.separator + "Earth"),
                     StandardCopyOption.REPLACE_EXISTING);
-            Files.copy(Utils.getResStream("/Level2"), Paths.get(dir.getAbsolutePath() + File.separator + "Level2"),
+            Files.copy(Utils.getResStream("/Future"), Paths.get(DIR.getAbsolutePath() + File.separator + "Future"),
                     StandardCopyOption.REPLACE_EXISTING);
-            Files.copy(Utils.getResStream("/Level3"), Paths.get(dir.getAbsolutePath() + File.separator + "Level3"),
+            Files.copy(Utils.getResStream("/Invader"), Paths.get(DIR.getAbsolutePath() + File.separator + "Invader"),
+                    StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(Utils.getResStream("/Space"), Paths.get(DIR.getAbsolutePath() + File.separator + "Space"),
                     StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             System.out.println("error while copying default levels");
         }
+
     }
 
     /**
@@ -109,7 +112,8 @@ public final class LevelManager {
      * @return the list of levels
      */
     public List<DecoratedLevel> loadAllLevels() {
-        for (final String file : dir.list()) {
+        this.availableLevels.clear();
+        for (final String file : DIR.list()) {
             try {
                 this.availableLevels.add(this.loadLevel(file));
             } catch (ClassNotFoundException | IOException e) {

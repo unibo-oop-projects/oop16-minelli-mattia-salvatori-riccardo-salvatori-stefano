@@ -7,7 +7,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 /**
- * Create a choicebox with a title.
+ * Creates a choicebox with a title.
  *
  * @param <T>
  *            the type of elements in the choicebox

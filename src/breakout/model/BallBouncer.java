@@ -14,7 +14,7 @@ import breakout.model.physics.GameObject;
 public enum BallBouncer implements BounceHandler<Ball> {
 
     /**
-     * Provides a classic game bounce behaviour against game objects.<br/>
+     * Provides a classic game bounce behavior against game objects.<br/>
      * The collision with the paddle is handled by
      * {@link PaddleBounce#classicPaddleBounce(Ball, GameObject)}
      */
@@ -27,7 +27,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
     }),
 
     /**
-     * Provides an advanced game bounce behaviour against game objects.<br/>
+     * Provides an advanced game bounce behavior against game objects.<br/>
      * The collision with the paddle is handled by
      * {@link PaddleBounce#advancedPaddleBounce(Ball, GameObject)}
      */
@@ -148,7 +148,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
 
         /**
          * Defines the standard bounce when the ball collides with any
-         * gameobject
+         * game object
          * 
          * @param ball
          *            the bouncing ball
@@ -173,7 +173,7 @@ public enum BallBouncer implements BounceHandler<Ball> {
          *            the collided object
          */
         public static void randomBounce(final Ball ball, final GameObject obj) {
-            // TODO Implemets random bounce;
+            // TODO Implements random bounce;
         }
 
     }

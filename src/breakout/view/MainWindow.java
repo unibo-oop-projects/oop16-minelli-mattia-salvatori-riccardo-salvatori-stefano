@@ -6,7 +6,7 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 /**
- * This class creates the Main window of the application. The Window is 1270x768
+ * This class creates the Main window of the application. The Window is 1200x700
  * and is not resizable.
  */
 

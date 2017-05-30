@@ -30,7 +30,7 @@ public final class AdvancedFactory implements GameObjectFactory {
         /**
          * Advanced ball constants.
          */
-        BALL_RADIUS(10), BALL_SPEED(780), BALL_START_ANGLE(90), BALL_POS_X(635), BALL_POS_Y(384),
+        BALL_RADIUS(10), BALL_SPEED(780), BALL_START_ANGLE(75), BALL_POS_X(635), BALL_POS_Y(384),
         /**
          * Advanced paddle constants.
          */
@@ -44,7 +44,7 @@ public final class AdvancedFactory implements GameObjectFactory {
          */
         POWERUP_SPEED(273), POWERUP_WIDTH(17), POWERUP_HEIGHT(17),
         /**
-         * Advanced brick constants.
+         * Advanced bricks constants.
          */
         BRICK_WIDTH(60), BRICK_HEIGHT(25.5);
 
@@ -87,7 +87,7 @@ public final class AdvancedFactory implements GameObjectFactory {
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public Ball createBall() {
         final Ball ball = new Ball(
@@ -99,7 +99,7 @@ public final class AdvancedFactory implements GameObjectFactory {
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public Paddle createPaddle() {
         return new Paddle(new Point2D(AdvancedConstant.PADDLE_POS_X.value(), AdvancedConstant.PADDLE_POS_Y.value()),
@@ -112,10 +112,10 @@ public final class AdvancedFactory implements GameObjectFactory {
         switch (pos) {
         case UP:
             return new Wall(pos, 1, 0, SCREEN_WIDTH, 0);
-        case RIGHT:
-            return new Wall(pos, 0, 0, 0, SCREEN_HEIGHT);
         case LEFT:
-            return new Wall(pos, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT);
+            return new Wall(pos, -1, 0, 1, SCREEN_HEIGHT);
+        case RIGHT:
+            return new Wall(pos, SCREEN_WIDTH + 1, 0, 1, SCREEN_HEIGHT);
         default:
             return null;
         }
@@ -124,7 +124,7 @@ public final class AdvancedFactory implements GameObjectFactory {
     /**
      * 
      * @param puType
-     *            a thype from {@link PowerUpEffect}
+     *            a type from {@link PowerUpEffect}
      * @param position
      *            position of the object
      * @return a power up in the given position
@@ -137,7 +137,7 @@ public final class AdvancedFactory implements GameObjectFactory {
     /**
      * 
      * @param position
-     *            the position on wich create the projectile.
+     *            the position on which create the projectile.
      * @return a projectile
      */
     public Projectile createProjectile(final Point2D position) {

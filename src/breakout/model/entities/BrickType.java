@@ -79,7 +79,7 @@ public enum BrickType {
     }
 
     /**
-     * @return the brick structur that "implement" this brick
+     * @return the brick structure that "implement" this brick
      */
     public BrickStructure getStructure() {
         return this.structure;

@@ -20,7 +20,7 @@ class PowerUpGenerator {
     private final int probability;
 
     /**
-     * Private constructure.
+     * Private constructor.
      * 
      * @param probability
      *            the probability for a power up to spawn.
@@ -36,7 +36,7 @@ class PowerUpGenerator {
      * 
      * @param pos
      *            The position where the power up must spawn
-     * @return An optional that contains the spefic power up if a power up has
+     * @return An optional that contains the specific power up if a power up has
      *         been generated, otherwise is empty
      */
     public Optional<PowerUp> generateFrom(final Point2D pos) {

@@ -22,12 +22,12 @@ public interface DecoratedLevel extends BasicLevel {
     String getName();
 
     /**
-     * @return the list fo bricks with respective colors
+     * @return the list of bricks with respective colors
      */
     List<Pair<Brick, Colors>> getBricksWithColors();
 
     /**
-     * @return the list of walls with thir respective color
+     * @return the list of walls with their respective color
      */
     List<Pair<Wall, Colors>> getWallsWithColors();
 

@@ -39,7 +39,7 @@ abstract class AbstractModel implements Model {
     private int score;
     private int playerLife;
 
-    // Game stats
+    // Game status
     private GameStatus gameStatus;
     private GameObjectFactory gameFactory;
 
@@ -79,7 +79,7 @@ abstract class AbstractModel implements Model {
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public void updateAll(final double time) {
         if (this.gameStatus.equals(GameStatus.Running)) {
@@ -102,15 +102,17 @@ abstract class AbstractModel implements Model {
             if (this.getBreakableBricks().isEmpty()) {
                 if (this.lvlIterator.hasNext()) {
                     this.setLevel(this.lvlIterator.next());
+                    this.gameStatus = GameStatus.Won;
                 } else {
-                    // You play always the last level
-                    this.setLevel(this.currentLvl);
+                    this.gameStatus = GameStatus.Over;
                 }
-                this.gameStatus = GameStatus.Won;
             }
         }
     }
 
+    /**
+     * @return the list of the bricks that the player can destroy.
+     */
     private List<Brick> getBreakableBricks() {
         return this.brickList.stream()
                              .filter(brick -> !brick.getType().getStructure().equals(BrickStructure.UNBREAKABLE))
@@ -119,7 +121,7 @@ abstract class AbstractModel implements Model {
 
     /**
      * Update the objects in the given list.<br/>
-     * Then,after the update, removes from the list the objects according to the
+     * After the update, removes from the list the objects according to the
      * given predicate.
      * 
      * @param list
@@ -127,7 +129,7 @@ abstract class AbstractModel implements Model {
      * @param time
      *            the elapsed time
      * @param toRemove
-     *            the function that determines if an object must be removed
+     *            the predicate that determines if an object must be removed
      * @param <T>
      *            the type of the given objects
      */
@@ -138,7 +140,7 @@ abstract class AbstractModel implements Model {
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public List<GameObject> checkCollisions() {
         final List<GameObject> collisions = new ArrayList<>();
@@ -296,7 +298,7 @@ abstract class AbstractModel implements Model {
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public int getScore() {
         return this.score;
@@ -331,7 +333,7 @@ abstract class AbstractModel implements Model {
      * @param newLife
      *            the new life
      * @throws IllegalArgumentException
-     *             if thew new life is negative
+     *             if the new life is negative
      */
     public void setLife(final int newLife) throws IllegalArgumentException {
         if (newLife >= 0) {
@@ -342,35 +344,35 @@ abstract class AbstractModel implements Model {
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public Paddle getPaddle() {
         return this.paddle;
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public List<Brick> getBricks() {
-        return Collections.unmodifiableList(this.brickList);
+        return new ArrayList<>(this.brickList);
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public List<Ball> getBalls() {
         return Collections.unmodifiableList(this.ballList);
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public List<Wall> getWalls() {
         return Collections.unmodifiableList(this.wallList);
     }
 
     /**
-     * {@inheritDoc}.
+     * {@inheritDoc}
      */
     public GameStatus getGameStatus() {
         return this.gameStatus;
@@ -387,14 +389,14 @@ abstract class AbstractModel implements Model {
     }
 
     /**
-     * Pause the game.
+     * Pauses the game.
      */
     public void pause() {
         this.gameStatus = GameStatus.Pause;
     }
 
     /**
-     * Unpause the game.
+     * Unpauses the game.
      */
     public void start() {
         this.gameStatus = GameStatus.Running;

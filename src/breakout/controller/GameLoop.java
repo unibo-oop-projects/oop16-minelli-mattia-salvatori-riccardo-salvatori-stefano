@@ -1,28 +1,27 @@
 package breakout.controller;
 
 /**
- * Define the behaviour of a gameloop.
- *
+ * Defines the behavior of a gameloop.
  */
 public interface GameLoop {
 
     /**
-     * Start the loop.
+     * Starts the loop.
      */
     void start();
 
     /**
-     * Resume the loop.
+     * Resumes the loop.
      */
     void unPause();
 
     /**
-     * Stop the loop.
+     * Stops the loop.
      */
     void pause();
 
     /**
-     * @return true if the loop is running. false otherwise.
+     * @return true if the loop is running; false otherwise.
      */
     boolean isPaused();
 

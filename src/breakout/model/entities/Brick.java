@@ -32,7 +32,7 @@ public interface Brick extends GameObject {
     /**
      * Determine if the brick is destroyed or not.
      * 
-     * @return true if the brick is destoryed.<br/>
+     * @return true if the brick is destroyed.<br/>
      *         false otherwise.
      */
     boolean isDead();

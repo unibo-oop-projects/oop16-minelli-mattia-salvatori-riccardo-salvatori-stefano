@@ -10,7 +10,7 @@ import breakout.model.AdvancedMode;
 import breakout.model.BallBouncer;
 import breakout.model.GameStatus;
 
-//FIXME Powerup timer do not stop when the game is paused
+//FIXME Power up timer do not stop when the game is paused
 /**
  * Enum with all the possible power up that the player can take during the game.
  */
@@ -45,19 +45,19 @@ public enum PowerUpEffect implements PowerUpFunction {
              m -> m.getBalls().iterator().forEachRemaining(b -> b.setBounce(BallBouncer.ADVANCED_BOUNCE)), 
              PowerUpConstants.LIFE_TIME),
     /**
-     * Increse the ball speed.
+     * Increase the ball speed.
      */
     SPEED_UP(m -> m.getBalls().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * PowerUpConstants.SPEED_SCALE_FACTOR)),
              m -> m.getBalls().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * (1 / PowerUpConstants.SPEED_SCALE_FACTOR))), 
              PowerUpConstants.LIFE_TIME),
     /**
-     * Decrese the ball speed.
+     * Decrees the ball speed.
      */
     SPEED_DOWN(m -> m.getBalls().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * (1 / PowerUpConstants.SPEED_SCALE_FACTOR))), 
                m -> m.getBalls().iterator().forEachRemaining(b -> b.setSpeed(b.getSpeed() * PowerUpConstants.SPEED_SCALE_FACTOR)), 
                PowerUpConstants.LIFE_TIME),
     /**
-     * Generate three balls.
+     * Generates three balls.
      */
     THREE_BALL(m -> {
         final Ball mainBall = m.getBalls().get(0);
@@ -204,6 +204,10 @@ public enum PowerUpEffect implements PowerUpFunction {
         return EnumSet.of(PowerUpEffect.THREE_BALL, PowerUpEffect.LIFE_UP);
     }
 
+    /**
+     * Constants for power up effects.
+     *
+     */
     private final class PowerUpConstants {
         private static final int FIRE_RATE = 500;
         private static final float PADDLE_SCALE_FACTOR = 1.5f;

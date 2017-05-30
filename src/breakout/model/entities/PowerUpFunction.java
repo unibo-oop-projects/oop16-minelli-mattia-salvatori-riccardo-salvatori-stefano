@@ -8,7 +8,7 @@ import breakout.model.AdvancedMode;
 interface PowerUpFunction {
 
     /**
-     * This method determines the effect of the powerup on the game.
+     * This method determines the effect of the power up on the game.
      * 
      * @param model
      *            the model in which apply this function

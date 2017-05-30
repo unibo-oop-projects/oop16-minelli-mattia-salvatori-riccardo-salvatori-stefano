@@ -60,7 +60,7 @@ public class ScoreManager {
      * @param score
      *            Player's score
      * @throws IOException
-     *             if problems in loading file
+     *             problems in loading file
      */
     public void saveAdvancedScore(final String name, final int score) throws IOException {
         try {
@@ -83,7 +83,7 @@ public class ScoreManager {
      * @param score
      *            Player's score
      * @throws IOException
-     *             if problems in loading file
+     *             problems in loading file
      */
     public void saveClassicScore(final String name, final int score) throws IOException {
         try {

@@ -106,10 +106,8 @@ public final class ClassicGameScene extends AbstractGameScene {
     }
 
     /**
-     * {@inheritDoc}<br/>
-     * Shows the score always with 3 digits. <br/>
-     * For example:<br/>
-     * 1 is 001<br/>
+     * {@inheritDoc} Shows the score always with 3 digits. For example: 1 is 001
+     * 
      * 10 is 010
      */
     public void updateScore(final int newScore) {

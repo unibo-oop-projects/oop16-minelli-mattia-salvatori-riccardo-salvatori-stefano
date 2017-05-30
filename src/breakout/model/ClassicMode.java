@@ -8,7 +8,7 @@ import breakout.model.entities.Wall.WallPos;
 import breakout.model.levels.BasicLevel;
 
 /**
- * Implementation of the Classic BreakOut game.
+ * Implementation of the Classic BreakOut game engine.
  * 
  */
 public class ClassicMode extends AbstractModel {
@@ -26,7 +26,7 @@ public class ClassicMode extends AbstractModel {
      * Constructor for a classic model.
      * 
      * @param lvl
-     *            lvl
+     *            the level to be played
      */
     public ClassicMode(final BasicLevel lvl) {
         super(Arrays.asList(lvl));

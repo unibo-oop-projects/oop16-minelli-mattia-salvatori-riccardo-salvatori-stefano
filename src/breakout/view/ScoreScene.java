@@ -31,7 +31,6 @@ import javafx.util.Pair;
 
 /**
  * A scene for user's score.
- *
  */
 public class ScoreScene extends Scene {
     private static final double SCROLLPANE_HEIGHT = 450;

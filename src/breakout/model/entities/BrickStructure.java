@@ -4,7 +4,7 @@ import java.util.function.Function;
 
 /**
  * Enum for all the possible brick structure. A brick structure defines the life
- * of a brick and the damage recived when hit
+ * of a brick and the damage received when hit
  */
 public enum BrickStructure {
 
@@ -27,7 +27,7 @@ public enum BrickStructure {
     private Function<Integer, Integer> decrementFunction;
 
     /**
-     * Instanciate a brick structure
+     * Instantiate a brick structure
      * 
      * @param life
      *            the number of hits needed to destroy this type of brick
@@ -40,8 +40,8 @@ public enum BrickStructure {
     }
 
     /**
-     * @return the initial value of life (the number of hits needed to destroy
-     *         it) of this brick
+     * @return the initial value of life of this brick (the number of hits needed to destroy
+     *         it) 
      */
     public int getLife() {
         return this.life;

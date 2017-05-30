@@ -9,7 +9,8 @@ import breakout.model.levels.DecoratedLevel;
 import javafx.scene.image.Image;
 
 /**
- * 
+ * Controller class of the game. Has some method to get the information about
+ * the player and the levels.
  */
 public final class Controller {
 
@@ -63,12 +64,12 @@ public final class Controller {
     }
 
     /**
-     * Set the images that the ball and the paddle will have during the game.
+     * Sets the images that the ball and the paddle will have during the game.
      * 
      * @param ballImage
      *            image of the ball
      * @param paddleImage
-     *            imgae of the paddle
+     *            Image of the paddle
      */
     public void setPlayer(final Image ballImage, final Image paddleImage) {
         this.ballImage = ballImage;
@@ -76,14 +77,14 @@ public final class Controller {
     }
 
     /**
-     * @return the ball image choosen by the user.
+     * @return the ball image chosen by the user.
      */
     public Image getBallImage() {
         return this.ballImage;
     }
 
     /**
-     * @return the paddle image choosen by the user.
+     * @return the paddle image chosen by the user.
      */
     public Image getPaddleImage() {
         return this.paddleImage;

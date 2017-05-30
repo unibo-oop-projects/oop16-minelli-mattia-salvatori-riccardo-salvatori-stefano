@@ -77,7 +77,7 @@ public class EndGameDialog {
     }
 
     /**
-     * Close the dialog.
+     * Closes the dialog.
      */
     public void close() {
         this.dialog.close();

@@ -174,11 +174,8 @@ public class ModelTest {
         model.updateAll(550);
         model.checkCollisions();
         model.updateAll(1);
-        assertTrue(model.getGameStatus().equals(GameStatus.Won));
-        // Continua a rigiocare l'ultimo livello finchè non finisce tutte le
-        // vite
-        assertTrue(model.getCurrentLevel().equals(level2));
-        assertSame(model.getBricks().size(), 2);
+        assertTrue(model.getGameStatus().equals(GameStatus.Over));
+
     }
 
     @Test

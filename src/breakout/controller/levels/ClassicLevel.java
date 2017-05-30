@@ -62,7 +62,7 @@ public final class ClassicLevel {
     }
 
     /**
-     * @return the istance of a classicLevel
+     * @return the instance of a classicLevel
      */
     public static LevelImpl getClassicLevel() {
         return CLASSIC_LEVEL;

@@ -9,7 +9,7 @@ import breakout.model.entities.Wall.WallPos;
 import javafx.util.Pair;
 
 /**
- * Creates the game objects.
+ * Defines a factory that creates game objects.
  */
 public interface GameObjectFactory {
 
@@ -35,7 +35,7 @@ public interface GameObjectFactory {
      * @param type
      *            the type of brick to create
      * @param position
-     *            a Pair of integers describing position in the grid of birkcs
+     *            a Pair of integers describing position in the grid of bricks
      */
     Brick createBrick(final BrickType type, final Pair<Integer, Integer> position);
 

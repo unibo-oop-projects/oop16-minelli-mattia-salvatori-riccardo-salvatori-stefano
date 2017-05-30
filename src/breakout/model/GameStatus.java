@@ -6,7 +6,7 @@ package breakout.model;
  */
 public enum GameStatus {
     /**
-     * Player win if he complets all levels.
+     * Player win if he completes all levels.
      */
     Won,
     /**

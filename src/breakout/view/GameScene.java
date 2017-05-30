@@ -29,7 +29,7 @@ public interface GameScene {
             final double height);
 
     /**
-     * Update the value of the score.
+     * Updates the value of the score.
      * 
      * @param newScore
      *            The new score to display
@@ -37,15 +37,15 @@ public interface GameScene {
     void updateScore(final int newScore);
 
     /**
-     * Update the life count of the player.
+     * Updates the life count of the player.
      * 
      * @param newLife
-     *            Lifes remaining
+     *            Life remaining
      */
     void updateLife(final int newLife);
 
     /**
-     * Update the Level name.
+     * Updates the Level name.
      * 
      * @param newLevel
      *            The value of the new Level
@@ -74,6 +74,8 @@ public interface GameScene {
     void unPause();
 
     /**
+     * Getter for inputs from the user.
+     * 
      * @return the list of inputs from the user
      */
     List<Input> getInputs();

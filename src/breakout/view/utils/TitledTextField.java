@@ -7,7 +7,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 /**
- * Create a textfield with a title.
+ * Creates a textfield with a title.
  */
 public class TitledTextField extends Group {
 

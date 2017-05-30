@@ -53,7 +53,7 @@ public class MyBoundingBox extends javafx.geometry.BoundingBox {
     /**
      * @param collided
      *            the object colliding with this bounding box
-     * @return a double rappresenting the width of the rectangle formed by the
+     * @return a double representing the width of the rectangle formed by the
      *         intersections of the two colliding bounding box
      */
     public double overlapX(final MyBoundingBox collided) {
@@ -67,7 +67,7 @@ public class MyBoundingBox extends javafx.geometry.BoundingBox {
     /**
      * @param collided
      *            the object colliding with this bounding box
-     * @return a double rappresenting the height of the rectangle formed by the
+     * @return a double representing the height of the rectangle formed by the
      *         intersections of the two colliding bounding box
      */
     public double overlapY(final MyBoundingBox collided) {

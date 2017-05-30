@@ -4,7 +4,7 @@ import breakout.view.utils.Utils;
 import javafx.scene.text.Font;
 
 /**
- * Enum for fonts available in the game.
+ * Enum of fonts available in the game.
  *
  */
 public enum Fonts {

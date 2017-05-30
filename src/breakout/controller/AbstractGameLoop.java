@@ -5,8 +5,7 @@ import java.util.List;
 import breakout.model.physics.GameObject;
 
 /**
- * 
- *
+ * Defines the main methods of a gameloop.
  */
 public abstract class AbstractGameLoop extends Thread implements GameLoop {
     private static final int TARGET_FPS = 60;
@@ -74,6 +73,8 @@ public abstract class AbstractGameLoop extends Thread implements GameLoop {
     protected abstract void render();
 
     /**
+     * Updates the game logic.
+     * 
      * @param elapsed
      *            time since last update
      * @return the list of collisions that occured in this update.
@@ -81,19 +82,20 @@ public abstract class AbstractGameLoop extends Thread implements GameLoop {
     protected abstract List<GameObject> updateGame(final double elapsed);
 
     /**
+     * Produces sounds if necessary.
      * 
      * @param collisions
-     *            the list collsions that might produce sound.
+     *            the list collisions that might produce sound.
      */
     protected abstract void handleSounds(final List<GameObject> collisions);
 
     /**
-     * Handle the input received from the scene.
+     * Handles the input received from the scene.
      */
     protected abstract void resolveInputs();
 
     /**
-     * Wait until the next frame.
+     * Waits until the next frame.
      */
     private void waitOptimalTime() {
         try {
@@ -125,14 +127,14 @@ public abstract class AbstractGameLoop extends Thread implements GameLoop {
 
     /**
      * 
-     * @return true if the loop is actualyy running
+     * @return true if the loop is actually running
      */
     public boolean isRunning() {
         return this.running;
     }
 
     /**
-     * stop the thread.
+     * stops the thread.
      */
     public synchronized void finish() {
         this.running = false;
