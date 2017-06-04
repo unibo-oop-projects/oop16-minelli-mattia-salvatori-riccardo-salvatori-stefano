@@ -30,11 +30,11 @@ public final class AdvancedFactory implements GameObjectFactory {
         /**
          * Advanced ball constants.
          */
-        BALL_RADIUS(10), BALL_SPEED(780), BALL_START_ANGLE(75), BALL_POS_X(635), BALL_POS_Y(384),
+        BALL_RADIUS(10), BALL_SPEED(615), BALL_START_ANGLE(75), BALL_POS_X(635), BALL_POS_Y(384),
         /**
          * Advanced paddle constants.
          */
-        PADDLE_SPEED(1450), PADDLE_WIDTH(200), PADDLE_HEIGHT(18), PADDLE_POS_X(545), PADDLE_POS_Y(560),
+        PADDLE_SPEED(1125), PADDLE_WIDTH(200), PADDLE_HEIGHT(18), PADDLE_POS_X(545), PADDLE_POS_Y(560),
         /**
          * Projectile constants.
          */
@@ -111,11 +111,11 @@ public final class AdvancedFactory implements GameObjectFactory {
     public Wall createWall(final WallPos pos) {
         switch (pos) {
         case UP:
-            return new Wall(pos, 1, 0, SCREEN_WIDTH, 0);
+            return new Wall(pos, -1, -1, 2 * SCREEN_WIDTH, 1);
         case LEFT:
-            return new Wall(pos, -1, 0, 1, SCREEN_HEIGHT);
+            return new Wall(pos, -1, 0, 1, 2 * SCREEN_HEIGHT);
         case RIGHT:
-            return new Wall(pos, SCREEN_WIDTH + 1, 0, 1, SCREEN_HEIGHT);
+            return new Wall(pos, SCREEN_WIDTH + 1, 0, 1, 2 * SCREEN_HEIGHT);
         default:
             return null;
         }

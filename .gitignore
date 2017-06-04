@@ -1,10 +1,8 @@
 bin/ 
 *.jar 
 doc/ 
-res/
 .checkstyle
 .pmd
 checkstyle.xml
 pmd.xml
 /bin/
-
