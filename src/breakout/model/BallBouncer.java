@@ -147,8 +147,8 @@ public enum BallBouncer implements BounceHandler<Ball> {
         }
 
         /**
-         * Defines the standard bounce when the ball collides with any
-         * game object
+         * Defines the standard bounce when the ball collides with any game
+         * object
          * 
          * @param ball
          *            the bouncing ball

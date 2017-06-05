@@ -45,7 +45,7 @@ public final class Sounds {
         /**
          * 
          */
-        POWER_UP("/Sounds/FX/PowerUP.wav"),
+        POWER_UP("/Sounds/FX/PowerUp.wav"),
 
         /**
          * 
@@ -60,11 +60,11 @@ public final class Sounds {
         /**
          * 
          */
-        PROJECTILE_EXPLOSION("/Sounds/FX/Fuzzsound-bullet.wav"),
+        PROJECTILE_EXPLOSION("/Sounds/FX/Fuzzsound_bullet.wav"),
         /**
          * 
          */
-        WALL_HIT("/Sounds/FX/Wall_Hit.wav");
+        WALL_HIT("/Sounds/FX/Wall_hit.wav");
 
         private final String path;
 

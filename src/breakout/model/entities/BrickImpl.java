@@ -99,6 +99,6 @@ public class BrickImpl extends AbstractGameObject implements Brick {
 
     @Override
     public String toString() {
-        return "Type: " + this.brickType + " Life: " + this.remainingLife;
+        return super.toString() + "Type: " + this.brickType + " Life: " + this.remainingLife;
     }
 }
