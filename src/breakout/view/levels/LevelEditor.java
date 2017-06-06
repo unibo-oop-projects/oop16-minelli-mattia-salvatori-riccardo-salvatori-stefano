@@ -173,7 +173,8 @@ public class LevelEditor extends Scene {
                 this.colors.getChoiceBox().getItems().addAll(Colors.ADVANCED_HARD);
             }
         });
-
+        this.bricks.getChoiceBox().setValue(BrickStructure.SIMPLE);
+        
         this.background.getChoiceBox().getItems().addAll(Arrays.asList(Backgrounds.values()));
         this.background.getChoiceBox().setValue(Backgrounds.EARTH);
         this.background.getChoiceBox().setOnAction(e -> {
