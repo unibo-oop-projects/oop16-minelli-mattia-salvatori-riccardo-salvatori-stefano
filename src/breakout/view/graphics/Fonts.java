@@ -28,7 +28,7 @@ public enum Fonts {
      * @return The font
      */
     public Font get(final double size) {
-        return Font.loadFont(Utils.getPath(this.path), size);
+        return Font.loadFont(Utils.getResStream(this.path), size);
     }
 
 }
