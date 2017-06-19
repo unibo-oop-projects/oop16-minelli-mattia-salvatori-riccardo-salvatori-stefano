@@ -1,0 +1,53 @@
+Violated encapsulation: 0
+
+Poor design: 0
+
+Very bad code practices and potential bugs: 0
+
+Bad exception handling: 0
+
+Portability issues: 1
+src/breakout/model/entities/AbstractGameObject.java:148:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+
+Bad naming: 0
+
+Bad code practices: 0
+
+Magic numbers: 0
+
+Use modern Java: 0
+
+Performance and resource waste: 0
+
+Potentially dangerous side effects: 0
+
+Use final: 0
+
+Complex code: 0
+
+Concurrency issues: 0
+
+Testing issues: 0
+
+Android-specific issues: 0
+
+Javadoc issues: 0
+
+Bad indentation: 0
+
+Inconsistent spacing: 0
+
+Minor issues: 0
+
+Other errors: 10
+src/breakout/controller/AbstractGameLoop.java:52:	Avoid printStackTrace(); use a logger call instead.
+src/breakout/controller/AbstractGameLoop.java:107:	Avoid printStackTrace(); use a logger call instead.
+src/breakout/controller/ScoreManager.java:53:	Avoid printStackTrace(); use a logger call instead.
+src/breakout/controller/ScoreManager.java:75:	Avoid printStackTrace(); use a logger call instead.
+src/breakout/controller/ScoreManager.java:98:	Avoid printStackTrace(); use a logger call instead.
+src/breakout/test/ModelTest.java:222:	Avoid printStackTrace(); use a logger call instead.
+src/breakout/test/ModelTest.java:230:	Avoid printStackTrace(); use a logger call instead.
+src/breakout/view/AdvancedGameScene.java:209:	Avoid printStackTrace(); use a logger call instead.
+src/breakout/view/ClassicGameScene.java:160:	Avoid printStackTrace(); use a logger call instead.
+src/breakout/view/ScoreScene.java:83:	Avoid printStackTrace(); use a logger call instead.
+
